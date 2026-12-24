@@ -88,8 +88,27 @@ figure:nth-of-type(even){transform:rotate(1.4deg)}figcaption{color:#2b2f36;font-
 .go,nav button{word-spacing:.25em}.go{font-size:1.1rem}
 .grid b{font-family:Doran,Tahoma,sans-serif}
 </style>
+<style>
+html.locked body>*:not(#gate){display:none!important}
+#gate{display:none}html.locked #gate{display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:22px;box-sizing:border-box;background:radial-gradient(90% 55% at 50% 0,#17365a,#06101c 72%)}
+#gate form{width:100%;max-width:360px;text-align:center;padding:44px 26px 30px;border:1px solid #c9a86a;outline:1px solid #c9a86a66;outline-offset:6px;border-radius:180px 180px 14px 14px;background:#0b1a2eee;box-shadow:0 24px 60px #000a;color:#f3ecdd}
+#gate h1{font-family:Title,Doran;color:#e6cd92;font-size:2.6rem;margin:0;line-height:1.6}
+#gate p{margin:6px 0 18px}#gate .line{width:120px;height:1px;margin:10px auto 18px;background:linear-gradient(90deg,transparent,#c9a86a,transparent)}
+#gate input{width:100%;box-sizing:border-box;text-align:center;direction:ltr;font-size:17px;padding:13px;border:1px solid #c9a86a88;border-radius:10px;background:#06101c;color:#fff}
+#gate button{width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:linear-gradient(180deg,#e6cd92,#b8924f);color:#1c1408;font:700 1.1rem Head,Doran,sans-serif;cursor:pointer}
+#gerr{color:#ffb4a8;min-height:1.6em;margin:10px 0 0}
+</style>
+<script>document.documentElement.classList.add("locked");try{if(sessionStorage.getItem("zarban-gate")==="1")document.documentElement.classList.remove("locked")}catch{}</script>
+<style>#greet{font-family:Head,Doran;font-size:1.3rem;margin:4px 0}</style>
+<style>#gate input{padding:13px 48px!important}#gate #eye{color:#e6cd92;box-shadow:none;position:absolute;left:4px;top:50%;transform:translateY(-50%);width:42px;height:42px;margin:0;padding:0;background:none;font-size:1.3rem}</style>
+<style>#gate #eye{display:grid;place-items:center}#eye svg{fill:none;stroke:currentColor}#eye .sl{display:none}#eye.on .sl{display:block}</style>
 </head>
 <body>
+<div id="gate"><form id="gf"><h1>ضربان ظهور</h1><div class="line"></div><p>اللَّهُمَّ عَجِّلْ لِوَلِيِّكَ الْفَرَجَ</p><p>برای ورود، رمز را وارد کنید</p>
+<div style="position:relative;direction:ltr"><input type="password" id="gp" placeholder="رمز ورود" autocomplete="current-password" autocapitalize="off" required><button type="button" id="eye" aria-label="نمایش رمز"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></div><button>ورود</button><p id="gerr" role="alert"></p></form></div>
+<script>document.getElementById("gf").onsubmit=async e=>{e.preventDefault();const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(document.getElementById("gp").value.trim()));
+if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")==="7685cdbf70975c5af874f89b164e3efe4b3ea96bdb636dd083d084fefc00c190"){try{sessionStorage.setItem("zarban-gate","1")}catch{}document.documentElement.classList.remove("locked");scrollTo(0,0)}else document.getElementById("gerr").textContent="رمز درست نیست."};</script>
+
 <div id="intro" aria-hidden="true"><svg viewBox="0 0 200 180" style="width:240px">
 <path class="moon" d="M108 12a14 14 0 1 0 8 24 17 17 0 0 1-8-24z"/>
 <path d="M100 40v14M58 128V104C58 80 90 76 100 54c10 22 42 26 42 50v24z"/>
@@ -101,7 +120,7 @@ figure:nth-of-type(even){transform:rotate(1.4deg)}figcaption{color:#2b2f36;font-
 <main>
 <section id="home">
 <div class="arch"><svg class="geo" viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="20" width="60" height="60" transform="rotate(0 50 50)"/><rect x="20" y="20" width="60" height="60" transform="rotate(15 50 50)"/><rect x="20" y="20" width="60" height="60" transform="rotate(30 50 50)"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><rect x="20" y="20" width="60" height="60" transform="rotate(60 50 50)"/><rect x="20" y="20" width="60" height="60" transform="rotate(75 50 50)"/><circle cx="50" cy="50" r="46"/></svg><svg class="lamp l1" viewBox="0 0 30 90" aria-hidden="true"><path d="M15 0v40M9 46l6-6 6 6M7 46h16l3 16-7 14h-8L4 62zM12 76l3 10 3-10"/><circle cx="15" cy="61" r="4"/></svg><svg class="lamp l2" viewBox="0 0 30 90" aria-hidden="true"><path d="M15 0v40M9 46l6-6 6 6M7 46h16l3 16-7 14h-8L4 62zM12 76l3 10 3-10"/><circle cx="15" cy="61" r="4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M14 3a9 9 0 1 0 7 13A7.5 7.5 0 0 1 14 3z"/></svg>
-<h1>ضربان ظهور</h1><p id="date"></p><svg class="ecg" viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M0 20H95l8-7 8 7h9l7-18 9 34 8-16h8l8-7 8 7h132"/></svg>
+<h1>ضربان ظهور</h1><p id="greet"></p><p id="date"></p><svg class="ecg" viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M0 20H95l8-7 8 7h9l7-18 9 34 8-16h8l8-7 8 7h132"/></svg>
 <p class="ar">اللَّهُمَّ عَجِّلْ لِوَلِيِّكَ الْفَرَجَ</p></div>
 <div class="card"><h2 id="day"></h2><p class="ar" id="dz"></p><small>۱۰۰ مرتبه</small></div>
 <div class="card"><h2>آیهٔ روز</h2><p class="ar" id="va"></p><p id="vt"></p><small id="vr"></small></div>
@@ -141,7 +160,7 @@ function show(t){document.querySelectorAll("section").forEach(s=>s.hidden=s.id!=
 btns.forEach(b=>b.onclick=()=>show(b.dataset.t));show("home");
 const num=t=>parseFloat(String(t).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫\/]/g,"."));
 function panel(d){const h=new Date().getHours(),card=el("div","card"),p=el("p",null,"سلام "+d.n+" 🌿");p.id="hello";
- card.append(p,el("small",null,h<12?"صبح بخیر":h<17?"ظهر بخیر":"شب بخیر"));
+ card.append(p,el("small",null,period()[1]));
  const items=FIELDS.map((f,i)=>[f,num(d.s[i])]),ok=items.filter(x=>x[1]>=0),max=ok.some(x=>x[1]>20)?100:20;
  if(ok.length){const avg=ok.reduce((a,x)=>a+x[1],0)/ok.length,r=el("div","ring");r.style.setProperty("--p",Math.min(100,avg/max*100));
   r.append(el("span",null,"معدل"),el("b",null,fa(avg)),el("small",null,"از "+fa(max)));card.append(r)}
@@ -188,5 +207,16 @@ fetch("camps.json?"+Date.now()).then(r=>r.ok?r.json():[]).then(l=>{if(l.length)$
 (()=>{const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.remove("wait");x.target.classList.add("seen");io.unobserve(x.target)}}));
 document.querySelectorAll("section .card, figure").forEach(e=>{e.classList.add("wait");io.observe(e)})})();
 </script>
+<script>
+function period(){const h=+new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hourCycle:"h23",timeZone:"Asia/Tehran"}).format(new Date());
+ return h>=5&&h<12?["m","صبح بخیر"]:h>=12&&h<16?["n","ظهر بخیر"]:h>=16&&h<19?["e","عصر بخیر"]:["t","شب بخیر"]}
+(()=>{const sun='<circle cx="12" cy="12" r="5" fill="#ffd45c"/><path stroke="#ffd45c" stroke-width="1.8" stroke-linecap="round" d="M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2"/>',
+ I={m:sun,n:sun,e:'<path fill="#ff9a4d" d="M5 16a7 7 0 0 1 14 0z"/><path stroke="#ff9a4d" stroke-width="1.8" stroke-linecap="round" d="M2 17h20M6 21h12M12 4v3M4 8l2 2M20 8l-2 2"/>',t:'<path fill="#f4f0d8" d="M14 3a9 9 0 1 0 7 13A7.5 7.5 0 0 1 14 3z"/>'},
+ SKY={m:"#5fa8e0,#1d4e78",n:"#3f8fd0,#14395c",e:"#d9693f,#3b2352",t:"#14395c,#050b18"};
+ const svg=document.querySelector(".arch .moon"),arch=document.querySelector(".arch");
+ function show(){const [k,t]=period();svg.innerHTML=I[k];svg.style.fill="none";svg.style.stroke="none";arch.style.background="linear-gradient("+SKY[k]+")";document.getElementById("greet").textContent=t}
+ show();setInterval(show,60000)})();
+</script>
+<script>document.getElementById("eye").onclick=e=>{const i=document.getElementById("gp"),show=i.type==="password";i.type=show?"text":"password";e.currentTarget.classList.toggle("on",show)};</script>
 </body>
 </html>
