@@ -37,6 +37,35 @@ button:active{transform:scale(.98)}
 body,input,button,textarea,h1,h2{font-family:Doran,Vazirmatn,Tahoma,sans-serif}
 textarea{width:100%;font-size:16px;padding:11px;border:1px solid #8fd3ff44;border-radius:12px;background:#060b09;color:inherit}
 .camp{border-right:3px solid var(--g);padding:6px 12px;margin:12px 0;white-space:pre-line;overflow-wrap:anywhere}
+body{background:#081322}main{padding-bottom:100px}h1{font-size:1.8rem;text-shadow:none;color:#f4fbff}
+.card{background:#132a45;border:1px solid #ffffff1c;box-shadow:0 6px 16px #0005}#list .card{background:#0f2036;border-right:4px solid #e9a15c}
+h2{color:#f4fbff;border-bottom:2px solid #e9a15c;display:inline-block}
+input,textarea{background:#0a1728}button{background:#e9a15c;color:#1d1206;box-shadow:0 3px 0 #a8672f}
+.row{display:flex;gap:6px}.row button{font-size:.85rem;padding:8px}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#0d1c30;border-top:1px solid #ffffff22}
+nav button{margin:0;box-shadow:none;background:none;color:#9ab3cc;font-size:.85rem;padding:8px 2px}nav button.on{background:#e9a15c;color:#1d1206}
+body.nog #f,body.nog #f+form+.card{display:none}#att label{display:flex;gap:10px;align-items:center;margin:4px 0}#att input{width:22px;height:22px}
+#fields{display:none}.stu{border:1px solid #ffffff22;border-radius:14px;padding:10px;margin:10px 0;background:#0f2036}
+.stu .top{display:flex;justify-content:space-between;align-items:center}.stu .top input{width:26px;height:26px;margin-inline-start:8px}.stu .top label{display:flex;align-items:center;margin:0}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.nums label{margin:4px 0;font-size:.85rem;text-align:center}.nums input{text-align:center;padding:8px 2px}
+select{width:100%;font:inherit;padding:10px;border-radius:12px;background:#0a1728;color:inherit;border:1px solid #8fd3ff44}
+body.nog #reg{display:none}
+</style>
+<style>
+body{background:radial-gradient(80% 45% at 50% 0,#3a0a0f 0,transparent 70%),#030304;color:#d9d4cf}
+body::before,body::after{content:"";position:fixed;pointer-events:none;inset:0}
+body::before{z-index:-1;inset:-20% -50%;background:radial-gradient(40% 18% at 30% 70%,#8b98a81f,transparent 70%),radial-gradient(45% 20% at 70% 40%,#8b98a817,transparent 70%);animation:fog 22s ease-in-out infinite alternate}
+body::after{z-index:5;box-shadow:inset 0 0 110px 30px #000d}
+@keyframes fog{to{transform:translateX(18%)}}@keyframes flick{0%,91%,95%,100%{opacity:1}93%{opacity:.45}}
+h1{color:#f1e9e2!important;letter-spacing:0;text-shadow:0 0 18px #c1121f,0 4px 2px #000!important;animation:flick 6s infinite}
+h2{color:#f1e9e2;border-color:#c1121f}
+.card{background:linear-gradient(165deg,#15100f,#08080a)!important;border:1px solid #c1121f40;border-radius:6px;box-shadow:0 14px 34px #000e,inset 0 1px #ffffff0f}
+.stu,#list .card{background:#0c0b0d!important;border-color:#c1121f55}.stu{border-radius:4px;border-right:3px solid #c1121f}
+input,textarea,select{background:#050506!important;border-color:#5a2a2d!important;border-radius:4px!important;color:#eee}
+input:focus,textarea:focus,select:focus{outline:1px solid #e5383b;box-shadow:0 0 14px #c1121f88}input[type=checkbox]{accent-color:#c1121f}
+button{background:linear-gradient(180deg,#a4161a,#5c0a0e);color:#fff;border:1px solid #e5383b66;border-radius:4px;box-shadow:0 4px 14px #c1121f44}
+nav{background:#050506f2;border-color:#c1121f66;z-index:6}nav button{background:none;border:0;box-shadow:none}nav button.on{background:#5c0a0e;color:#fff;box-shadow:0 0 16px #c1121f88}
+@media(prefers-reduced-motion:reduce){body::before,h1{animation:none}}
 </style>
 </head>
 <body>
@@ -44,10 +73,12 @@ textarea{width:100%;font-size:16px;padding:11px;border:1px solid #8fd3ff44;borde
 <h1>مدیریت کلاس</h1>
 <form class="card" id="f"><h2>افزودن یا ویرایش شاگرد</h2>
 <label>نام شاگرد<input id="n" required></label>
+<label>کلاس<select id="cls" required><option value="">انتخاب کنید…</option><option value="a">بزرگسالان (سه‌شنبه)</option><option value="k">کودکان (پنجشنبه)</option></select></label>
 <label>نام کاربری (مثلاً ali1)<input id="u" required autocapitalize="off"></label>
+<label>رمز (حداقل ۶ نویسه؛ خالی = خودکار)<input id="pw" minlength="6" autocapitalize="off" autocomplete="off"></label>
 <div id="fields"></div><label>پیام برای این شاگرد (اختیاری)<textarea id="pm" rows="3"></textarea></label><button>ذخیره</button></form>
 <form class="card" id="af"><h2>پیام به همهٔ شاگردها</h2><textarea id="am" rows="3" required></textarea><button>ارسال به همه</button></form>
-<div class="card"><h2>شاگردها</h2><p id="count" style="white-space:pre-line"></p><div id="list"></div></div>
+<div class="card"><h2>شاگردها</h2><p id="count" style="white-space:pre-line"></p><input id="q" placeholder="🔍 جست‌وجوی نام"><div id="list"></div></div>
 <div class="card"><button id="pub">۱. دانلود data.json (برای GitHub)</button>
 <button id="bak">۲. دانلود پشتیبان (خصوصی)</button>
 <p>پشتیبان رمزها را دارد. آن را هرگز در GitHub بارگذاری نکنید.</p>
@@ -73,31 +104,32 @@ async function derive(user,pass){
 const $=i=>document.getElementById(i),KEY="zarban-students";
 let S=[];try{S=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{alert("ذخیره نشد. پشتیبان بگیرید.")}};
-$("fields").innerHTML=FIELDS.map((f,i)=>`<label>${f}<input id="s${i}"></label>`).join("");
+$("fields").innerHTML=`<input type="hidden" id="s0"><p><b>حضور و غیاب</b></p><div id="att"></div>`+FIELDS.slice(1).map((f,i)=>`<label>${f} (۰ تا ۲۰)<input type="number" min="0" max="20" step="0.25" inputmode="decimal" id="s${i+1}"></label>`).join("");
+let G="",A={};
 const newPass=()=>{const A="abcdefghjkmnpqrstuvwxyz23456789";return [...crypto.getRandomValues(new Uint32Array(12))].map(x=>A[x%A.length]).join("")};
 const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
-function draw(){$("count").textContent="تعداد شاگردها: "+S.length.toLocaleString("fa-IR")+S.map((s,i)=>"\n"+(i+1).toLocaleString("fa-IR")+". "+s.n).join("");$("list").replaceChildren(...S.map((s,i)=>{const d=el("div","");d.className="card";
+function draw(){$("count").textContent="تعداد شاگردها: "+S.filter(x=>x.g===G).length.toLocaleString("fa-IR")+S.filter(x=>x.g===G).map((s,i)=>"\n"+(i+1).toLocaleString("fa-IR")+". "+s.n).join("");$("list").replaceChildren(...S.map((s,i)=>{const d=el("div","");d.className="card";d.dataset.off=s.g&&s.g!==G?1:"";d.hidden=!!d.dataset.off;
  const ed=el("button","ویرایش"),rm=el("button","حذف");
- ed.onclick=()=>{$("n").value=s.n;$("u").value=s.u;FIELDS.forEach((f,j)=>$("s"+j).value=s.s[j]);$("f").scrollIntoView()};
+ ed.onclick=()=>{$("n").value=s.n;$("u").value=s.u;$("pw").value=s.p;if(s.g&&s.g!==G)pickG(s.g);$("cls").value=s.g||"";FIELDS.forEach((f,j)=>{const v=num(s.s[j]);$("s"+j).value=j?(v>=0?v:""):s.s[j]});A={...(s.att||{})};attDraw();$("f").scrollIntoView()};
  rm.onclick=()=>{if(confirm("حذف شود؟")){S.splice(i,1);save();draw()}};
  const cm=el("button","پاک کردن پیام‌ها");cm.onclick=()=>{if(confirm("پیام‌ها پاک شوند؟")){s.m=[];save();draw()}};
- d.append(el("b",s.n),el("div","نام کاربری: "+s.u),el("div","رمز: "+s.p),el("div","پیام‌ها: "+(s.m||[]).length),ed,rm,cm);return d}))}
+ d.append(el("b",s.n),el("div",s.g?"کلاس: "+(s.g==="a"?"بزرگسالان":"کودکان"):"⚠️ کلاس مشخص نشده؛ «ویرایش» را بزنید"),el("div","نام کاربری: "+s.u),el("div","رمز: "+s.p),el("div","پیام‌ها: "+(s.m||[]).length),ed,rm,cm);return d}))}
 $("f").onsubmit=e=>{e.preventDefault();const u=norm($("u").value),old=S.find(s=>s.u===u);
- const rec={n:$("n").value.trim(),u,p:old?old.p:newPass(),s:FIELDS.map((f,j)=>$("s"+j).value.trim())};
- rec.m=[...(old?.m||[])];rec.h=[...(old?.h||[])];
+ const rec={n:$("n").value.trim(),u,p:$("pw").value.trim()||(old?old.p:newPass()),s:old?old.s:FIELDS.map(()=>"")};
+ rec.g=$("cls").value;rec.m=[...(old?.m||[])];rec.h=[...(old?.h||[])];
  const t=$("pm").value.trim();if(t)rec.m.push({d:today(),t});
  const v=rec.s.map(num).filter(x=>x>=0);
  if(v.length&&(!rec.h.length||String(old?.s)!==String(rec.s)))rec.h.push({d:today(),a:Math.round(v.reduce((a,x)=>a+x,0)/v.length*10)/10});
  if(old){if(old.n!==rec.n&&!confirm("این نام کاربری برای "+old.n+" است. جایگزین شود؟"))return;Object.assign(old,rec)}else S.push(rec);
- save();draw();$("f").reset()};
+ save();draw();$("f").reset();pickG(rec.g)};
 const today=()=>new Date().toLocaleDateString("fa-IR");
 const num=t=>parseFloat(String(t).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫\/]/g,"."));
 $("af").onsubmit=e=>{e.preventDefault();const t=$("am").value.trim();if(!S.length)return alert("اول شاگرد اضافه کنید.");if(!t)return;
  S.forEach(s=>(s.m=s.m||[]).push({d:today(),t}));save();draw();$("af").reset();alert("اضافه شد. حالا data.json را دانلود و آپلود کنید.")};
 function dl(name,obj){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:"application/json"}));a.download=name;a.click()}
 $("pub").onclick=async()=>{if(!S.length)return alert("اول شاگرد اضافه کنید.");const out={};
- const av=s=>{const v=s.s.map(num).filter(x=>x>=0);return v.length?v.reduce((a,x)=>a+x,0)/v.length:null},all=S.map(av).filter(x=>x!==null),c=$("ch").value.trim();
- for(const s of S){const me=av(s),r=me===null?null:[1+all.filter(x=>x>me).length,all.length];const {id,key}=await derive(s.u,s.p),iv=crypto.getRandomValues(new Uint8Array(12));
+ const av=s=>{const v=s.s.map(num).filter(x=>x>=0);return v.length?v.reduce((a,x)=>a+x,0)/v.length:null},c=$("ch").value.trim();
+ for(const s of S){const me=av(s),all=S.filter(x=>x.g===s.g).map(av).filter(x=>x!==null),r=me===null?null:[1+all.filter(x=>x>me).length,all.length];const {id,key}=await derive(s.u,s.p),iv=crypto.getRandomValues(new Uint8Array(12));
   out[id]={iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify({n:s.n,s:s.s,m:s.m||[],h:s.h||[],r,c}))))}}
  dl("data.json",out)};
 $("bak").onclick=()=>dl("backup-private.json",S);
@@ -118,6 +150,61 @@ function hsave(){try{localStorage.setItem(HK,JSON.stringify(H))}catch{}hdraw()}
 (async()=>{try{const l=localStorage.getItem(HK);if(l)H=JSON.parse(l);else{const r=await fetch("homework.json?"+Date.now());if(r.ok)H=await r.json()}}catch{}hdraw()})();
 $("hf").onsubmit=e=>{e.preventDefault();H.push({w:$("hwk").value.trim(),x:$("hx").value.trim()});hsave();$("hf").reset()};
 $("hpub").onclick=()=>dl("homework.json",H);
+
+$("q").oninput=()=>{for(const c of $("list").children)c.hidden=!!c.dataset.off||!c.firstChild.textContent.includes($("q").value.trim())};
+new MutationObserver(()=>{for(const c of $("list").children){const b=[...c.querySelectorAll(":scope>button")];if(b.length){const r=el("div","");r.className="row";r.append(...b);c.append(r)}}}).observe($("list"),{childList:true});draw();
+const main=document.querySelector("main"),[,fm,af,st,bk,cp,ch,hw]=main.children;
+const sec=el("div","");sec.className="card";sec.innerHTML='<h2>رمز ورود به پنل</h2><input type="password" id="np" placeholder="رمز تازه (حداقل ۶ نویسه)"><button id="sp">ذخیرهٔ رمز</button><p>این رمز فقط همین مرورگر را قفل می‌کند.</p>';main.append(sec);
+const nav=el("nav",""),T=[["👥 شاگردها",[fm,st]],["✉️ پیام",[af,ch]],["📝 برنامه",[hw,cp]],["⚙️ انتشار",[bk,sec]]];
+function tab(i){T.forEach((t,j)=>{t[1].forEach(c=>c.hidden=i!==j);nav.children[j].className=i===j?"on":""});scrollTo(0,0)}
+T.forEach((t,i)=>{const b=el("button",t[0]);b.type="button";b.onclick=()=>tab(i);nav.append(b)});document.body.append(nav);tab(0);
+const PK="zarban-admin-lock",hash=async t=>b64(await crypto.subtle.digest("SHA-256",enc.encode("admin:"+t)));
+const get=()=>{try{return localStorage.getItem(PK)}catch{return null}};
+$("sp").onclick=async()=>{const v=$("np").value;if(v.length<6)return alert("حداقل ۶ نویسه.");try{localStorage.setItem(PK,await hash(v));$("np").value="";alert("رمز ذخیره شد.")}catch{alert("ذخیره نشد.")}};
+if(get()){main.hidden=nav.hidden=true;const L=el("form","");L.className="card";L.style.cssText="max-width:420px;margin:30vh auto";L.innerHTML='<h2>🔒 ورود مدیر</h2><input type="password" required><button>ورود</button>';document.body.prepend(L);
+ L.onsubmit=async e=>{e.preventDefault();if(await hash(L.querySelector("input").value)===get()){L.remove();main.hidden=nav.hidden=false}else alert("رمز اشتباه است.")}}
+
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function weeks(){const d=new Date();d.setHours(12,0,0,0);const w=G==="a"?2:4;while(d.getDay()!==w)d.setDate(d.getDate()-1);
+ const l=[];for(let i=0;i<12;i++){l.push(iso(d));d.setDate(d.getDate()-7)}return l}
+function score(){const all=[...new Set([...weeks(),...Object.keys(A)])].sort(),first=all.findIndex(k=>A[k]);
+ if(first<0){if(Object.keys(A).length)$("s0").value=0;return}
+ const h=all.slice(first);$("s0").value=Math.round(h.filter(k=>A[k]).length/h.length*200)/10}
+function attDraw(){$("att").replaceChildren(...weeks().map(k=>{const l=el("label",""),c=el("input","");c.type="checkbox";c.checked=!!A[k];
+ c.onchange=()=>{A[k]=c.checked?1:0;score()};l.append(c,(G==="a"?"سه‌شنبه ":"پنجشنبه ")+new Date(k+"T12:00").toLocaleDateString("fa-IR-u-ca-persian",{day:"numeric",month:"long"}));return l}))}
+const pick=el("div","");pick.className="card";pick.innerHTML='<h2>کدام کلاس؟</h2><div class="row"><button type="button" data-g="a">🧔 بزرگسالان</button><button type="button" data-g="k">🧒 کودکان</button></div>';
+function pickG(g){G=g;A={};$("f").reset();$("s0").value="";document.body.classList.remove("nog");
+ for(const b of pick.querySelectorAll("button"))b.style.opacity=b.dataset.g===g?1:.45;attDraw();draw()}
+for(const b of pick.querySelectorAll("button"))b.onclick=()=>pickG(b.dataset.g);
+$("f").addEventListener("reset",()=>{A={};$("s0").value="";setTimeout(()=>G&&attDraw())});
+document.body.classList.add("nog");main.insertBefore(pick,fm);T[0][1].unshift(pick);tab(0);
+
+const reg=el("div","");reg.className="card";reg.id="reg";reg.innerHTML='<h2>ثبت جلسه</h2><select id="day"></select><div id="rows"></div><button type="button" id="ss">✅ ذخیرهٔ این جلسه</button>';
+main.insertBefore(reg,fm);
+const fdate=k=>new Date(k+"T12:00").toLocaleDateString("fa-IR-u-ca-persian",{day:"numeric",month:"long"});
+const NM=["فعالیت","قرآن","احکام"],mean=v=>v.length?Math.round(v.reduce((a,x)=>a+x,0)/v.length*10)/10:"";
+const sesOf=s=>s.ses||Object.fromEntries(Object.entries(s.att||{}).map(([k,p])=>[k,{p,s:["","",""]}]));
+let rows=[];
+function regDraw(){const k=$("day").value;rows=S.filter(s=>s.g===G).map(s=>{const old=sesOf(s)[k],d=el("div",""),top=el("div",""),lb=el("label","حاضر"),c=el("input",""),ns=el("div","");
+ d.className="stu";top.className="top";ns.className="nums";c.type="checkbox";c.checked=!!old?.p;lb.append(c);top.append(el("b",s.n),lb);
+ const ins=NM.map((n,i)=>{const l=el("label",n),x=el("input","");x.type="number";x.min=0;x.max=20;x.step=.25;x.inputMode="decimal";x.value=old?.s[i]??"";x.oninput=()=>{if(x.value!=="")c.checked=true};l.append(x);ns.append(l);return x});
+ d.append(top,ns);return {s,d,c,ins}});
+ $("rows").replaceChildren(...(rows.length?rows.map(r=>r.d):[el("p","در این کلاس شاگردی نیست. از بخش «شاگردها» اضافه کنید.")]))}
+function regDates(){$("day").replaceChildren(...weeks().map(k=>{const o=el("option",(G==="a"?"سه‌شنبه ":"پنجشنبه ")+fdate(k));o.value=k;return o}));regDraw()}
+$("day").onchange=regDraw;
+$("ss").onclick=()=>{const k=$("day").value;if(!rows.length)return;
+ if(rows.some(r=>r.ins.some(x=>x.value!==""&&!(+x.value>=0&&+x.value<=20))))return alert("نمره باید بین ۰ تا ۲۰ باشد.");
+ for(const {s,c,ins} of rows){s.ses=sesOf(s);s.ses[k]={p:c.checked?1:0,s:ins.map(x=>x.value)};
+  const L=Object.keys(s.ses).sort().map(d=>[d,s.ses[d]]),col=i=>L.map(x=>x[1].s[i]).filter(v=>v!=="").map(Number);
+  s.s=[Math.round(L.filter(x=>x[1].p).length/L.length*200)/10,...[0,1,2].map(i=>mean(col(i)))];
+  s.h=L.map(([d,x])=>({d:fdate(d),a:mean(x.s.filter(v=>v!=="").map(Number))})).filter(x=>x.a!=="")}
+ save();draw();alert("ذخیره شد. برای نمایش به دانش‌آموزان، data.json را از بخش «انتشار» دانلود و آپلود کنید.")};
+for(const b of pick.querySelectorAll("button"))b.addEventListener("click",regDates);
+$("f").addEventListener("submit",()=>setTimeout(regDraw));
+T.unshift(["✔️ جلسه",[pick,reg]]);nav.replaceChildren();
+T.forEach((t,i)=>{const b=el("button",t[0]);b.type="button";b.onclick=()=>{tab(i);if(t[1].includes(reg)&&G)regDates()};nav.append(b)});
+function tab(i){const on=new Set(T[i][1]);T.flatMap(t=>t[1]).forEach(c=>c.hidden=!on.has(c));[...nav.children].forEach((b,j)=>b.className=i===j?"on":"");scrollTo(0,0)}
+tab(0);
 </script>
 </body>
 </html>
