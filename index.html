@@ -135,6 +135,16 @@ function panel(d){const h=new Date().getHours(),card=el("div","card"),p=el("p",n
  if(hs.length){add(el("h2",null,"📈 روند معدل"),...hs.map(x=>line(x.d,fa(x.a))));
   if(hs.length>1){const df=hs[hs.length-1].a-hs[hs.length-2].a;add(el("p",null,df>0?"آفرین! معدلت "+fa(df)+" بالا رفته 🌟":df<0?"این بار "+fa(-df)+" پایین آمده؛ دفعهٔ بعد جبرانش می‌کنی 💪":"معدلت ثابت مانده."))}}
  const ms=d.m||[];
+ if(d.r)add(el("h2",null,"🏆 رتبهٔ تو"),line("رتبه "+fa(d.r[0])+" از "+fa(d.r[1]),"هر هفته می‌توانی بهتر شوی 💪"));
+ const medals=items.filter(x=>x[1]>=max*.9).map(x=>"🏅 ستارهٔ "+x[0]);
+ add(el("h2",null,"🎖 مدال‌ها"),el("p",null,medals.length?medals.join(" • "):"اولین مدالت نزدیک است!"));
+ if(d.c)add(el("h2",null,"🎯 چالش هفته"),line("چالش",d.c));
+ const hb=el("div");add(el("h2",null,"📝 تکالیف من"),hb);hb.textContent="تکلیفی ثبت نشده.";
+ fetch("homework.json?"+Date.now()).then(r=>r.ok?r.json():[]).then(l=>{if(!l.length)return;hb.replaceChildren(...[...l].reverse().map(h=>{
+  const lb=el("label","camp"),cb=el("input"),k="hw:"+d.n+":"+h.w+":"+h.x;cb.type="checkbox";cb.style.width="auto";
+  try{cb.checked=!!localStorage.getItem(k)}catch{}
+  cb.onchange=()=>{try{cb.checked?localStorage.setItem(k,1):localStorage.removeItem(k)}catch{}};
+  lb.append(cb,el("b",null," "+h.w),"\n"+h.x);return lb}))}).catch(()=>{});
  add(el("h2",null,"✉️ پیام‌ها"),...(ms.length?[...ms].reverse().map(x=>line(x.d,x.t)):[el("p",null,"فعلاً پیامی نداری.")]));$("res").replaceChildren(card);$("f").hidden=true;$("res").hidden=false;document.querySelector("nav").hidden=true;scrollTo(0,0)}
 $("f").onsubmit=async e=>{e.preventDefault();$("msg").textContent="در حال بررسی…";
  let data;try{const r=await fetch("data.json?"+Date.now());if(!r.ok)throw 0;data=await r.json()}catch{$("msg").textContent="نمرات هنوز بارگذاری نشده یا اینترنت قطع است.";return}

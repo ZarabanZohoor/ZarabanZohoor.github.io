@@ -52,6 +52,7 @@ textarea{width:100%;font-size:16px;padding:11px;border:1px solid #8fd3ff44;borde
 <div class="card"><h2>اردوها</h2>
 <form id="cf"><label>نام اردو<input id="ct" required></label><label>تاریخ و ساعت<input id="cdate"></label><label>توضیحات<textarea id="cx" rows="3"></textarea></label><button>افزودن اردو</button></form>
 <div id="cl"></div><button id="cpub">دانلود camps.json (برای GitHub)</button></div>
+<div class="card"><h2>چالش هفته</h2><textarea id="ch" rows="2"></textarea><p>بعد از نوشتن، data.json را دانلود و آپلود کنید.</p></div>
 <div class="card"><h2>تکالیف هفتگی</h2>
 <form id="hf"><label>عنوان هفته (مثلاً هفتهٔ اول دی)<input id="hwk" required></label><label>تکالیف<textarea id="hx" rows="4" required></textarea></label><button>افزودن تکلیف</button></form>
 <div id="hl"></div><button id="hpub">دانلود homework.json (برای GitHub)</button></div>
@@ -92,8 +93,9 @@ $("af").onsubmit=e=>{e.preventDefault();const t=$("am").value.trim();if(!S.lengt
  S.forEach(s=>(s.m=s.m||[]).push({d:today(),t}));save();draw();$("af").reset();alert("اضافه شد. حالا data.json را دانلود و آپلود کنید.")};
 function dl(name,obj){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:"application/json"}));a.download=name;a.click()}
 $("pub").onclick=async()=>{if(!S.length)return alert("اول شاگرد اضافه کنید.");const out={};
- for(const s of S){const {id,key}=await derive(s.u,s.p),iv=crypto.getRandomValues(new Uint8Array(12));
-  out[id]={iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify({n:s.n,s:s.s,m:s.m||[],h:s.h||[]}))))}}
+ const av=s=>{const v=s.s.map(num).filter(x=>x>=0);return v.length?v.reduce((a,x)=>a+x,0)/v.length:null},all=S.map(av).filter(x=>x!==null),c=$("ch").value.trim();
+ for(const s of S){const me=av(s),r=me===null?null:[1+all.filter(x=>x>me).length,all.length];const {id,key}=await derive(s.u,s.p),iv=crypto.getRandomValues(new Uint8Array(12));
+  out[id]={iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify({n:s.n,s:s.s,m:s.m||[],h:s.h||[],r,c}))))}}
  dl("data.json",out)};
 $("bak").onclick=()=>dl("backup-private.json",S);
 $("imp").onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x))throw 0;S=x;save();draw()}catch{alert("فایل پشتیبان درست نیست.")}};
@@ -105,6 +107,8 @@ function csave(){try{localStorage.setItem(CK,JSON.stringify(C))}catch{}cdraw()}
 (async()=>{try{const l=localStorage.getItem(CK);if(l)C=JSON.parse(l);else{const r=await fetch("camps.json?"+Date.now());if(r.ok)C=await r.json()}}catch{}cdraw()})();
 $("cf").onsubmit=e=>{e.preventDefault();C.push({t:$("ct").value.trim(),d:$("cdate").value.trim(),x:$("cx").value.trim()});csave();$("cf").reset()};
 $("cpub").onclick=()=>dl("camps.json",C);
+try{$("ch").value=localStorage.getItem("zarban-challenge")||""}catch{}
+$("ch").oninput=()=>{try{localStorage.setItem("zarban-challenge",$("ch").value)}catch{}};
 let H=[];const HK="zarban-homework";
 function hdraw(){$("hl").replaceChildren(...H.map((h,i)=>{const d=el("div",h.w+"\n"+h.x);d.className="camp";d.style.whiteSpace="pre-line";const r=el("button","حذف");r.onclick=()=>{if(confirm("حذف شود؟")){H.splice(i,1);hsave()}};d.append(r);return d}))}
 function hsave(){try{localStorage.setItem(HK,JSON.stringify(H))}catch{}hdraw()}
