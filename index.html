@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آرامش دل</title>
+<meta name="claude:search" content="یک صفحهٔ سادهٔ فارسی و مذهبی با حال‌وهوای اسلامی، شامل آیه‌های قرآن، ذکر روزهای هفته و تسبیح‌شمار. رنگ‌بندی سبز و طلایی.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&family=Amiri:wght@400;700&display=swap">
+<style>
+:root{--bg:#f7f4ea;--card:#fff;--ink:#1f2d27;--g:#13604a;--gold:#a8822e}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a16;--card:#172620;--ink:#e8efe9;--g:#5cc4a0;--gold:#d8b662}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9;text-align:center}
+main{max-width:640px;margin:auto;padding:16px}
+section{background:var(--card);border-radius:18px;padding:22px 18px;margin:16px 0;box-shadow:0 2px 12px #0001}
+h1,h2{color:var(--g);margin:.2em 0}h2{font-size:1.15rem}
+.ar{font-family:Amiri,serif;font-size:1.6rem;color:var(--gold);margin:.3em 0}
+button{font:inherit;cursor:pointer;border:1px solid var(--g);border-radius:999px;background:transparent;color:var(--g);padding:6px 20px}
+#tap{width:170px;height:170px;border-radius:50%;background:var(--g);color:var(--card);font-size:3rem;margin:14px}
+small{opacity:.7}
+</style>
+</head>
+<body>
+<main>
+<header><p class="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><h1>آرامش دل</h1><p>لحظه‌ای برای یاد خدا</p></header>
+
+<section><h2>آیه</h2><p class="ar" id="va"></p><p id="vt"></p><small id="vr"></small><br><button id="next">آیهٔ بعدی</button></section>
+
+<section><h2 id="dayname">ذکر روز</h2><p class="ar" id="dz"></p><small>۱۰۰ مرتبه</small></section>
+
+<section><h2>تسبیح حضرت زهرا (س)</h2><p class="ar" id="zk">اللَّهُ أَكْبَرُ</p><button id="tap" aria-label="شمارش">۰</button><p id="goal">از ۳۴</p><button id="reset">از نو</button></section>
+
+<footer><small>ترجمهٔ آیه‌ها روان و آزاد است.</small></footer>
+</main>
+<script>
+const V=[
+["أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ","آگاه باشید که دل‌ها با یاد خدا آرام می‌گیرند.","سورهٔ رعد، آیهٔ ۲۸"],
+["فَإِنَّ مَعَ الْعُسْرِ يُسْرًا","پس بی‌گمان همراه سختی، آسانی است.","سورهٔ شرح، آیهٔ ۵"],
+["فَاذْكُرُونِي أَذْكُرْكُمْ","مرا یاد کنید تا شما را یاد کنم.","سورهٔ بقره، آیهٔ ۱۵۲"],
+["وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ","هر کس به خدا توکل کند، خدا برایش کافی است.","سورهٔ طلاق، آیهٔ ۳"]];
+const $=i=>document.getElementById(i),fa=n=>n.toLocaleString("fa-IR");
+let i=0;function show(){[$("va").textContent,$("vt").textContent,$("vr").textContent]=V[i]}
+$("next").onclick=()=>{i=(i+1)%V.length;show()};show();
+const D=[["یکشنبه","يَا ذَا الْجَلَالِ وَالْإِكْرَامِ"],["دوشنبه","يَا قَاضِيَ الْحَاجَاتِ"],["سه‌شنبه","يَا أَرْحَمَ الرَّاحِمِينَ"],["چهارشنبه","يَا حَيُّ يَا قَيُّومُ"],["پنجشنبه","لَا إِلَٰهَ إِلَّا اللَّهُ الْمَلِكُ الْحَقُّ الْمُبِينُ"],["جمعه","اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ"],["شنبه","يَا رَبَّ الْعَالَمِينَ"]];
+const d=D[new Date().getDay()];$("dayname").textContent="ذکر روز "+d[0];$("dz").textContent=d[1];
+const Z=[["اللَّهُ أَكْبَرُ",34],["الْحَمْدُ لِلَّهِ",33],["سُبْحَانَ اللَّهِ",33]];
+let s=0,c=0;
+function draw(){const done=s>2;$("zk").textContent=done?"قبول باشد":Z[s][0];$("tap").textContent=done?"✓":fa(c);$("goal").textContent=done?"تسبیحات کامل شد":"از "+fa(Z[s][1])}
+$("tap").onclick=()=>{if(s>2)return;if(++c>=Z[s][1]){s++;c=0;navigator.vibrate?.(150)}draw()};
+$("reset").onclick=()=>{s=c=0;draw()};
+</script>
+</body>
+</html>
