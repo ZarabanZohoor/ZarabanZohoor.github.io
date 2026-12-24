@@ -67,6 +67,17 @@ textarea{width:100%;font-size:16px;padding:11px;border:1px solid #19e68c44;borde
 #intro .ecg{stroke:var(--gold);animation-delay:.8s;animation-duration:1.6s}
 @keyframes show{to{opacity:1}}
 </style>
+<style>
+body.panel main>:not(#res){display:none!important}
+#res.rise{opacity:1;transform:none}#list{display:none}#out{margin-top:20px}
+#hello{text-align:center;font-size:1.5rem;color:var(--g);margin:.2em 0}
+.ring{width:170px;height:170px;border-radius:50%;margin:16px auto;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,#0d1512 76%,transparent 78%),conic-gradient(var(--g) calc(var(--p)*1%),#19e68c22 0)}
+.ring b{font-size:2rem;color:var(--g)}
+.bar{margin:10px 0}.bar span{display:flex;justify-content:space-between}
+.bar i{display:block;height:14px;border-radius:9px;background:#19e68c1c;overflow:hidden}
+.bar i b{display:block;height:100%;border-radius:9px;background:linear-gradient(270deg,#0fae68,var(--g));box-shadow:0 0 10px #19e68c;animation:grow 1.2s ease-out}
+@keyframes grow{from{width:0}}
+</style>
 </head>
 <body>
 <div id="intro" aria-hidden="true"><svg viewBox="0 0 200 180" style="width:240px">
@@ -90,7 +101,7 @@ textarea{width:100%;font-size:16px;padding:11px;border:1px solid #19e68c44;borde
 <label>رمز ورود<input id="p" type="password" required autocomplete="current-password"></label>
 <button>ورود</button><p id="msg" role="status"></p>
 </form>
-<div class="card" id="res" hidden><h2 id="name"></h2><div id="list" class="grid"></div><button id="out">خروج</button></div>
+<div class="card" id="res" hidden><p id="hello"></p><h2 id="name" hidden></h2><div id="stats"></div><div id="list" class="grid"></div><button id="out">خروج</button></div>
 <div class="card mid"><h2>تا جمعهٔ بعدی</h2><div class="time" id="cd"></div></div>
 <div class="card mid"><h2 id="day"></h2><p class="ar" id="dz"></p><small>۱۰۰ مرتبه</small></div>
 <div class="card mid"><h2>آیهٔ روز</h2><p class="ar" id="va"></p><p id="vt"></p><small id="vr"></small></div>
@@ -150,6 +161,23 @@ function classes(){for(const [id,day,hour] of [["c1",2,19],["c2",4,15]]){const d
  $(id).innerHTML=[["روز",d/86400|0],["ساعت",(d/3600|0)%24],["دقیقه",(d/60|0)%60],["ثانیه",d%60]].map(([l,v])=>`<div class="tile" style="animation:none;padding:8px 0"><b>${v.toLocaleString("fa-IR")}</b><small>${l}</small></div>`).join("")}}
 classes();setInterval(classes,1000);
 fetch("camps.json?"+Date.now()).then(r=>r.ok?r.json():[]).then(list=>{if(list.length)$("camps").replaceChildren(...list.map(c=>{const e=document.createElement("div"),b=document.createElement("b");e.className="camp";b.textContent=c.t;e.append(b,"\n"+[c.d,c.x].filter(Boolean).join("\n"));return e}))}).catch(()=>{});
+</script>
+<script>
+(()=>{const res=document.getElementById("res"),box=document.getElementById("stats");
+const num=t=>parseFloat(t.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫\/]/g,"."));
+const fa=n=>n.toLocaleString("fa-IR",{maximumFractionDigits:1});
+new MutationObserver(()=>{const on=!res.hidden;document.body.classList.toggle("panel",on);box.replaceChildren();
+ if(!on)return;
+ const h=new Date().getHours(),g=h<12?"صبح بخیر":h<17?"ظهر بخیر":"شب بخیر";
+ document.getElementById("hello").textContent="سلام "+document.getElementById("name").textContent+" 🌿 "+g;
+ const items=[...document.querySelectorAll("#list .tile")].map(t=>[t.children[0].textContent,num(t.children[1].textContent)]).filter(x=>x[1]>=0);
+ scrollTo(0,0);if(!items.length)return;
+ const max=items.some(x=>x[1]>20)?100:20,pct=v=>Math.min(100,v/max*100),avg=items.reduce((a,x)=>a+x[1],0)/items.length;
+ const ring=document.createElement("div");ring.className="ring";ring.style.setProperty("--p",pct(avg));
+ ring.innerHTML="<span>معدل</span><b>"+fa(avg)+"</b><small>از "+fa(max)+"</small>";
+ const title=document.createElement("h2");title.textContent="📊 نمودار عملکرد";
+ box.append(ring,title,...items.map(([n,v])=>{const d=document.createElement("div");d.className="bar";d.innerHTML="<span></span><i><b></b></i>";d.firstChild.textContent=n+": "+fa(v);d.querySelector("b").style.width=pct(v)+"%";return d}));
+}).observe(res,{attributes:true,attributeFilter:["hidden"]});})();
 </script>
 </body>
 </html>
