@@ -120,7 +120,16 @@ function panel(d){const h=new Date().getHours(),card=el("div","card"),p=el("p",n
   r.append(el("span",null,"معدل"),el("b",null,fa(avg)),el("small",null,"از "+fa(max)));card.append(r)}
  const ch=el("div","chart");items.forEach(([f,v])=>{const c=el("div","col"),i=el("i"),b=el("b");b.style.height=(v>=0?Math.min(100,v/max*100):0)+"%";i.append(b);c.append(el("strong",null,v>=0?fa(v):"—"),i,el("span",null,f));ch.append(c)});
  const out=el("button","go","خروج");out.onclick=()=>{$("res").replaceChildren();$("res").hidden=true;$("f").hidden=false;document.querySelector("nav").hidden=false;show("home")};
- card.append(el("h2",null,"نمودار عملکرد"),ch,out);$("res").replaceChildren(card);$("f").hidden=true;$("res").hidden=false;document.querySelector("nav").hidden=true;scrollTo(0,0)}
+ card.append(el("h2",null,"نمودار عملکرد"),ch,out);
+ const add=(...x)=>out.before(...x),line=(t,x)=>{const e=el("div","camp");e.append(el("b",null,t),"\n"+x);return e};
+ if(ok.length){const so=[...ok].sort((a,b)=>b[1]-a[1]),hi=so[0],lo=so[so.length-1];
+  add(el("h2",null,"📊 آمار شما"),line("بهترین بخش",hi[0]+" ("+fa(hi[1])+")"));
+  if(lo[1]<hi[1])add(line("جای پیشرفت",lo[0]+" ("+fa(lo[1])+")"))}
+ const hs=(d.h||[]).slice(-6);
+ if(hs.length){add(el("h2",null,"📈 روند معدل"),...hs.map(x=>line(x.d,fa(x.a))));
+  if(hs.length>1){const df=hs[hs.length-1].a-hs[hs.length-2].a;add(el("p",null,df>0?"آفرین! معدلت "+fa(df)+" بالا رفته 🌟":df<0?"این بار "+fa(-df)+" پایین آمده؛ دفعهٔ بعد جبرانش می‌کنی 💪":"معدلت ثابت مانده."))}}
+ const ms=d.m||[];
+ add(el("h2",null,"✉️ پیام‌ها"),...(ms.length?[...ms].reverse().map(x=>line(x.d,x.t)):[el("p",null,"فعلاً پیامی نداری.")]));$("res").replaceChildren(card);$("f").hidden=true;$("res").hidden=false;document.querySelector("nav").hidden=true;scrollTo(0,0)}
 $("f").onsubmit=async e=>{e.preventDefault();$("msg").textContent="در حال بررسی…";
  let data;try{const r=await fetch("data.json?"+Date.now());if(!r.ok)throw 0;data=await r.json()}catch{$("msg").textContent="نمرات هنوز بارگذاری نشده یا اینترنت قطع است.";return}
  try{const {id,key}=await derive($("u").value,$("p").value),rec=data[id];

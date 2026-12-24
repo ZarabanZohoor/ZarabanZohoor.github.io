@@ -42,7 +42,8 @@ textarea{width:100%;font-size:16px;padding:11px;border:1px solid #19e68c44;borde
 <form class="card" id="f"><h2>افزودن یا ویرایش شاگرد</h2>
 <label>نام شاگرد<input id="n" required></label>
 <label>نام کاربری (مثلاً ali1)<input id="u" required autocapitalize="off"></label>
-<div id="fields"></div><button>ذخیره</button></form>
+<div id="fields"></div><label>پیام برای این شاگرد (اختیاری)<textarea id="pm" rows="3"></textarea></label><button>ذخیره</button></form>
+<form class="card" id="af"><h2>پیام به همهٔ شاگردها</h2><textarea id="am" rows="3" required></textarea><button>ارسال به همه</button></form>
 <div class="card"><h2>شاگردها</h2><div id="list"></div></div>
 <div class="card"><button id="pub">۱. دانلود data.json (برای GitHub)</button>
 <button id="bak">۲. دانلود پشتیبان (خصوصی)</button>
@@ -72,15 +73,24 @@ function draw(){$("list").replaceChildren(...S.map((s,i)=>{const d=el("div","");
  const ed=el("button","ویرایش"),rm=el("button","حذف");
  ed.onclick=()=>{$("n").value=s.n;$("u").value=s.u;FIELDS.forEach((f,j)=>$("s"+j).value=s.s[j]);$("f").scrollIntoView()};
  rm.onclick=()=>{if(confirm("حذف شود؟")){S.splice(i,1);save();draw()}};
- d.append(el("b",s.n),el("div","نام کاربری: "+s.u),el("div","رمز: "+s.p),ed,rm);return d}))}
+ const cm=el("button","پاک کردن پیام‌ها");cm.onclick=()=>{if(confirm("پیام‌ها پاک شوند؟")){s.m=[];save();draw()}};
+ d.append(el("b",s.n),el("div","نام کاربری: "+s.u),el("div","رمز: "+s.p),el("div","پیام‌ها: "+(s.m||[]).length),ed,rm,cm);return d}))}
 $("f").onsubmit=e=>{e.preventDefault();const u=norm($("u").value),old=S.find(s=>s.u===u);
  const rec={n:$("n").value.trim(),u,p:old?old.p:newPass(),s:FIELDS.map((f,j)=>$("s"+j).value.trim())};
+ rec.m=[...(old?.m||[])];rec.h=[...(old?.h||[])];
+ const t=$("pm").value.trim();if(t)rec.m.push({d:today(),t});
+ const v=rec.s.map(num).filter(x=>x>=0);
+ if(v.length&&(!rec.h.length||String(old?.s)!==String(rec.s)))rec.h.push({d:today(),a:Math.round(v.reduce((a,x)=>a+x,0)/v.length*10)/10});
  if(old){if(old.n!==rec.n&&!confirm("این نام کاربری برای "+old.n+" است. جایگزین شود؟"))return;Object.assign(old,rec)}else S.push(rec);
  save();draw();$("f").reset()};
+const today=()=>new Date().toLocaleDateString("fa-IR");
+const num=t=>parseFloat(String(t).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫\/]/g,"."));
+$("af").onsubmit=e=>{e.preventDefault();const t=$("am").value.trim();if(!S.length)return alert("اول شاگرد اضافه کنید.");if(!t)return;
+ S.forEach(s=>(s.m=s.m||[]).push({d:today(),t}));save();draw();$("af").reset();alert("اضافه شد. حالا data.json را دانلود و آپلود کنید.")};
 function dl(name,obj){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:"application/json"}));a.download=name;a.click()}
 $("pub").onclick=async()=>{if(!S.length)return alert("اول شاگرد اضافه کنید.");const out={};
  for(const s of S){const {id,key}=await derive(s.u,s.p),iv=crypto.getRandomValues(new Uint8Array(12));
-  out[id]={iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify({n:s.n,s:s.s}))))}}
+  out[id]={iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify({n:s.n,s:s.s,m:s.m||[],h:s.h||[]}))))}}
  dl("data.json",out)};
 $("bak").onclick=()=>dl("backup-private.json",S);
 $("imp").onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x))throw 0;S=x;save();draw()}catch{alert("فایل پشتیبان درست نیست.")}};
