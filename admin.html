@@ -73,7 +73,7 @@ nav{background:#050506f2;border-color:#c1121f66;z-index:6}nav button{background:
 <h1>مدیریت کلاس</h1>
 <form class="card" id="f"><h2>افزودن یا ویرایش شاگرد</h2>
 <label>نام شاگرد<input id="n" required></label>
-<label>کلاس<select id="cls" required><option value="">انتخاب کنید…</option><option value="a">بزرگسالان (سه‌شنبه)</option><option value="k">کودکان (پنجشنبه)</option></select></label>
+<label>کلاس<select id="cls" required><option value="">انتخاب کنید…</option><option value="a">بزرگسالان (سه‌شنبه)</option><option value="t">نوجوانان (شنبه)</option><option value="k">نونهالان (پنجشنبه)</option></select></label>
 <label>نام کاربری (مثلاً ali1)<input id="u" required autocapitalize="off"></label>
 <label>رمز (حداقل ۶ نویسه؛ خالی = خودکار)<input id="pw" minlength="6" autocapitalize="off" autocomplete="off"></label>
 <div id="fields"></div><label>پیام برای این شاگرد (اختیاری)<textarea id="pm" rows="3"></textarea></label><button>ذخیره</button></form>
@@ -84,12 +84,12 @@ nav{background:#050506f2;border-color:#c1121f66;z-index:6}nav button{background:
 <p>پشتیبان رمزها را دارد. آن را هرگز در GitHub بارگذاری نکنید.</p>
 <label>بازگرداندن پشتیبان<input type="file" id="imp" accept=".json"></label></div>
 <div class="card"><h2>اردوها</h2>
-<form id="cf"><label>نام اردو<input id="ct" required></label><label>تاریخ و ساعت<input id="cdate"></label><label>توضیحات<textarea id="cx" rows="3"></textarea></label><button>افزودن اردو</button></form>
-<div id="cl"></div><button id="cpub">دانلود camps.json (برای GitHub)</button></div>
+<form id="cf"><label>برای کلاس<select id="cg"><option value="">همهٔ کلاس‌ها</option><option value="a">بزرگسالان (سه‌شنبه)</option><option value="t">نوجوانان (شنبه)</option><option value="k">نونهالان (پنجشنبه)</option></select></label><label>نام اردو<input id="ct" required></label><label>تاریخ و ساعت<input id="cdate"></label><label>توضیحات<textarea id="cx" rows="3"></textarea></label><button>افزودن اردو</button></form>
+<div id="cl"></div><button id="cpub" hidden>camps</button><p>اردوها داخل data.json منتشر می‌شوند.</p></div>
 <div class="card"><h2>چالش هفته</h2><textarea id="ch" rows="2"></textarea><p>بعد از نوشتن، data.json را دانلود و آپلود کنید.</p></div>
 <div class="card"><h2>تکالیف هفتگی</h2>
-<form id="hf"><label>عنوان هفته (مثلاً هفتهٔ اول دی)<input id="hwk" required></label><label>تکالیف<textarea id="hx" rows="4" required></textarea></label><button>افزودن تکلیف</button></form>
-<div id="hl"></div><button id="hpub">دانلود homework.json (برای GitHub)</button></div>
+<form id="hf"><label>برای کلاس<select id="hg"><option value="">همهٔ کلاس‌ها</option><option value="a">بزرگسالان (سه‌شنبه)</option><option value="t">نوجوانان (شنبه)</option><option value="k">نونهالان (پنجشنبه)</option></select></label><label>عنوان هفته (مثلاً هفتهٔ اول دی)<input id="hwk" required></label><label>تکالیف<textarea id="hx" rows="4" required></textarea></label><button>افزودن تکلیف</button></form>
+<div id="hl"></div><button id="hpub" hidden>hw</button><p>تکالیف داخل data.json منتشر می‌شوند.</p></div>
 </main>
 <script>
 const ITER=310000,FIELDS=["حضور","فعالیت","قرآن","احکام"];
@@ -102,6 +102,7 @@ async function derive(user,pass){
 }
 
 const $=i=>document.getElementById(i),KEY="zarban-students";
+const GN={a:"بزرگسالان",t:"نوجوانان",k:"نونهالان"},DAY={a:2,t:6,k:4},DN={a:"سه‌شنبه ",t:"شنبه ",k:"پنجشنبه "},gn=g=>GN[g]||"همه";
 let S=[];try{S=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{alert("ذخیره نشد. پشتیبان بگیرید.")}};
 $("fields").innerHTML=`<input type="hidden" id="s0"><p><b>حضور و غیاب</b></p><div id="att"></div>`+FIELDS.slice(1).map((f,i)=>`<label>${f} (۰ تا ۲۰)<input type="number" min="0" max="20" step="0.25" inputmode="decimal" id="s${i+1}"></label>`).join("");
@@ -113,7 +114,7 @@ function draw(){$("count").textContent="تعداد شاگردها: "+S.filter(x=
  ed.onclick=()=>{$("n").value=s.n;$("u").value=s.u;$("pw").value=s.p;if(s.g&&s.g!==G)pickG(s.g);$("cls").value=s.g||"";FIELDS.forEach((f,j)=>{const v=num(s.s[j]);$("s"+j).value=j?(v>=0?v:""):s.s[j]});A={...(s.att||{})};attDraw();$("f").scrollIntoView()};
  rm.onclick=()=>{if(confirm("حذف شود؟")){S.splice(i,1);save();draw()}};
  const cm=el("button","پاک کردن پیام‌ها");cm.onclick=()=>{if(confirm("پیام‌ها پاک شوند؟")){s.m=[];save();draw()}};
- d.append(el("b",s.n),el("div",s.g?"کلاس: "+(s.g==="a"?"بزرگسالان":"کودکان"):"⚠️ کلاس مشخص نشده؛ «ویرایش» را بزنید"),el("div","نام کاربری: "+s.u),el("div","رمز: "+s.p),el("div","پیام‌ها: "+(s.m||[]).length),ed,rm,cm);return d}))}
+ d.append(el("b",s.n),el("div",s.g?"کلاس: "+GN[s.g]:"⚠️ کلاس مشخص نشده؛ «ویرایش» را بزنید"),el("div","نام کاربری: "+s.u),el("div","رمز: "+s.p),el("div","پیام‌ها: "+(s.m||[]).length),ed,rm,cm);return d}))}
 $("f").onsubmit=e=>{e.preventDefault();const u=norm($("u").value),old=S.find(s=>s.u===u);
  const rec={n:$("n").value.trim(),u,p:$("pw").value.trim()||(old?old.p:newPass()),s:old?old.s:FIELDS.map(()=>"")};
  rec.g=$("cls").value;rec.m=[...(old?.m||[])];rec.h=[...(old?.h||[])];
@@ -130,25 +131,25 @@ function dl(name,obj){const a=document.createElement("a");a.href=URL.createObjec
 $("pub").onclick=async()=>{if(!S.length)return alert("اول شاگرد اضافه کنید.");const out={};
  const av=s=>{const v=s.s.map(num).filter(x=>x>=0);return v.length?v.reduce((a,x)=>a+x,0)/v.length:null},c=$("ch").value.trim();
  for(const s of S){const me=av(s),all=S.filter(x=>x.g===s.g).map(av).filter(x=>x!==null),r=me===null?null:[1+all.filter(x=>x>me).length,all.length];const {id,key}=await derive(s.u,s.p),iv=crypto.getRandomValues(new Uint8Array(12));
-  out[id]={iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify({n:s.n,s:s.s,m:s.m||[],h:s.h||[],r,c}))))}}
+  out[id]={iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify({n:s.n,g:s.g,hw:H.filter(x=>!x.g||x.g===s.g),camps:C.filter(x=>!x.g||x.g===s.g),s:s.s,m:s.m||[],h:s.h||[],r,c}))))}}
  dl("data.json",out)};
-$("bak").onclick=()=>dl("backup-private.json",S);
-$("imp").onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x))throw 0;S=x;save();draw()}catch{alert("فایل پشتیبان درست نیست.")}};
+$("bak").onclick=()=>dl("backup-private.json",{S,C,H});
+$("imp").onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());const o=Array.isArray(x)?{S:x}:x;if(!Array.isArray(o.S))throw 0;S=o.S;save();draw();if(o.C){C=o.C;csave()}if(o.H){H=o.H;hsave()}}catch{alert("فایل پشتیبان درست نیست.")}};
 draw();
 
 let C=[];const CK="zarban-camps";
-function cdraw(){$("cl").replaceChildren(...C.map((c,i)=>{const d=el("div",c.t+(c.d?" — "+c.d:""));d.className="camp";const r=el("button","حذف");r.onclick=()=>{if(confirm("حذف شود؟")){C.splice(i,1);csave()}};d.append(r);return d}))}
+function cdraw(){$("cl").replaceChildren(...C.map((c,i)=>{const d=el("div",gn(c.g)+": "+c.t+(c.d?" — "+c.d:""));d.className="camp";const r=el("button","حذف");r.onclick=()=>{if(confirm("حذف شود؟")){C.splice(i,1);csave()}};d.append(r);return d}))}
 function csave(){try{localStorage.setItem(CK,JSON.stringify(C))}catch{}cdraw()}
 (async()=>{try{const l=localStorage.getItem(CK);if(l)C=JSON.parse(l);else{const r=await fetch("camps.json?"+Date.now());if(r.ok)C=await r.json()}}catch{}cdraw()})();
-$("cf").onsubmit=e=>{e.preventDefault();C.push({t:$("ct").value.trim(),d:$("cdate").value.trim(),x:$("cx").value.trim()});csave();$("cf").reset()};
+$("cf").onsubmit=e=>{e.preventDefault();C.push({t:$("ct").value.trim(),d:$("cdate").value.trim(),x:$("cx").value.trim(),g:$("cg").value});csave();$("cf").reset()};
 $("cpub").onclick=()=>dl("camps.json",C);
 try{$("ch").value=localStorage.getItem("zarban-challenge")||""}catch{}
 $("ch").oninput=()=>{try{localStorage.setItem("zarban-challenge",$("ch").value)}catch{}};
 let H=[];const HK="zarban-homework";
-function hdraw(){$("hl").replaceChildren(...H.map((h,i)=>{const d=el("div",h.w+"\n"+h.x);d.className="camp";d.style.whiteSpace="pre-line";const r=el("button","حذف");r.onclick=()=>{if(confirm("حذف شود؟")){H.splice(i,1);hsave()}};d.append(r);return d}))}
+function hdraw(){$("hl").replaceChildren(...H.map((h,i)=>{const d=el("div",gn(h.g)+": "+h.w+"\n"+h.x);d.className="camp";d.style.whiteSpace="pre-line";const r=el("button","حذف");r.onclick=()=>{if(confirm("حذف شود؟")){H.splice(i,1);hsave()}};d.append(r);return d}))}
 function hsave(){try{localStorage.setItem(HK,JSON.stringify(H))}catch{}hdraw()}
 (async()=>{try{const l=localStorage.getItem(HK);if(l)H=JSON.parse(l);else{const r=await fetch("homework.json?"+Date.now());if(r.ok)H=await r.json()}}catch{}hdraw()})();
-$("hf").onsubmit=e=>{e.preventDefault();H.push({w:$("hwk").value.trim(),x:$("hx").value.trim()});hsave();$("hf").reset()};
+$("hf").onsubmit=e=>{e.preventDefault();H.push({w:$("hwk").value.trim(),x:$("hx").value.trim(),g:$("hg").value});hsave();$("hf").reset()};
 $("hpub").onclick=()=>dl("homework.json",H);
 
 $("q").oninput=()=>{for(const c of $("list").children)c.hidden=!!c.dataset.off||!c.firstChild.textContent.includes($("q").value.trim())};
@@ -165,14 +166,14 @@ if(get()){main.hidden=nav.hidden=true;const L=el("form","");L.className="card";L
  L.onsubmit=async e=>{e.preventDefault();if(await hash(L.querySelector("input").value)===get()){L.remove();main.hidden=nav.hidden=false}else alert("رمز اشتباه است.")}}
 
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-function weeks(){const d=new Date();d.setHours(12,0,0,0);const w=G==="a"?2:4;while(d.getDay()!==w)d.setDate(d.getDate()-1);
+function weeks(){const d=new Date();d.setHours(12,0,0,0);const w=DAY[G];while(d.getDay()!==w)d.setDate(d.getDate()-1);
  const l=[];for(let i=0;i<12;i++){l.push(iso(d));d.setDate(d.getDate()-7)}return l}
 function score(){const all=[...new Set([...weeks(),...Object.keys(A)])].sort(),first=all.findIndex(k=>A[k]);
  if(first<0){if(Object.keys(A).length)$("s0").value=0;return}
  const h=all.slice(first);$("s0").value=Math.round(h.filter(k=>A[k]).length/h.length*200)/10}
 function attDraw(){$("att").replaceChildren(...weeks().map(k=>{const l=el("label",""),c=el("input","");c.type="checkbox";c.checked=!!A[k];
- c.onchange=()=>{A[k]=c.checked?1:0;score()};l.append(c,(G==="a"?"سه‌شنبه ":"پنجشنبه ")+new Date(k+"T12:00").toLocaleDateString("fa-IR-u-ca-persian",{day:"numeric",month:"long"}));return l}))}
-const pick=el("div","");pick.className="card";pick.innerHTML='<h2>کدام کلاس؟</h2><div class="row"><button type="button" data-g="a">🧔 بزرگسالان</button><button type="button" data-g="k">🧒 کودکان</button></div>';
+ c.onchange=()=>{A[k]=c.checked?1:0;score()};l.append(c,DN[G]+new Date(k+"T12:00").toLocaleDateString("fa-IR-u-ca-persian",{day:"numeric",month:"long"}));return l}))}
+const pick=el("div","");pick.className="card";pick.innerHTML='<h2>کدام کلاس؟</h2><div class="row"><button type="button" data-g="a">🧔 بزرگسالان</button><button type="button" data-g="t">🧑 نوجوانان</button><button type="button" data-g="k">🧒 نونهالان</button></div>';
 function pickG(g){G=g;A={};$("f").reset();$("s0").value="";document.body.classList.remove("nog");
  for(const b of pick.querySelectorAll("button"))b.style.opacity=b.dataset.g===g?1:.45;attDraw();draw()}
 for(const b of pick.querySelectorAll("button"))b.onclick=()=>pickG(b.dataset.g);
@@ -190,7 +191,7 @@ function regDraw(){const k=$("day").value;rows=S.filter(s=>s.g===G).map(s=>{cons
  const ins=NM.map((n,i)=>{const l=el("label",n),x=el("input","");x.type="number";x.min=0;x.max=20;x.step=.25;x.inputMode="decimal";x.value=old?.s[i]??"";x.oninput=()=>{if(x.value!=="")c.checked=true};l.append(x);ns.append(l);return x});
  d.append(top,ns);return {s,d,c,ins}});
  $("rows").replaceChildren(...(rows.length?rows.map(r=>r.d):[el("p","در این کلاس شاگردی نیست. از بخش «شاگردها» اضافه کنید.")]))}
-function regDates(){$("day").replaceChildren(...weeks().map(k=>{const o=el("option",(G==="a"?"سه‌شنبه ":"پنجشنبه ")+fdate(k));o.value=k;return o}));regDraw()}
+function regDates(){$("day").replaceChildren(...weeks().map(k=>{const o=el("option",DN[G]+fdate(k));o.value=k;return o}));regDraw()}
 $("day").onchange=regDraw;
 $("ss").onclick=()=>{const k=$("day").value;if(!rows.length)return;
  if(rows.some(r=>r.ins.some(x=>x.value!==""&&!(+x.value>=0&&+x.value<=20))))return alert("نمره باید بین ۰ تا ۲۰ باشد.");
