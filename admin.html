@@ -79,6 +79,8 @@ section:not([hidden])>*,#work:not([hidden])>*{animation:rise .5s cubic-bezier(.2
 .seg button{flex:1;padding:10px}.seg button:hover,.chips button:hover{transform:translateY(-2px);box-shadow:0 5px 12px #1565ff33}
 .seg button.on,.chips button.on{background:var(--b);color:#fff;border-color:var(--b)}.chips button.yes{background:#e4f8ec;border-color:#22a35a}.chips button.no{background:#fdeaea;border-color:#d64545}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 10px}#list{margin-top:8px}
+.att{overflow-x:auto}.att table{border-collapse:collapse;width:100%}.att th,.att td{border:1px solid var(--line);padding:8px 6px;text-align:center;white-space:nowrap}
+.att th:first-child{position:sticky;right:0;background:#fff;text-align:right}.att input[type=checkbox]{width:24px;height:24px}
 </style>
 <style>*{-webkit-tap-highlight-color:transparent}button,nav,label{-webkit-user-select:none;user-select:none}</style>
 </head>
@@ -86,9 +88,9 @@ section:not([hidden])>*,#work:not([hidden])>*{animation:rise .5s cubic-bezier(.2
 <main><h1>مدیریت کلاس <small>ضربان ظهور</small></h1>
 <section id="t0">
 <div class="card"><h2>۱. کلاس</h2><div class="seg" id="cls0"></div></div>
+<div class="card" id="ac" hidden><h2>🗓 حضور و غیاب</h2><label>ماه<select id="mon"></select></label><div id="attw"></div></div>
 <div class="card" id="c2" hidden><h2>۲. دانش‌آموز</h2><div class="chips" id="studs"></div></div>
-<div id="work" hidden><div class="card"><h2>🗓 حضور و غیاب <b id="pct"></b></h2><p>هر بار زدن: حاضر ← غایب ← ثبت‌نشده</p><div class="chips" id="att"></div></div>
-<div class="card"><h2>💎 گنجینه‌ها</h2><p>گوهر کنار صفحه را بکشید و رها کنید (یا رویش بزنید). زدن روی گوهر برگه: تیک ← حذف.</p><div id="gboard"></div></div></div>
+<div id="work" hidden><div class="card"><h2>💎 گنجینه‌ها</h2><p>گوهر کنار صفحه را بکشید و رها کنید (یا رویش بزنید). زدن روی گوهر برگه: تیک ← حذف.</p><div id="gboard"></div></div></div>
 </section>
 <section id="t1" hidden>
 <form class="card" id="f"><h2>افزودن یا ویرایش شاگرد</h2><div class="two"><label>نام<input id="n" required></label><label>کلاس<select id="cls" required></select></label>
@@ -132,16 +134,27 @@ let S=load("zarban-students",[]),H=load("zarban-homework",[]),C=load("zarban-cam
 const save=()=>put("zarban-students",S),cur=()=>S.find(s=>s.u===U&&s.g===G),today=()=>new Date().toLocaleDateString("fa-IR");
 for(const id of ["cls","hg","cg"]){const first=el("option",id==="cls"?"انتخاب کنید…":"همهٔ کلاس‌ها");first.value="";$(id).append(first,...Object.entries(GN).map(([v,t])=>{const o=el("option",t);o.value=v;return o}))}
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-function weeks(){const d=new Date();d.setHours(12,0,0,0);while(d.getDay()!==DAY[G])d.setDate(d.getDate()-1);return Array.from({length:12},()=>{const k=iso(d);d.setDate(d.getDate()-7);return k})}
+const part=(d,o)=>d.toLocaleDateString("fa-IR-u-ca-persian",o);
+const MONTHS={};
+for(let d=new Date(2026,11,22,12);d<new Date(Math.max(Date.now()+366*864e5,new Date(2028,2,19)));d.setDate(d.getDate()+1)){const m=part(d,{year:"numeric",month:"long"});(MONTHS[m]=MONTHS[m]||[]).push(new Date(d))}
+for(const m in MONTHS)$("mon").append(el("option",m));
+{const m=part(new Date(),{year:"numeric",month:"long"});if(MONTHS[m])$("mon").value=m}
 const sesOf=s=>s.ses||Object.fromEntries(Object.entries(s.att||{}).map(([k,p])=>[k,{p}]));
-const attn=s=>{const v=Object.values(sesOf(s));return v.length?v.filter(x=>x.p).length/v.length:null};
+const attn=s=>{const held=new Set(S.filter(x=>x.g===s.g).flatMap(x=>Object.keys(sesOf(x)))),v=sesOf(s);return held.size?[...held].filter(k=>v[k]?.p).length/held.size:null};
+function grid(l){
+ const old=$("attw").firstChild?.scrollLeft||0,w=el("div",null,"att"),t=el("table"),dates=MONTHS[$("mon").value].filter(d=>d.getDay()===DAY[G]),head=t.insertRow();
+ head.append(el("th","نام"),...dates.map(d=>el("th",part(d,{day:"numeric"}))),el("th","کل"));
+ for(const s of l){const r=t.insertRow(),ses=sesOf(s),a=attn(s);r.append(el("th",s.n));
+  for(const d of dates){const k=iso(d),c=el("input");c.type="checkbox";c.checked=!!ses[k]?.p;c.setAttribute("aria-label",s.n+" "+part(d,{day:"numeric",month:"long"}));
+   c.onchange=()=>{s.ses=sesOf(s);if(c.checked)s.ses[k]={p:1};else delete s.ses[k];delete s.att;save();draw()};r.insertCell().append(c)}
+  r.insertCell().textContent=a===null?"—":fa(Math.round(a*100))+"٪"}
+ w.append(t);$("attw").replaceChildren(l.length?w:el("p","در این کلاس شاگردی نیست."));w.scrollLeft=old}
 function draw(){
  $("cls0").replaceChildren(...Object.entries(GN).map(([g,t])=>btn(IC[g]+" "+t+" ("+fa(S.filter(s=>s.g===g).length)+")",()=>{G=g;U="";draw()},g===G?"on":"")));
- $("c2").hidden=!G;const l=S.filter(s=>s.g===G);
+ $("c2").hidden=$("ac").hidden=!G;const l=S.filter(s=>s.g===G);if(G)grid(l);
  $("studs").replaceChildren(...(l.length?l.map(s=>btn(s.n,()=>{U=s.u;draw()},s.u===U?"on":"")):[el("p","در این کلاس شاگردی نیست؛ از «شاگردها» اضافه کنید.")]));
  const s=cur();$("work").hidden=!s;$("tray").hidden=!s||$("t0").hidden;$("gboard").replaceChildren();
- if(s){const ses=sesOf(s),a=attn(s);$("pct").textContent=a===null?"":fa(Math.round(a*100))+"٪";
-  $("att").replaceChildren(...weeks().map(k=>{const v=ses[k],b=btn((v?v.p?"✅ ":"❌ ":"▫️ ")+new Date(k+"T12:00").toLocaleDateString("fa-IR",{weekday:"short",day:"numeric",month:"long"}),()=>{s.ses=sesOf(s);if(!v)s.ses[k]={p:1};else if(v.p)s.ses[k]={...v,p:0};else delete s.ses[k];delete s.att;save();draw()},v?v.p?"yes":"no":"");return b}));
+ if(s){
   $("gboard").append(gems(s.gm,(k,i)=>{const st=s.gm?.[k]?.[i]||"0";if(st!=="0")gset(s,k,i,st==="1"?"2":"0")},s.gd))}
  $("list").replaceChildren(...S.filter(s=>s.n.includes($("q").value.trim())).map(s=>{const d=el("div",null,"stu");d.append(el("b",s.n),el("div",(GN[s.g]||"⚠️ بدون کلاس")+" • "+s.u+" • رمز: "+s.p),
   btn("ویرایش",()=>{$("n").value=s.n;$("u").value=s.u;$("pw").value=s.p;$("cls").value=s.g||"";$("f").scrollIntoView()}),btn("پاک کردن پیام‌ها",()=>{if(confirm("پیام‌ها پاک شوند؟")){s.m=[];save()}}),btn("حذف",()=>{if(confirm("حذف شود؟")){S.splice(S.indexOf(s),1);save();draw()}}));return d}));
@@ -163,10 +176,11 @@ for(const [k,name] of TR){const short=name.replace("گنجینهٔ ",""),b=btn("
 const nav=document.querySelector("nav");
 ["💎 ثبت","👥 شاگردها","📝 برنامه","⚙️ انتشار"].forEach((t,i)=>nav.append(btn(t,()=>tab(i))));
 function tab(i){[...nav.children].forEach((b,j)=>{b.className=i===j?"on":"";$("t"+j).hidden=i!==j});draw();scrollTo(0,0)}
+tab(0);
 $("f").onsubmit=e=>{e.preventDefault();const u=norm($("u").value),o=S.find(s=>s.u===u),n=$("n").value.trim();if(o&&o.n!==n&&!confirm("این نام کاربری برای "+o.n+" است. جایگزین شود؟"))return;
  const abc="abcdefghjkmnpqrstuvwxyz23456789",s=o||{u,m:[]};Object.assign(s,{n,g:$("cls").value,p:$("pw").value.trim()||o?.p||[...crypto.getRandomValues(new Uint32Array(12))].map(x=>abc[x%abc.length]).join("")});
  const t=$("pm").value.trim();if(t)(s.m=s.m||[]).push({d:today(),t});if(!o)S.push(s);save();$("f").reset();draw()};
-$("q").oninput=draw;
+$("q").oninput=draw;$("mon").onchange=draw;
 $("hf").onsubmit=e=>{e.preventDefault();H.push({w:$("hwk").value.trim(),x:$("hx").value.trim(),g:$("hg").value});put("zarban-homework",H);$("hf").reset();draw()};
 $("cf").onsubmit=e=>{e.preventDefault();C.push({t:$("ct").value.trim(),d:$("cdate").value.trim(),x:$("cx").value.trim(),g:$("cg").value});put("zarban-camps",C);$("cf").reset();draw()};
 $("af").onsubmit=e=>{e.preventDefault();const t=$("am").value.trim();if(!t||!S.length)return;S.forEach(s=>(s.m=s.m||[]).push({d:today(),t}));save();$("af").reset();alert("پیام اضافه شد.")};
@@ -358,8 +372,9 @@ const CDN="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/";
 let lib;
 const loadLib=()=>lib||(lib=new Promise((ok,no)=>{const s=el("script");s.src=CDN+"dist/face-api.js";s.onload=ok;s.onerror=no;document.head.append(s)})
   .then(()=>Promise.all(["tinyFaceDetector","faceLandmark68TinyNet","faceRecognitionNet"].map(n=>faceapi.nets[n].loadFromUri(CDN+"model/")))).catch(e=>{lib=null;throw e}));
-const faces=src=>faceapi.detectAllFaces(src,new faceapi.TinyFaceDetectorOptions({inputSize:416,scoreThreshold:.5})).withFaceLandmarks(true).withFaceDescriptors();
+const faces=src=>faceapi.detectAllFaces(src,new faceapi.TinyFaceDetectorOptions({inputSize:320,scoreThreshold:.5})).withFaceLandmarks(true).withFaceDescriptors();
 const FACES=[[-0.1841,0.1237,0.0399,-0.0496,-0.0508,0.046,-0.0632,-0.023,0.1378,-0.1108,0.2165,0.0105,-0.2874,-0.0534,-0.0058,0.1136,-0.1117,-0.0926,-0.1234,-0.0618,0.1079,0.0702,-0.0092,0.0672,-0.1585,-0.3286,-0.0844,-0.0748,-0.0421,-0.1185,0.0192,-0.0243,-0.1579,-0.0301,-0.0035,0.0449,-0.0058,-0.0107,0.1705,0.0101,-0.1936,0.0337,0.0796,0.2668,0.1447,0.1032,0.0282,-0.045,0.0712,-0.2017,0.0355,0.1458,0.1641,0.0348,0.0881,-0.1956,-0.0359,0.1683,-0.1585,0.0313,-0.0297,-0.0455,0.0184,-0.0422,0.2282,0.0903,-0.1634,-0.0776,0.1905,-0.1095,-0.0142,0.103,-0.1557,-0.2093,-0.2742,0.0767,0.462,0.1344,-0.134,0.002,-0.07,-0.011,0.0098,0.0825,-0.1308,-0.0415,0.0022,0.0721,0.1975,0.0673,-0.0491,0.1599,0.0595,0.0078,0.0067,-0.0196,-0.0682,-0.0665,-0.095,0.037,-0.1183,-0.0933,0.0145,0.1068,-0.1773,0.1057,0.0512,-0.0797,-0.0799,0.1583,-0.1161,-0.024,0.1059,-0.2921,0.1665,0.2013,0.0542,0.1652,0.0776,0.0871,0.0263,0.0169,-0.1449,-0.0946,0.1097,-0.0603,0.1465,0.0034],[0.0055,0.0703,0.1075,-0.1145,-0.0913,0.0286,-0.0865,-0.0432,0.1884,-0.023,0.2322,0.0164,-0.2726,-0.0633,-0.0085,0.0129,-0.0801,-0.0621,-0.0767,-0.1177,-0.0951,-0.0106,0.065,-0.0143,-0.126,-0.3147,-0.0896,-0.1211,0.1609,-0.2148,0.007,0.047,-0.1855,-0.0795,-0.0416,0.0632,-0.0562,-0.0896,0.245,-0.0217,-0.09,-0.0086,0.0148,0.2207,0.1627,0.0149,0.076,-0.1099,0.1562,-0.2073,0.1386,0.1567,0.1412,0.0651,0.1416,-0.1791,0.0644,0.0948,-0.2404,0.1041,0.0633,0.0312,-0.0793,-0.0612,0.1973,0.0821,-0.0729,-0.169,0.18,-0.155,0.017,0.1867,-0.0828,-0.1003,-0.2904,0.0405,0.3018,0.1411,-0.1758,0.0325,-0.1392,-0.0939,0.0019,-0.0259,-0.1236,-0.0277,-0.0527,0.0239,0.1547,0.0221,-0.0186,0.1327,0.0566,0.0436,0.0232,0.0701,-0.1591,-0.0392,-0.1069,0.0352,0.043,-0.1091,-0.0085,0.0791,-0.239,0.2133,0.0316,-0.0908,0.02,-0.0269,-0.0744,-0.013,0.2534,-0.4093,0.1983,0.1432,0.0456,0.1133,0.0315,0.0797,-0.0365,-0.0465,-0.1091,-0.095,-0.0643,-0.1088,-0.0078,0.0605],[-0.0488,0.0268,0.0559,-0.1067,-0.0714,-0.066,-0.0198,0.013,0.1677,0.0217,0.1583,-0.0685,-0.2684,-0.0091,-0.0322,0.0301,-0.1267,-0.0915,-0.1125,-0.17,-0.0175,-0.0551,-0.0095,0.0171,-0.1401,-0.2855,-0.0206,-0.174,0.1663,-0.1514,0.0917,0.0368,-0.1814,-0.1143,-0.0099,0.0677,-0.0188,-0.0736,0.2874,-0.064,-0.0911,0.0122,0.0803,0.2573,0.1564,0.0492,0.0932,-0.0762,0.1408,-0.2632,0.087,0.1773,0.1076,0.0789,0.143,-0.1979,0.0482,0.1522,-0.2242,0.1681,0.0876,0.0844,-0.0942,-0.1089,0.1847,0.0106,-0.1029,-0.1156,0.1753,-0.1932,0.0145,0.137,-0.0886,-0.1253,-0.233,0.0705,0.3356,0.1596,-0.1441,0.0408,-0.087,-0.0772,0.0303,-0.0441,-0.1032,-0.051,-0.0148,0.0238,0.1628,0.0402,0.0371,0.1002,0.0458,-0.0289,-0.0433,0.0182,-0.1791,-0.0145,-0.1178,0.0232,0.0639,-0.1155,0.0268,0.0645,-0.2372,0.1524,-0.0138,-0.0896,-0.021,0.047,-0.0616,-0.0015,0.2735,-0.2772,0.2008,0.2312,0.0547,0.0802,0.0403,0.0488,0.0288,0.049,-0.1584,-0.0811,-0.0797,-0.0914,-0.0238,0.0368]];
+const mine=()=>{try{return JSON.parse(localStorage.getItem("zarban-faces"))||[]}catch{return []}};
 async function face(){
   fresh("مرحلهٔ ۳ از ۳","در حال آماده‌سازی تشخیص چهره…");
   try{await loadLib()}catch{return retry("بارگیری نشد؛ اینترنت را بررسی کنید")}
@@ -372,20 +387,30 @@ async function scan(){
   v.style.cssText="display:block;margin:auto;width:220px;height:220px;border-radius:50%;object-fit:cover;transform:scaleX(-1);border:3px solid #e5e5e5;box-shadow:0 0 30px #e5e5e5";
   step.replaceChildren(v);
   let stream;
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});v.srcObject=stream;await v.play()}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:480},height:{ideal:480}}});v.srcObject=stream;await v.play()}
   catch{return retry("اجازهٔ دوربین را بدهید")}
-  const known=FACES.map(f=>Float32Array.from(f)),stop=()=>stream.getTracks().forEach(t=>t.stop());let end=0,hits=0;
+  const known=FACES.concat(mine()).map(f=>Float32Array.from(f)),stop=()=>stream.getTracks().forEach(t=>t.stop());let end=0,hits=0;
   try{
     while((!end||Date.now()<end)&&G.isConnected){
       const r=await faces(v);end=end||Date.now()+30000;
       if(r.length===1&&known.some(f=>faceapi.euclideanDistance(f,r[0].descriptor)<.5)){hits++;v.style.borderColor="#ffffff";msg.textContent="در حال تأیید…"}
       else{hits=0;v.style.borderColor=r.length?"#b4b4b4":"#e5e5e5";msg.textContent=r.length?"چهره شناخته نشد":"به دوربین نگاه کنید"}
-      if(hits>=3){stop();return enter()}
-      await new Promise(ok=>setTimeout(ok,200));
+      if(hits>=2){stop();return enter()}
+      await new Promise(ok=>setTimeout(ok,50));
     }
     stop();retry("چهره تأیید نشد");
   }catch{stop();retry("خطا در تشخیص چهره")}
 }
+loadLib().catch(()=>{});
+const en=el("div",null,"card");
+en.innerHTML='<h2>📷 عکس چهره برای ورود</h2><p>فقط روی همین دستگاه ذخیره می‌شود. عکس روشن و روبه‌رو انتخاب کنید.</p><input type="file" accept="image/*"><p aria-live="polite"></p>';
+$("t3").append(en);
+en.querySelector("input").onchange=async e=>{const note=en.querySelector("p[aria-live]"),f=e.target.files[0];if(!f)return;note.textContent="در حال بررسی…";const url=URL.createObjectURL(f);
+  try{await loadLib();const img=new Image();img.src=url;await img.decode();const r=await faces(img);
+    if(r.length!==1)note.textContent="باید دقیقاً یک چهره در عکس باشد.";
+    else{localStorage.setItem("zarban-faces",JSON.stringify([...mine(),Array.from(r[0].descriptor)].slice(-3)));note.textContent="✅ ثبت شد."}}
+  catch{note.textContent="ثبت نشد؛ اینترنت را بررسی و دوباره امتحان کنید."}
+  URL.revokeObjectURL(url);e.target.value=""};
 pattern();
 const c=q("canvas"),x=c.getContext("2d");
 if(!x||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
