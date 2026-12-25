@@ -100,9 +100,23 @@ nav{gap:2px;padding-top:4px}nav button{padding:4px 7px;font-size:.75rem}
 .att th:first-child{position:static;width:32%;padding-right:4px}
 .att input[type=checkbox]{width:19px;height:19px;vertical-align:middle}
 </style>
-<style>.rkrow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}.rkrow small{color:#5b6887}
-.rk{display:grid;grid-template-columns:30% 1fr auto;gap:6px;align-items:center;margin:6px 0;font-size:.75rem}.rk>span{overflow-wrap:anywhere}
-.rkb{display:flex;height:10px;border-radius:6px;background:#e6ecf7;overflow:hidden}.rkb i{display:block;height:100%}</style>
+<style>
+.rtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.rtile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center}
+.rtile b{display:block;font-size:1.25rem;color:var(--n)}.rtile span{font-size:.72rem;color:#5b6887}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:10px 0;padding:14px 10px 0;border-radius:20px;background:radial-gradient(circle at 50% 0,#2b5fd0,#062468 75%);color:#fff;text-align:center}
+.pod{flex:1;min-width:0;max-width:130px}.pod b{display:block;font-size:.8rem;overflow-wrap:anywhere;margin:2px 0 6px}.medal{font-size:1.9rem}
+.p1{order:2}.p2{order:1}.p3{order:3}
+.step{height:36px;border-radius:12px 12px 0 0;display:grid;place-items:center;font-size:1.3rem;color:#3b2508;background:linear-gradient(#e8c3a4,#b9774a)}
+.p1 .step{height:70px;background:linear-gradient(#ffe58a,#e0a100)}.p2 .step{height:52px;background:linear-gradient(#eef2f8,#a9b4c6)}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:8px 0}
+.rcard summary{list-style:none;cursor:pointer}.rcard summary::-webkit-details-marker{display:none}
+.rhead{display:flex;align-items:center;gap:8px}.rhead b{flex:1;min-width:0}.rhead small{color:var(--b)}
+.rnum{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e3f0ff;color:var(--n)}
+.rk{display:grid;grid-template-columns:34px 1fr 52px;gap:8px;align-items:center;margin:6px 0 0;font-size:.75rem}
+.rkb{height:9px;border-radius:6px;background:#eaeff8;overflow:hidden}.rkb i{display:block;height:100%;border-radius:6px}
+.rnote{text-align:center;font-size:.72rem;color:#5b6887}
+</style>
 </head>
 <body>
 <main><h1>مدیریت کلاس <small>ضربان ظهور</small></h1>
@@ -128,7 +142,7 @@ nav{gap:2px;padding-top:4px}nav button{padding:4px 7px;font-size:.75rem}
 <div class="card"><h2>انتشار و پشتیبان</h2><p>بعد از اتصال همگام‌سازی، انتشار خودکار است. دکمه‌های زیر برای پشتیبان‌اند.</p><button type="button" id="pub">دانلود data.json</button> <button type="button" id="bak">دانلود پشتیبان (خصوصی)</button><label>بازگرداندن پشتیبان<input type="file" id="imp" accept=".json"></label></div>
 </section>
 <section id="t4" hidden>
-<div class="card"><h2>🏆 رتبه‌بندی: کلاس را انتخاب کنید</h2><div class="seg" id="rcls"></div></div>
+<div class="card"><h2>کدام کلاس؟</h2><div class="seg" id="rcls"></div></div>
 <div id="rank"></div>
 </section></main><nav></nav><div id="tray" hidden></div>
 <script>
@@ -173,36 +187,28 @@ function grid(l){
    c.onchange=()=>{s.ses=sesOf(s);if(c.checked)s.ses[k]={p:1};else delete s.ses[k];delete s.att;save();draw()};r.insertCell().append(c)}
   r.insertCell().textContent=a===null?"—":fa(Math.round(a*100))+"٪"}
  w.append(t);$("attw").replaceChildren(l.length?w:el("p","در این کلاس شاگردی نیست."));w.scrollLeft=old}
-let RG="",RS="all";
+let RG="";
 function ranking(){
  $("rcls").replaceChildren(...Object.entries(GN).map(([g,t])=>btn(IC[g]+" "+t,()=>{RG=g;draw()},g===RG?"on":"")));
- const box=$("rank");box.replaceChildren();if(!RG)return;
+ const box=$("rank"),opened=box.querySelector("details[open]")?.dataset.u;box.replaceChildren();if(!RG)return;
  const l=S.filter(s=>s.g===RG);
- if(!l.length){box.append(el("p","در این کلاس شاگردی نیست."));return}
- const pct=x=>fa(Math.round(x*100))+"٪",card=t=>{const d=el("div",null,"card");d.append(el("h2",t));box.append(d);return d};
- const bar=(label,value,parts)=>{const d=el("div",null,"rk"),b=el("div",null,"rkb");for(const [w,c] of parts){const i=el("i");i.style.cssText="width:"+w*100+"%;background:"+c;b.append(i)}d.append(el("span",label),b,el("span",value));return d};
- const COL={q:"#1565ff",p:"#0f8a5f",a:"#d99a00"};
- const gem=(s,k)=>(s.gm?.[k]||"").replace(/0/g,"").length;
- const rows=l.map(s=>({s,a:attn(s)||0,has:attn(s)!==null,n:count(s)})),max=Math.max(1,...rows.map(r=>r.n));
- rows.forEach(r=>r.all=(r.a+r.n/max)/2);
- const key={all:r=>r.all,att:r=>r.a,gem:r=>r.n}[RS];
- rows.sort((x,y)=>key(y)-key(x)||x.s.n.localeCompare(y.s.n,"fa"));
- const held=[...new Set(l.flatMap(s=>Object.keys(sesOf(s))))].sort();
- const st=card("📊 آمار کلاس");
- st.append(el("div","شاگردها: "+fa(l.length)+" • جلسه‌ها: "+fa(held.length)),el("div","میانگین حضور: "+(held.length?pct(rows.reduce((t,r)=>t+r.a,0)/rows.length):"—")+" • کل گوهرها: "+fa(rows.reduce((t,r)=>t+r.n,0))));
- const rk=card("🥇 رده‌بندی"),seg=el("div",null,"seg");
- for(const [v,t] of [["all","مجموع"],["att","حضور"],["gem","گوهر"]])seg.append(btn(t,()=>{RS=v;draw()},v===RS?"on":""));
- rk.append(seg);
- for(const r of rows){const place=1+rows.filter(o=>key(o)>key(r)).length,d=el("div",null,"rkrow");
-  d.append(el("b",(["🥇","🥈","🥉"][place-1]||fa(place)+".")+" "+r.s.n),el("small","حضور "+(r.has?pct(r.a):"—")+" • گوهر "+fa(r.n)+(RS==="all"?" • امتیاز "+fa(Math.round(r.all*100)):"")));rk.append(d)}
- const c1=card("🗓 نمودار حضور شاگردها");
- for(const r of rows)c1.append(bar(r.s.n,r.has?pct(r.a):"—",[[r.a,"#1565ff"]]));
- const c2=card("💎 نمودار گوهرها");
- c2.append(el("small","آبی: قرآنی • سبز: پرورشی • طلایی: آموزشی"));
- for(const r of rows)c2.append(bar(r.s.n,fa(r.n),TR.map(([k])=>[gem(r.s,k)/max,COL[k]])));
- const c3=card("📈 حضور کلاس در جلسه‌های اخیر");
- for(const k of held.slice(-8)){const n=l.filter(s=>sesOf(s)[k]?.p).length;c3.append(bar(part(new Date(k+"T12:00"),{month:"long",day:"numeric"}),fa(n)+" از "+fa(l.length),[[n/l.length,"#0f8a5f"]]))}
- if(!held.length)c3.append(el("p","هنوز حضوری ثبت نشده است."));
+ if(!l.length){box.append(el("p","در این کلاس هنوز شاگردی ثبت نشده است."));return}
+ const div=(c,...kids)=>{const d=el("div",null,c);d.append(...kids);return d},pct=x=>fa(Math.round(x*100))+"٪";
+ const held=new Set(l.flatMap(s=>Object.keys(sesOf(s))));
+ const rows=l.map(s=>({s,a:attn(s)||0,n:count(s),came:[...held].filter(k=>sesOf(s)[k]?.p).length})),max=Math.max(1,...rows.map(r=>r.n));
+ rows.forEach(r=>r.score=(r.a+r.n/max)/2);
+ rows.sort((x,y)=>y.score-x.score||x.s.n.localeCompare(y.s.n,"fa"));
+ rows.forEach(r=>r.place=1+rows.filter(o=>o.score>r.score).length);
+ const tile=(v,t)=>div("rtile",el("b",v),el("span",t));
+ box.append(div("rtiles",tile(fa(l.length),"شاگرد"),tile(held.size?pct(rows.reduce((t,r)=>t+r.a,0)/l.length):"—","میانگین حضور"),tile(fa(rows.reduce((t,r)=>t+r.n,0)),"گوهر کلاس")));
+ const top=rows.filter(r=>r.score>0).slice(0,3);
+ if(top.length)box.append(div("podium",...top.map((r,i)=>div("pod p"+(i+1),el("span",["🥇","🥈","🥉"][Math.min(r.place,3)-1],"medal"),el("b",r.s.n),div("step",el("span",fa(r.place)))))));
+ const bar=(t,v,w,c)=>{const i=el("i"),b=div("rkb",i);i.style.cssText="width:"+w*100+"%;background:"+c;return div("rk",el("span",t),b,el("span",v))};
+ for(const r of rows){const d=el("details",null,"rcard"),sum=el("summary");d.dataset.u=r.s.u;d.open=r.s.u===opened;
+  sum.append(div("rhead",el("span",fa(r.place),"rnum"),el("b",r.s.n),el("small","جزئیات")),
+   bar("حضور",held.size?fa(r.came)+" از "+fa(held.size):"—",r.a,"#1565ff"),bar("گوهر",fa(r.n),r.n/max,"#e0a100"));
+  d.append(sum,div("rtiles",...TR.map(([k,name])=>tile(fa((r.s.gm?.[k]||"").replace(/0/g,"").length),name.replace("گنجینهٔ ","")))));box.append(d)}
+ box.append(el("p","رتبه از روی حضور و تعداد گوهرها (هر کدام نصف) حساب می‌شود.","rnote"));
 }
 function draw(){
  ranking();
@@ -230,8 +236,8 @@ for(const [k,name] of TR){const short=name.replace("گنجینهٔ ",""),b=btn("
  b.onpointerup=e=>{if(over){const c=document.elementFromPoint(e.clientX,e.clientY)?.closest(".gc");add(k,c?+c.dataset.i:-1)}clear()};
  b.onpointercancel=clear;b.onclick=()=>{if(!moved)add(k,-1);moved=false};$("tray").append(b)}
 const nav=document.querySelector("nav");
-["💎 ثبت","👥 شاگردها","📝 برنامه","⚙️ انتشار","🏆 رتبه"].forEach((t,i)=>nav.append(btn(t,()=>tab(i))));
-function tab(i){[...nav.children].forEach((b,j)=>{b.className=i===j?"on":"";$("t"+j).hidden=i!==j});draw();scrollTo(0,0)}
+["💎 ثبت","👥 شاگردها","📝 برنامه","🏆 رتبه‌ها","⚙️ انتشار"].forEach((t,i)=>nav.append(btn(t,()=>tab(i))));
+function tab(i){[...nav.children].forEach((b,j)=>{b.className=i===j?"on":"";$("t"+[0,1,2,4,3][j]).hidden=i!==j});draw();scrollTo(0,0)}
 tab(0);
 $("f").onsubmit=e=>{e.preventDefault();const u=norm($("u").value),o=S.find(s=>s.u===u),n=$("n").value.trim();if(o&&o.n!==n&&!confirm("این نام کاربری برای "+o.n+" است. جایگزین شود؟"))return;
  const abc="abcdefghjkmnpqrstuvwxyz23456789",s=o||{u,m:[]};Object.assign(s,{n,g:$("cls").value,p:$("pw").value.trim()||o?.p||[...crypto.getRandomValues(new Uint32Array(12))].map(x=>abc[x%abc.length]).join("")});
