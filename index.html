@@ -154,8 +154,14 @@ nav button{font-family:Doran!important;font-size:.72rem!important;word-spacing:n
 <body>
 <div id="gate"><form id="gf"><h1>ضربان ظهور</h1><div class="line"></div><p>اللَّهُمَّ عَجِّلْ لِوَلِيِّكَ الْفَرَجَ</p><p>برای ورود، رمز را وارد کنید</p>
 <div style="position:relative;direction:ltr"><input type="password" id="gp" placeholder="رمز ورود" autocomplete="current-password" autocapitalize="off" required><button type="button" id="eye" aria-label="نمایش رمز"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></div><button>ورود</button><p id="gerr" role="alert"></p></form></div>
-<script>document.getElementById("gf").onsubmit=async e=>{e.preventDefault();const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(document.getElementById("gp").value.trim()));
-if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")==="7685cdbf70975c5af874f89b164e3efe4b3ea96bdb636dd083d084fefc00c190"){try{sessionStorage.setItem("zarban-gate","1")}catch{}document.documentElement.classList.remove("locked");scrollTo(0,0)}else document.getElementById("gerr").textContent="رمز درست نیست."};</script>
+<style>.vf{display:flex;align-items:center;justify-content:center;gap:8px}.vf.wait::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;border:2px solid #8fd3ff40;border-top-color:#8fd3ff;animation:vspin .8s linear infinite}.vf.ok{color:#4ade80!important;font-weight:bold}#gerr.vf{opacity:1!important;animation:none!important;min-height:2em}#gerr.wait{color:#cfe0ff!important}@keyframes vspin{to{transform:rotate(360deg)}}</style>
+<script>const pause=ms=>new Promise(r=>setTimeout(r,ms));
+function status(el,text,type){el.textContent=text;el.className=type?"vf "+type:""}
+document.getElementById("gf").onsubmit=async e=>{e.preventDefault();
+const btn=e.target.querySelector("button:not(#eye)"),msg=document.getElementById("gerr");if(btn.disabled)return;btn.disabled=true;
+status(msg,"در حال تأیید رمز…","wait");const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(document.getElementById("gp").value.trim()));
+await pause(2000);
+if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")==="7685cdbf70975c5af874f89b164e3efe4b3ea96bdb636dd083d084fefc00c190"){status(msg,"✅ رمز تأیید شد؛ با موفقیت وارد سایت شدید.","ok");await pause(1200);try{sessionStorage.setItem("zarban-gate","1")}catch{}document.documentElement.classList.remove("locked");scrollTo(0,0)}else{status(msg,"رمز درست نیست.");btn.disabled=false}};</script>
 
 <div id="intro" aria-hidden="true"><div class="nm">ضربان ظهور</div><svg class="beat" viewBox="0 0 260 50"><path pathLength="1" d="M258 26H170l-8-7-7 7h-9l-8-22-11 40-8-18h-9l-8-6-9 6H2"/></svg><small>اللَّهُمَّ عَجِّلْ لِوَلِيِّكَ الْفَرَجَ</small></div>
 <div id="stars" aria-hidden="true"><i style="left:32%;top:15%;animation-delay:-5.9s"></i><i style="left:7%;top:54%;animation-delay:-3.3s"></i><i style="left:6%;top:51%;animation-delay:-0.3s"></i><i style="left:43%;top:7%;animation-delay:-0.8s"></i><i style="left:42%;top:83%;animation-delay:-1.1s"></i><i style="left:22%;top:63%;animation-delay:-8.5s"></i><i style="left:58%;top:40%;animation-delay:-8.8s"></i><i style="left:5%;top:86%;animation-delay:-2.6s"></i><i style="left:14%;top:12%;animation-delay:-2.8s"></i><i style="left:82%;top:18%;animation-delay:-5.2s"></i><i style="left:64%;top:37%;animation-delay:-4.9s"></i><i style="left:6%;top:6%;animation-delay:-1.9s"></i><i style="left:68%;top:43%;animation-delay:-2.8s"></i><i style="left:59%;top:45%;animation-delay:-2.7s"></i><i style="left:79%;top:70%;animation-delay:-2.2s"></i><i style="left:57%;top:53%;animation-delay:-7.9s"></i><i style="left:73%;top:29%;animation-delay:-8.8s"></i><i style="left:12%;top:42%;animation-delay:-6.8s"></i><i style="left:15%;top:49%;animation-delay:-0.4s"></i><i style="left:67%;top:76%;animation-delay:-5.2s"></i><i style="left:88%;top:31%;animation-delay:-6.3s"></i><i style="left:59%;top:58%;animation-delay:-4.1s"></i><i style="left:84%;top:94%;animation-delay:-4.3s"></i><i style="left:66%;top:6%;animation-delay:-6.3s"></i><i style="left:65%;top:99%;animation-delay:-7.4s"></i><i style="left:28%;top:39%;animation-delay:-6.0s"></i><i style="left:2%;top:46%;animation-delay:-1.5s"></i><i style="left:12%;top:6%;animation-delay:-6.9s"></i><i style="left:13%;top:25%;animation-delay:-3.5s"></i><i style="left:87%;top:8%;animation-delay:-4.0s"></i><i style="left:55%;top:88%;animation-delay:-7.4s"></i><i style="left:86%;top:28%;animation-delay:-3.7s"></i><i style="left:36%;top:88%;animation-delay:-8.6s"></i><i style="left:15%;top:18%;animation-delay:-2.1s"></i></div>
@@ -164,6 +170,7 @@ if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")==="768
 <div class="arch"><svg class="geo" viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="20" width="60" height="60" transform="rotate(0 50 50)"/><rect x="20" y="20" width="60" height="60" transform="rotate(15 50 50)"/><rect x="20" y="20" width="60" height="60" transform="rotate(30 50 50)"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><rect x="20" y="20" width="60" height="60" transform="rotate(60 50 50)"/><rect x="20" y="20" width="60" height="60" transform="rotate(75 50 50)"/><circle cx="50" cy="50" r="46"/></svg><svg class="lamp l1" viewBox="0 0 30 90" aria-hidden="true"><path d="M15 0v40M9 46l6-6 6 6M7 46h16l3 16-7 14h-8L4 62zM12 76l3 10 3-10"/><circle cx="15" cy="61" r="4"/></svg><svg class="lamp l2" viewBox="0 0 30 90" aria-hidden="true"><path d="M15 0v40M9 46l6-6 6 6M7 46h16l3 16-7 14h-8L4 62zM12 76l3 10 3-10"/><circle cx="15" cy="61" r="4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M14 3a9 9 0 1 0 7 13A7.5 7.5 0 0 1 14 3z"/></svg>
 <h1>ضربان ظهور</h1><p id="greet"></p><p id="date"></p><svg class="ecg" viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M0 20H95l8-7 8 7h9l7-18 9 34 8-16h8l8-7 8 7h132"/></svg>
 <p class="ar">اللَّهُمَّ عَجِّلْ لِوَلِيِّكَ الْفَرَجَ</p></div>
+<button type="button" id="doacard"><span class="ic">🤲</span><span><b>خواندن دعای سلامتی امام زمان</b><small>با صوت و متن همزمان</small></span><span class="go2">◀</span></button>
 <div class="card"><h2 id="day"></h2><p class="ar" id="dz"></p><small>۱۰۰ مرتبه</small></div>
 <div class="card"><h2>آیهٔ روز</h2><p class="ar" id="va"></p><p id="vt"></p><small id="vr"></small></div>
 <div class="card"><h2>صلوات‌شمار</h2><p class="ar">اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ</p><button class="go" id="tap">صلوات فرستادم • <span id="cnt">۰</span></button></div>
@@ -190,8 +197,16 @@ if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")==="768
 <button class="go">ورود</button><p id="msg" role="status"></p></form>
 <div id="res" hidden></div>
 </section>
+<section id="doa" hidden>
+<div id="ds">
+<h2>دعای سلامتی امام زمان (عج)</h2>
+<div id="dline" aria-live="off"></div><p id="dfa"></p>
+<div class="ctl"><button type="button" id="dplay" aria-label="پخش">▶</button><input type="range" id="dseek" min="0" max="89.7" step="0.1" value="0" aria-label="زمان"><span id="dtime">۰:۰۰</span></div>
+<audio id="da" src="doa.mp3" preload="none"></audio></div>
+<div class="card" id="dall"></div>
+</section>
 </main>
-<nav><button type="button" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>خانه</span></button><button type="button" data-t="classes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zm0 0v14"/></svg><span>کلاس‌ها</span></button><button type="button" data-t="trips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20L12 4l9 16zM12 12l-4 8m4-8l4 8"/></svg><span>اردوها</span></button><button type="button" data-t="rank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4c0 3 2 4 4 4M16 6h4c0 3-2 4-4 4M12 13v4M8 20h8"/></svg><span>رتبه‌بندی</span></button><button type="button" data-t="login"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 15-5 16 0"/></svg><span>ورود</span></button></nav>
+<nav><button type="button" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>خانه</span></button><button type="button" data-t="classes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zm0 0v14"/></svg><span>کلاس‌ها</span></button><button type="button" data-t="trips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20L12 4l9 16zM12 12l-4 8m4-8l4 8"/></svg><span>اردوها</span></button><button type="button" data-t="rank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4c0 3 2 4 4 4M16 6h4c0 3-2 4-4 4M12 13v4M8 20h8"/></svg><span>رتبه‌بندی</span></button><button type="button" data-t="doa" id="doanav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-1 4-6 7-6 12v6h5v-7m1-11c1 4 6 7 6 12v6h-5v-7"/></svg><span>خواندن دعا</span></button><button type="button" data-t="login"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 15-5 16 0"/></svg><span>ورود</span></button></nav>
 <script>const ITER=310000,FIELDS=["حضور","فعالیت","قرآن","احکام"];
 const norm=s=>s.trim().toLowerCase().replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/ي/g,"ی").replace(/ك/g,"ک");
 const enc=new TextEncoder(),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -234,11 +249,14 @@ function panel(d){const h=new Date().getHours(),card=el("div","card"),p=el("p",n
  mine(d);
  add(el("h2",null,"💎 گنجینه‌های من"),gems(d.gm,null,d.gd));
  add(el("h2",null,"✉️ پیام‌ها"),...(ms.length?[...ms].reverse().map(x=>line(x.d,x.t)):[el("p",null,"فعلاً پیامی نداری.")]));$("res").replaceChildren(card);$("f").hidden=true;$("res").hidden=false;scrollTo(0,0)}
-$("f").onsubmit=async e=>{e.preventDefault();$("msg").textContent="در حال بررسی…";
- let data;try{const r=await fetch("data.json?"+Date.now());if(!r.ok)throw 0;data=await r.json()}catch{$("msg").textContent="نمرات هنوز بارگذاری نشده یا اینترنت قطع است.";return}
+$("f").onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector("button.go");if(btn.disabled)return;btn.disabled=true;
+ status($("msg"),"در حال تأیید رمز…","wait");const wait=pause(2000);
+ let data;try{const r=await fetch("data.json?"+Date.now());if(!r.ok)throw 0;data=await r.json()}catch{status($("msg"),"نمرات هنوز بارگذاری نشده یا اینترنت قطع است.");btn.disabled=false;return}
  try{const {id,key}=await derive($("u").value,$("p").value),rec=data[id];
   const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb(rec.iv)},key,unb(rec.ct))));
-  $("f").reset();$("msg").textContent="";panel(d)}catch{$("msg").textContent="نام کاربری یا رمز اشتباه است."}};
+  await wait;status($("msg"),"✅ با موفقیت وارد شدید.","ok");await pause(1200);
+  $("f").reset();status($("msg"),"");panel(d)}catch{await wait;status($("msg"),"نام کاربری یا رمز اشتباه است.")}
+ btn.disabled=false};
 const now=new Date(),D=[["یکشنبه","يَا ذَا الْجَلَالِ وَالْإِكْرَامِ"],["دوشنبه","يَا قَاضِيَ الْحَاجَاتِ"],["سه‌شنبه","يَا أَرْحَمَ الرَّاحِمِينَ"],["چهارشنبه","يَا حَيُّ يَا قَيُّومُ"],["پنجشنبه","لَا إِلَٰهَ إِلَّا اللَّهُ الْمَلِكُ الْحَقُّ الْمُبِينُ"],["جمعه","اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ"],["شنبه","يَا رَبَّ الْعَالَمِينَ"]];
 $("day").textContent="ذکر روز "+D[now.getDay()][0];$("dz").textContent=D[now.getDay()][1];
 const V=[["أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ","دل‌ها با یاد خدا آرام می‌گیرند.","سورهٔ رعد، ۲۸"],["فَإِنَّ مَعَ الْعُسْرِ يُسْرًا","پس بی‌گمان همراه سختی، آسانی است.","سورهٔ شرح، ۵"],["فَاذْكُرُونِي أَذْكُرْكُمْ","مرا یاد کنید تا شما را یاد کنم.","سورهٔ بقره، ۱۵۲"],["وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ","هر کس به خدا توکل کند، خدا برایش کافی است.","سورهٔ طلاق، ۳"]];
@@ -440,5 +458,49 @@ html.locked #gate{background:transparent!important}
 body:has(#home[hidden])::before{display:none!important}
 html:not(.locked) body:has(#home[hidden]){background:#0b1628!important}
 </style>
+<style>
+nav button[hidden]{display:none!important}
+#doacard{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:16px;border-radius:18px;cursor:pointer;direction:rtl;color:#f4ead2;background:linear-gradient(120deg,#10233b,#1c3f6e,#0f4a3d,#10233b);background-size:300% 100%;border:1px solid #c9a86a88;box-shadow:0 0 18px #c9a86a33;animation:dflow 6s linear infinite}
+#doacard:focus-visible{outline:2px solid #8fd3ff}#doacard:active{transform:scale(.97)}
+#doacard .ic{font-size:2rem}#doacard b{display:block;font-family:Head,Doran;font-size:1rem}#doacard small{opacity:.75}#doacard .go2{margin-inline-start:auto;color:#f1d99a}
+@keyframes dflow{to{background-position:300% 0}}
+#ds{text-align:center;margin-top:60px;padding:18px 14px 16px;border-radius:22px;border:1px solid #c9a86a66;background:#10233b;color:#f4ead2}
+#ds h2{margin:0 0 8px!important;border:0!important;padding:0!important;text-align:center!important;color:#f1d99a;font-family:Head,Doran!important}
+#dline{min-height:170px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px 9px;direction:rtl;font-family:Doran,sans-serif;font-size:1.6rem;line-height:2}
+#dline span{opacity:.35;transition:opacity .4s,color .4s;animation:dword .6s ease-out backwards}
+#dline span.on{opacity:1;color:#ffe08a}
+#dline span.done{opacity:1;color:#fff}
+@keyframes dword{from{opacity:0;transform:translateY(12px)}}
+#dfa{min-height:3.4em;font-family:Doran,sans-serif;font-size:.9rem;color:#bcd3ee;margin:4px 0;animation:dword .6s}
+#ds .ctl{display:flex;align-items:center;gap:10px;direction:ltr;margin-top:10px}
+#dplay{width:52px;height:52px;flex:none;border-radius:50%;border:0;background:#2f6df6;color:#fff;font-size:1.2rem;cursor:pointer}
+#ds.playing #dplay{animation:dpulse 1.8s ease-out infinite}@keyframes dpulse{from{box-shadow:0 0 0 0 #2f6df6aa}to{box-shadow:0 0 0 16px #2f6df600}}
+#dseek{flex:1;min-width:0;accent-color:#c9a86a;min-height:0!important}#dtime{font-size:.8rem;min-width:2.6em}
+#dall p{font-family:Doran,sans-serif;font-size:1.05rem;line-height:2.1;text-align:center;margin:4px 0;padding:4px;border-radius:10px;direction:rtl;cursor:pointer;transition:.4s}
+#dall p.on{background:#c9a86a26;color:#ffe7a6}
+</style>
+<script>
+(()=>{const L=[["اللَّهُمَّ كُنْ لِوَلِيِّكَ الْحُجَّةِ بْنِ الْحَسَنِ", 0.3, 10.8, "خدایا، برای ولیّ خود حضرت حجت بن الحسن"], ["صَلَوَاتُكَ عَلَيْهِ وَعَلَىٰ آبَائِهِ", 11.1, 24.7, "که درود تو بر او و پدرانش باد،"], ["فِي هَٰذِهِ السَّاعَةِ وَفِي كُلِّ سَاعَةٍ", 24.9, 35.3, "در این ساعت و در همهٔ ساعت‌ها"], ["وَلِيًّا وَحَافِظًا وَقَائِدًا وَنَاصِرًا وَدَلِيلًا وَعَيْنًا", 35.5, 59.6, "سرپرست و نگهدار و راهبر و یاور و راهنما و دیده‌بان باش،"], ["حَتَّىٰ تُسْكِنَهُ أَرْضَكَ طَوْعًا", 59.8, 76.8, "تا او را با میل و رغبت مردم در زمینت سکونت دهی"], ["وَتُمَتِّعَهُ فِيهَا طَوِيلًا", 77.0, 88.8, "و زمانی دراز او را در آن بهره‌مند سازی."]];
+const q=i=>document.getElementById(i),a=q("da"),ds=q("ds"),line=q("dline"),fa=n=>n.toLocaleString("fa-IR",{useGrouping:false});
+L.forEach(l=>{const p=document.createElement("p");p.textContent=l[0];p.onclick=()=>{a.currentTime=l[1];play();ds.scrollIntoView()};q("dall").append(p)});
+let cur=-1,raf=0;
+function draw(){const t=a.currentTime;let i=0;L.forEach((l,k)=>{if(t>=l[1]-.15)i=k});
+ if(i!==cur){cur=i;line.replaceChildren(...L[i][0].split(" ").map((w,k)=>{const s=document.createElement("span");s.textContent=w;s.style.animationDelay=k*.08+"s";return s}));
+  const f=q("dfa");f.textContent=L[i][3];f.style.animation="none";f.offsetWidth;f.style.animation="";[...q("dall").children].forEach((p,k)=>p.classList.toggle("on",k===i))}
+ const [text,from,to]=L[i],ws=text.split(" "),len=ws.map(w=>w.replace(/[\u064B-\u065F\u0670]/g,"").length),sum=len.reduce((x,y)=>x+y);
+ let at=from;[...line.children].forEach((s,k)=>{const end=at+(to-from)*len[k]/sum;s.className=t>=end?"done":t>=at&&t>0?"on":"";at=end});
+ q("dseek").value=t;q("dtime").textContent=fa(t/60|0)+":"+fa((t%60|0)).padStart(2,"۰")}
+function loop(){draw();raf=requestAnimationFrame(loop)}
+function state(on){ds.classList.toggle("playing",on);q("dplay").textContent=on?"❚❚":"▶";q("dplay").setAttribute("aria-label",on?"توقف":"پخش");cancelAnimationFrame(raf);on?loop():draw()}
+function play(){a.play().catch(()=>state(false))}
+a.onplay=()=>state(true);a.onpause=a.onended=()=>state(false);
+a.onerror=()=>{q("dfa").textContent="صوت دعا بارگذاری نشد؛ اینترنت را بررسی کنید."};
+q("dplay").onclick=()=>a.paused?play():a.pause();
+q("dseek").oninput=e=>{a.currentTime=+e.target.value;draw()};
+function open(){show("doa");a.currentTime=0;draw();play()}
+q("doacard").onclick=open;q("doanav").addEventListener("click",open);
+new MutationObserver(()=>{if(q("doa").hidden)a.pause()}).observe(q("doa"),{attributes:true,attributeFilter:["hidden"]});
+draw()})();
+</script>
 </body>
 </html>
