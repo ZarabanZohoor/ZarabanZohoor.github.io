@@ -104,6 +104,31 @@ nav{gap:2px;padding-top:4px}nav button{padding:4px 7px;font-size:.75rem}
 .rk{display:grid;grid-template-columns:34px 1fr 52px;gap:8px;align-items:center;margin:6px 0 0;font-size:.75rem}
 .rkb{height:9px;border-radius:6px;background:#eaeff8;overflow:hidden}.rkb i{display:block;height:100%;border-radius:6px}
 </style>
+<style>
+#rank{color:#fff}#rank>p{color:#1c2540}
+.zr-hero,.zr-panel,.zr-card{background:#0a1a4a;border:1px solid #ffffff1c;border-radius:18px;margin:10px 0}
+.zr-hero{background:radial-gradient(circle at 50% 30%,#2456d6,#08143c 72%);padding:12px 8px 0;text-align:center;overflow:hidden}
+.zr-title{font-size:1.15rem;font-weight:900;color:#ffdf7a}
+.zr-podium{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin-top:12px}
+.zr-pod{flex:1;min-width:0;max-width:120px;--m:#ffcb3d}.zr-1{order:2}.zr-2{order:1;--m:#cdd8ea}.zr-3{order:3;--m:#e39a62}
+.zr-gem{width:38px;height:40px;margin:auto;display:grid;place-items:center;font-weight:900;color:#08143c;background:linear-gradient(135deg,#fff 0,var(--m,#8fb4ff) 55%);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.zr-1 .zr-gem{width:54px;height:58px;font-size:1.4rem}
+.zr-name{font-weight:900;font-size:.85rem;overflow-wrap:anywhere}.zr-score{font-size:.8rem;margin-bottom:4px}
+.zr-stand{height:34px;border-radius:10px 10px 0 0;background:linear-gradient(var(--m),transparent)}.zr-1 .zr-stand{height:66px}.zr-2 .zr-stand{height:48px}
+.zr-panel{padding:12px}.zr-head{font-weight:900;font-size:.85rem;margin:4px 0 8px;color:#a9c6ff}.zr-head.zr-dark{color:#062468;margin:14px 4px 0}
+.zr-summary{display:flex;align-items:center;gap:10px}.zr-stats{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.zr-stat{background:#ffffff12;border-radius:10px;padding:4px;text-align:center}.zr-stat b{display:block;font-size:1.15rem}.zr-stat span{font-size:.7rem;color:#c4d3f5}
+.zr-ring{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;position:relative}.zr-ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#0a1a4a}.zr-ring b{position:relative;font-size:.75rem}
+.zr-summary>.zr-ring{width:90px;height:90px}.zr-summary>.zr-ring b{font-size:1.05rem}
+.zr-cols{display:flex;gap:5px;justify-content:center}.zr-col{flex:1;max-width:40px;text-align:center;font-size:.68rem}.zr-tube{height:80px;display:flex;align-items:flex-end;background:#ffffff14;border-radius:7px;overflow:hidden}.zr-tube i{width:100%;background:linear-gradient(#3ee6a8,#1565ff)}
+.zr-card{--m:#8fb4ff}.zr-m1{--m:#ffcb3d;border-color:#ffcb3d}.zr-m2{--m:#cdd8ea;border-color:#cdd8ea}.zr-m3{--m:#e39a62;border-color:#e39a62}
+.zr-card summary{display:flex;align-items:center;gap:10px;padding:10px;list-style:none;cursor:pointer}.zr-card summary::-webkit-details-marker{display:none}.zr-card summary .zr-gem{margin:0;flex:none}
+.zr-who{flex:1;min-width:0}.zr-sub{font-size:.72rem;color:#c4d3f5}
+.zr-more{padding:8px 12px 12px;border-top:1px solid #ffffff1c}
+.zr-bar{margin:6px 0;font-size:.75rem}.zr-line{display:flex;justify-content:space-between;gap:8px}.zr-track{height:9px;border-radius:6px;background:#ffffff1a;overflow:hidden}.zr-track i{display:block;height:100%;border-radius:6px}
+.zr-days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.zr-day{border-radius:9px;text-align:center;font-size:.7rem;padding:3px;background:#ff5d6c33}.zr-day b{display:block}.zr-yes{background:#3ee6a840}
+.zr-note{text-align:center;font-size:.72rem;color:#5b6887;margin:8px}
+</style>
 </head>
 <body>
 <main><h1>مدیریت کلاس <small>ضربان ظهور</small></h1>
@@ -174,21 +199,44 @@ function grid(l){
    c.onchange=()=>{s.ses=sesOf(s);if(c.checked)s.ses[k]={p:1};else delete s.ses[k];delete s.att;save();draw()};r.insertCell().append(c)}
   r.insertCell().textContent=a===null?"—":fa(Math.round(a*100))+"٪"}
  w.append(t);$("attw").replaceChildren(l.length?w:el("p","در این کلاس شاگردی نیست."));w.scrollLeft=old}
-let RG="";
+let RG="",ZO=new Set();
 function ranking(){
- $("rcls").replaceChildren(...Object.entries(GN).map(([g,t])=>btn(IC[g]+" "+t,()=>{RG=g;draw()},g===RG?"on":"")));
+ $("rcls").replaceChildren(...Object.entries(GN).map(([g,t])=>btn(IC[g]+" "+t,()=>{RG=g;ZO.clear();draw()},g===RG?"on":"")));
  const box=$("rank");box.replaceChildren();if(!RG)return;
  const l=S.filter(s=>s.g===RG);
- if(!l.length){box.append(el("p","در این کلاس هنوز شاگردی ثبت نشده است."));return}
- const held=[...new Set(l.flatMap(s=>Object.keys(sesOf(s))))];
+ if(!l.length){box.append(el("p","در این کلاس هنوز شاگردی ثبت نشده است. از بخش «شاگردها» اضافه کنید."));return}
+ const div=(c,...k)=>{const d=el("div",null,c);d.append(...k);return d},txt=(c,x)=>el("div",x,c),pct=x=>fa(Math.round(x*100))+"٪";
+ const held=[...new Set(l.flatMap(s=>Object.keys(sesOf(s))))].sort();
  const rows=l.map(s=>({s,n:count(s),c:held.filter(k=>sesOf(s)[k]?.p).length}));
  rows.sort((x,y)=>y.n-x.n||y.c-x.c);
- box.append(el("p","هر کس گوهر بیشتری دارد بالاتر است. اگر گوهر برابر بود، حضور بیشتر."));
- for(const r of rows){const place=1+rows.filter(o=>o.n>r.n||o.n===r.n&&o.c>r.c).length,d=el("div",null,"card");
-  d.append(el("h2",(["🥇","🥈","🥉"][place-1]||"رتبهٔ "+fa(place))+" "+r.s.n),
-   el("div","💎 گوهر: "+fa(r.n)),
-   el("div",held.length?"✅ حضور: "+fa(r.c)+" جلسه از "+fa(held.length):"✅ هنوز حضوری ثبت نشده است"));
-  box.append(d)}
+ rows.forEach(r=>{r.a=held.length?r.c/held.length:0;r.place=1+rows.filter(o=>o.n>r.n||o.n===r.n&&o.c>r.c).length});
+ const max=Math.max(1,...rows.map(r=>r.n)),avg=rows.reduce((t,r)=>t+r.a,0)/rows.length,total=rows.reduce((t,r)=>t+r.n,0);
+ const ring=(x,c,label)=>{const d=div("zr-ring",el("b",label));d.style.background="conic-gradient("+c+" "+x*360+"deg,#ffffff1f 0)";return d};
+ const bar=(name,val,w,c)=>{const i=el("i");i.style.cssText="width:"+w*100+"%;background:"+c;return div("zr-bar",div("zr-line",el("span",name),el("b",val)),div("zr-track",i))};
+ const stat=(v,t)=>div("zr-stat",el("b",v),el("span",t));
+ // podium of the three best
+ const top=rows.filter(r=>r.n||r.c).slice(0,3);
+ const hero=div("zr-hero",txt("zr-title","قهرمانان "+GN[RG]));
+ if(top.length)hero.append(div("zr-podium",...top.map((r,i)=>div("zr-pod zr-"+(i+1),txt("zr-gem",fa(r.place)),txt("zr-name",r.s.n),txt("zr-score","💎 "+fa(r.n)),div("zr-stand")))));
+ else hero.append(el("p","با ثبت اولین حضور یا گوهر، قهرمانان اینجا دیده می‌شوند."));
+ box.append(hero);
+ // class summary
+ box.append(div("zr-panel",txt("zr-head","آمار کلاس"),div("zr-summary",ring(avg,"#3ee6a8",held.length?pct(avg):"—"),
+  div("zr-stats",stat(fa(l.length),"شاگرد"),stat(fa(held.length),"جلسه"),stat(fa(total),"گوهر"),stat(held.length?pct(avg):"—","میانگین حضور")))));
+ // attendance chart of the last sessions
+ if(held.length)box.append(div("zr-panel",txt("zr-head","چند نفر در هر جلسه حاضر بودند؟"),div("zr-cols",...held.slice(-8).map(k=>{const n=l.filter(s=>sesOf(s)[k]?.p).length,i=el("i");i.style.height=n/l.length*100+"%";return div("zr-col",el("b",fa(n)),div("zr-tube",i),el("span",part(new Date(k+"T12:00"),{month:"numeric",day:"numeric"})))}))));
+ // every student
+ box.append(txt("zr-head zr-dark","همهٔ شاگردها (برای جزئیات بزنید)"));
+ const COL={q:"#4aa8ff",p:"#3ee6a8",a:"#ffc83d"};
+ for(const r of rows){const d=el("details",null,"zr-card"+(r.place<4&&(r.n||r.c)?" zr-m"+r.place:"")),sum=el("summary"),ses=sesOf(r.s);
+  d.open=ZO.has(r.s.u);d.ontoggle=()=>d.open?ZO.add(r.s.u):ZO.delete(r.s.u);
+  sum.append(txt("zr-gem",fa(r.place)),div("zr-who",txt("zr-name",r.s.n),txt("zr-sub","💎 "+fa(r.n)+" گوهر"),txt("zr-sub",held.length?"✅ "+fa(r.c)+" حضور از "+fa(held.length):"✅ حضوری ثبت نشده")),ring(r.a,"#3ee6a8",held.length?pct(r.a):"—"));
+  const more=div("zr-more",txt("zr-head","گوهرها در هر گنجینه"));
+  for(const [k,name] of TR){const v=(r.s.gm?.[k]||""),n=v.replace(/0/g,"").length;more.append(bar(name,fa(n)+" از "+fa(60),n/60,COL[k]))}
+  more.append(bar("مقایسه با بیشترین گوهر کلاس",pct(r.n/max),r.n/max,"#c58bff"));
+  if(held.length)more.append(txt("zr-head","جلسه‌های اخیر"),div("zr-days",...held.slice(-8).map(k=>div(ses[k]?.p?"zr-day zr-yes":"zr-day",el("b",ses[k]?.p?"✓":"✕"),el("span",part(new Date(k+"T12:00"),{month:"numeric",day:"numeric"}))))));
+  d.append(sum,more);box.append(d)}
+ box.append(txt("zr-note","هر کس گوهر بیشتری دارد بالاتر است. اگر گوهر برابر بود، حضور بیشتر."));
 }
 function draw(){
  ranking();
