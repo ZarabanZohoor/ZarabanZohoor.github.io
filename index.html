@@ -173,6 +173,69 @@ if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")==="768
 <h1>ضربان ظهور</h1><p id="greet"></p><p id="date"></p><svg class="ecg" viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M0 20H95l8-7 8 7h9l7-18 9 34 8-16h8l8-7 8 7h132"/></svg>
 <p class="ar">اللَّهُمَّ عَجِّلْ لِوَلِيِّكَ الْفَرَجَ</p></div>
 <button type="button" id="doacard"><span class="ic">🤲</span><span><b>خواندن دعای سلامتی امام زمان</b><small>با صوت و متن همزمان</small></span><span class="go2">◀</span></button>
+<div class="card" id="owghat"><h2>🕌 اوقات شرعی به افق کرج</h2><small id="owDate"></small><p id="owLeft"></p><ul id="owList"></ul></div>
+<style>
+#owghat{border:2px solid #f0d58c;background:linear-gradient(160deg,#123a63,#0a1728);box-shadow:0 0 18px #f0d58c40;padding:14px 10px}
+#owghat h2{color:#f0d58c}
+#owLeft{margin:8px 0 10px;padding:8px;border-radius:14px;background:#f0d58c;color:#10233b;font-weight:bold}
+#owghat ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#owghat li{display:flex;flex-direction:column;align-items:center;padding:8px 2px;border-radius:14px;background:#ffffff12;border:1px solid #8fd3ff40;font-size:.75rem;line-height:1.7}
+#owghat li i{font-style:normal;font-size:1.3rem}
+#owghat li b{font-size:1.15rem;color:#fff}
+#owghat li.next{background:#8fd3ff33;border:2px solid #8fd3ff;box-shadow:0 0 12px #8fd3ff99}
+</style>
+<script>
+(function(){
+  var LAT=35.84, LNG=50.94, TZ=3.5, R=Math.PI/180, DAY=864e5;
+  var NAMES=['اذان صبح','طلوع آفتاب','اذان ظهر','غروب آفتاب','اذان مغرب','نیمه‌شب شرعی'];
+  function sun(jd){
+    var d=jd-2451545, g=(357.529+.98560028*d)*R, q=280.459+.98564736*d;
+    var L=(q+1.915*Math.sin(g)+.020*Math.sin(2*g))*R, e=(23.439-.00000036*d)*R;
+    var ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R/15;
+    var eq=((q/15-ra)%24+36)%24-12;
+    return {dec:Math.asin(Math.sin(e)*Math.sin(L)), eq:eq};
+  }
+  // ساعت محلی رسیدن خورشید به زاویهٔ مشخص زیر افق
+  function at(j,guess,angle,dir){
+    var t=guess;
+    for(var i=0;i<3;i++){
+      var s=sun(j+(t-TZ)/24), noon=12+TZ-LNG/15-s.eq;
+      if(angle===null){t=noon;continue;}
+      var c=(-Math.sin(angle*R)-Math.sin(s.dec)*Math.sin(LAT*R))/(Math.cos(s.dec)*Math.cos(LAT*R));
+      t=noon+dir*Math.acos(c)/R/15;
+    }
+    return t;
+  }
+  // day: نیمه‌شب UTC همان تاریخ
+  function times(day){
+    var j=day/DAY+2440587.5;
+    var a=[at(j,5,17.7,-1), at(j,6,.833,-1), at(j,12,null), at(j,18,.833,1), at(j,18,4.5,1)];
+    var fajr2=at(j+1,5,17.7,-1)+24;
+    a.push((a[3]+fajr2)/2);
+    return a.map(function(h){return day+(h-TZ)*36e5;});
+  }
+  function fa(n){return Number(n).toLocaleString('fa-IR',{useGrouping:false});}
+  function clock(ms){
+    return new Intl.DateTimeFormat('fa-IR',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(Math.round(ms/6e4)*6e4));
+  }
+  function tick(){
+    var now=Date.now();
+    var today=Math.floor((now+TZ*36e5)/DAY)*DAY;
+    var t=times(today), y=times(today-DAY);
+    // تا نیمه‌شب شرعی دیشب نگذشته، ردیف آن دیده شود
+    var events=[[y[5],5]].concat(t.map(function(v,i){return [v,i];}));
+    var next=events.filter(function(e){return e[0]>now;})[0] || [times(today+DAY)[0],0];
+    var left=Math.ceil((next[0]-now)/6e4), h=Math.floor(left/60), m=left%60;
+    document.getElementById('owDate').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:'Asia/Tehran',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
+    document.getElementById('owLeft').textContent=(h?fa(h)+' ساعت و ':'')+fa(m)+' دقیقه مانده تا '+NAMES[next[1]];
+    document.getElementById('owList').innerHTML=NAMES.map(function(n,i){
+      var v=(i===5 && next[0]===y[5])?y[5]:t[i];
+      return '<li'+(i===next[1]?' class="next"':'')+'><i>'+['🌌','🌅','☀️','🌇','🕌','🌙'][i]+'</i><span>'+n+'</span><b>'+clock(v)+'</b></li>';
+    }).join('');
+  }
+  tick(); setInterval(tick,15000);
+})();
+</script>
 <div class="card"><h2 id="day"></h2><p class="ar" id="dz"></p><small>۱۰۰ مرتبه</small></div>
 <div class="card"><h2>آیهٔ روز</h2><p class="ar" id="va"></p><p id="vt"></p><small id="vr"></small></div>
 <div class="card"><h2>صلوات‌شمار</h2><p class="ar">اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ</p><button class="go" id="tap">صلوات فرستادم • <span id="cnt">۰</span></button></div>
@@ -506,11 +569,92 @@ draw()})();
 </script>
 <style>figure.vid{display:block;width:100%;margin:0 0 8px!important}.vid video{display:block;width:100%;aspect-ratio:16/9;background:#000}</style>
 <script>new MutationObserver(()=>{if(document.getElementById("home").hidden)document.getElementById("v1").pause()}).observe(document.getElementById("home"),{attributes:true,attributeFilter:["hidden"]});</script>
-<style>#inst{display:block;width:calc(100% - 28px);max-width:420px;margin:14px auto;padding:13px;border-radius:14px;border:1px solid #e0000f;background:#000;color:#fff;font:1rem Doran,sans-serif;cursor:pointer}#inst[hidden]{display:none}</style>
-<script>(()=>{let ev;const b=document.createElement("button");b.id="inst";b.type="button";b.hidden=true;b.textContent="📲 نصب برنامهٔ ضربان ظهور";
-const home=document.getElementById("home");home.append(b);
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;b.hidden=false});
-b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.hidden=true};
-addEventListener("appinstalled",()=>b.hidden=true)})();</script>
+<style>
+#ahkam .nb{width:100%;font:inherit;color:inherit;background:#8fd3ff14;border:1px solid var(--line);border-radius:14px;padding:11px;cursor:pointer;margin-top:8px}
+#ahkam .row{display:flex;flex-wrap:wrap;gap:6px}#ahkam .row .nb{flex:1 0 30%;width:auto}#ahkam .nb.on{background:var(--g);color:#04121f}
+#nzSvg{width:100%;max-height:260px}#nzSvg *{fill:none;stroke:#e8f4ff;stroke-linecap:round;stroke-linejoin:round}
+#nzSay{min-height:9.5em}
+</style>
+<style>
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+#ahkam .card{border:2px solid transparent;border-radius:20px;padding:14px;background:linear-gradient(#0e1f35,#0a1728) padding-box,conic-gradient(from var(--ang),#8fd3ff22,#8fd3ff,#fff,#f0d58c,#8fd3ff22 45%,#8fd3ff22) border-box;box-shadow:0 0 18px #8fd3ff3d;animation:glow 5s linear infinite}
+@keyframes glow{to{--ang:360deg}}
+#ahkam h2{font-size:1rem}
+#ahkam small{display:block;font-size:.72rem;line-height:1.8}
+#ahkam .nb{font-size:.85rem;padding:8px 4px;line-height:1.6}
+#ahkam .row{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:8px}
+#ahkam .row:has(#nzPlay){grid-template-columns:1fr 1.4fr 1fr}
+#ahkam .row .nb{width:100%;margin-top:0}
+#nzSvg{max-height:190px}
+#nzSay{height:11.5em;min-height:0;overflow-y:auto;margin:6px 0 10px;padding:8px 12px;border-radius:14px;background:#06101c99}
+#nzAr{font-size:1.15rem;line-height:2.1;white-space:pre-line;margin:0}
+#nzFa{font-size:.8rem;color:var(--g);margin:4px 0 0}
+</style>
+<script>
+(()=>{
+const $=i=>document.getElementById(i);
+const sec=document.createElement('section');sec.id='ahkam';sec.hidden=true;
+sec.innerHTML=`<div class="card"><h2>📖 آموزش احکام</h2><button type="button" class="nb" id="nzOpen">🕌 آموزش نماز (شیعهٔ دوازده امامی)</button></div>
+<div id="nz" hidden><div class="card"><h2>کدام نماز؟</h2><div class="row" id="nzList"></div>
+<small>جمعاً ۱۷ رکعت در شبانه‌روز. در سفر (با شرایط شرعی) نمازهای چهار رکعتی دو رکعتی می‌شوند.<br>پیش از نماز: وضو، پاکی لباس و بدن، رو به قبله.</small></div>
+<div class="card"><h2 id="nzTitle"></h2><small id="nzNum"></small>
+<svg id="nzSvg" viewBox="0 0 240 200" role="img" aria-label="نمازگزار">
+<path d="M20 190H220" style="stroke:#c9a227;stroke-width:5"/>
+<path id="nzLeg" style="stroke:#2b6c9e;stroke-width:17"/><path id="nzBody" style="stroke:#8fd3ff;stroke-width:28"/><path id="nzArm" style="stroke:#e8f4ff;stroke-width:9"/>
+<circle id="nzHead" r="14" style="fill:#f1c7a3;stroke:#fff;stroke-width:3"/></svg>
+<div id="nzSay"><p id="nzFa"></p><p class="ar" id="nzAr"></p></div>
+<div class="row"><button type="button" class="nb" id="nzPrev">قبلی</button><button type="button" class="nb" id="nzPlay">▶ پخش</button><button type="button" class="nb" id="nzNext">بعدی</button></div>
+<small>مستحب یعنی گفتنش ثواب دارد ولی واجب نیست. برای جزئیات، به رسالهٔ مرجع تقلید خود مراجعه کنید.</small></div></div>`;
+document.querySelector('main').append(sec);
+const nav=document.querySelector('nav'),item=document.createElement('button');
+item.type='button';item.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6l2 2 2-2h6v14h-6l-2 2-2-2H4zM12 7v14"/></svg><span>آموزش احکام</span>';
+nav.insertBefore(item,nav.querySelector('[data-t="login"]'));
+nav.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t!==item){item.classList.remove('on');return}
+document.querySelectorAll('section').forEach(s=>s.hidden=s!==sec);nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===item));$('nz').hidden=true;scrollTo(0,0)});
+$('nzOpen').onclick=()=>{$('nz').hidden=false;$('nz').scrollIntoView({behavior:'smooth'})};
+// سر، گردن، کمر، زانو، پا، آرنج، دست
+const P={stand:[130,40,130,64,130,112,130,148,130,182,130,92,128,118],
+up:[130,40,130,64,130,112,130,148,130,182,108,84,116,46],
+qunut:[130,40,130,64,130,112,130,148,130,182,112,94,94,72],
+ruku:[68,102,92,106,142,110,136,147,134,182,110,128,132,144],
+sujud:[58,172,80,161,132,140,108,180,160,183,86,182,66,185],
+sit:[116,92,120,116,138,164,94,178,156,184,114,142,100,166]};
+const HAMD='بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ';
+const TOHID='بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ';
+const R=[['صبح',2,1],['ظهر',4,0],['عصر',4,0],['مغرب',3,1],['عشا',4,1]];
+const fa=n=>n.toLocaleString('fa-IR');
+function steps([name,n,loud]){
+const s=[['stand','','نیت: در دل قصد کن نماز '+name+' را برای نزدیکی به خدا می‌خوانی.'],['up','اللَّهُ أَكْبَرُ','تکبیرة‌الاحرام؛ نماز شروع شد.']];
+const add=(r,p,a,f)=>s.push([p,a,f,r]);
+for(let r=1;r<=n;r++){
+if(r<3){add(r,'stand',HAMD,'سورهٔ حمد'+(loud?' (مردان بلند می‌خوانند)':' (آهسته)'));add(r,'stand',TOHID,'یک سورهٔ کامل، مثلاً توحید')}
+else add(r,'stand','سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ','تسبیحات اربعه؛ سه بار بهتر است (آهسته)');
+if(r==2)add(r,'qunut','رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','قنوت (مستحب)');
+add(r,'ruku','سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ','رکوع');
+add(r,'stand','سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ','ایستادن کامل بعد از رکوع (این ذکر مستحب است)');
+add(r,'sujud','سُبْحَانَ رَبِّيَ الْأَعْلَىٰ وَبِحَمْدِهِ','سجدهٔ اول');
+add(r,'sit','أَسْتَغْفِرُ اللَّهَ رَبِّي وَأَتُوبُ إِلَيْهِ','نشستن بین دو سجده (ذکر مستحب)');
+add(r,'sujud','سُبْحَانَ رَبِّيَ الْأَعْلَىٰ وَبِحَمْدِهِ','سجدهٔ دوم');
+if(r==2||r==n)add(r,'sit','أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ','تشهد');
+}
+add(n,'sit','السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَىٰ عِبَادِ اللَّهِ الصَّالِحِينَ، السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ','سلام؛ نماز تمام شد. قبول باشد.');
+return s}
+let S,i=0,cur=P.stand.slice(),raf,timer;
+function draw(c){const d=(...k)=>'M'+k.map(j=>c[j*2]+' '+c[j*2+1]).join('L');
+$('nzHead').setAttribute('cx',c[0]);$('nzHead').setAttribute('cy',c[1]);
+$('nzBody').setAttribute('d',d(1,2));$('nzLeg').setAttribute('d',d(2,3,4));$('nzArm').setAttribute('d',d(1,5,6))}
+function move(to){cancelAnimationFrame(raf);const from=cur.slice(),t0=performance.now();
+const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/900)),e=k*k*(3-2*k);cur=from.map((v,j)=>v+(to[j]-v)*e);draw(cur);if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function go(x){i=Math.max(0,Math.min(S.length-1,x));const [p,a,f,r]=S[i];move(P[p]);$('nzAr').textContent=a.replace(/ ۝ /g,'\n');$('nzSay').scrollTop=0;$('nzFa').textContent=f;
+$('nzNum').textContent=(r?'رکعت '+fa(r)+' · ':'')+'مرحلهٔ '+fa(i+1)+' از '+fa(S.length)}
+function stop(){clearTimeout(timer);timer=0;$('nzPlay').textContent='▶ پخش'}
+function auto(){timer=setTimeout(()=>{if(sec.hidden||i>=S.length-1)return stop();go(i+1);auto()},Math.max(3500,S[i][1].length*90))}
+function pick(k){stop();S=steps(R[k]);$('nzTitle').textContent='نماز '+R[k][0]+'، '+fa(R[k][1])+' رکعت';[...$('nzList').children].forEach((b,j)=>b.classList.toggle('on',j===k));go(0)}
+R.forEach((r,k)=>{const b=document.createElement('button');b.type='button';b.className='nb';b.innerHTML=r[0]+'<small>'+fa(r[1])+' رکعت</small>';b.onclick=()=>pick(k);$('nzList').append(b)});
+$('nzPrev').onclick=()=>{stop();go(i-1)};$('nzNext').onclick=()=>{stop();go(i+1)};
+$('nzPlay').onclick=()=>{if(timer)return stop();if(i>=S.length-1)go(0);$('nzPlay').textContent='⏸ توقف';auto()};
+pick(0);
+})();
+</script>
 </body>
 </html>
