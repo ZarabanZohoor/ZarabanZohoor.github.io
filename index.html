@@ -215,7 +215,7 @@ btns.forEach(b=>b.onclick=()=>show(b.dataset.t));show("home");
 const num=t=>parseFloat(String(t).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫\/]/g,"."));
 const TR=[["q","گنجینهٔ قرآنی"],["p","گنجینهٔ پرورشی"],["a","گنجینهٔ آموزشی"]],LV=[["سطح ۱",0,30],["سطح ۲",30,48],["سطح ۳",48,60]];
 function gems(gm,tap,gd){const w=document.createElement("div");for(const [k,name] of TR){const v=(gm&&gm[k])||"",box=document.createElement("div"),h=document.createElement("h3");box.className="tr "+k;box.dataset.k=k;
- const n=[...v].filter(c=>c>"0").length;h.innerHTML="<span>"+name+"</span><span>"+n.toLocaleString("fa-IR")+" گوهر</span>";box.append(h);
+ const n=[...v].filter(c=>c>"0").length;h.innerHTML="<span>"+name+"</span><span>"+n.toLocaleString("fa-IR")+" گوهر</span>";box.append(h);const bar=document.createElement("div");bar.className="bar";bar.innerHTML="<i style=\"width:"+n/.6+"%\"></i>";box.append(bar);
  LV.forEach(([t,from,to],li)=>{const l=document.createElement("div"),g=document.createElement("div"),s=document.createElement("small");l.className="lv l"+li;g.className="gs";
   const full=v.length>=to&&![...v.slice(from,to)].includes("0"),d=gd&&gd[k]&&gd[k][li];s.textContent=full?"🏅 "+t+" کامل شد"+(d?" • "+d:""):"برچسب "+t;
   for(let i=from;i<to;i++){const st=v[i]||"0",c=document.createElement(tap?"button":"span");c.className="gc s"+st;c.dataset.i=i;if(tap){c.type="button";c.onclick=()=>tap(k,i)}
@@ -223,20 +223,12 @@ function gems(gm,tap,gd){const w=document.createElement("div");for(const [k,name
   l.append(s,g);box.append(l)});w.append(box)}return w}
 function panel(d){const h=new Date().getHours(),card=el("div","card"),p=el("p",null,"سلام "+d.n+" 🌿");p.id="hello";
  card.append(p,el("small",null,period()[1]));
- const items=FIELDS.map((f,i)=>[f,num(d.s[i])]),ok=items.filter(x=>x[1]>=0),max=ok.some(x=>x[1]>20)?100:20;
- if(ok.length){const avg=ok.reduce((a,x)=>a+x[1],0)/ok.length,r=el("div","ring");r.style.setProperty("--p",Math.min(100,avg/max*100));
-  r.append(el("span",null,"معدل"),el("b",null,fa(avg)),el("small",null,"از "+fa(max)));card.append(r)}
- const ch=el("div","chart");items.forEach(([f,v])=>{const c=el("div","col"),i=el("i"),b=el("b");b.style.height=(v>=0?Math.min(100,v/max*100):0)+"%";i.append(b);c.append(el("strong",null,v>=0?fa(v):"—"),i,el("span",null,f));ch.append(c)});
- const out=el("button","go","خروج");out.onclick=()=>{mine(null);$("res").replaceChildren();$("res").hidden=true;$("rk").textContent="برای دیدن رتبه‌ات اول وارد شو.";$("f").hidden=false;document.querySelector("nav").hidden=false;show("home")};
- card.append(el("h2",null,"نمودار عملکرد"),ch,out);
- const add=(...x)=>out.before(...x),line=(t,x)=>{const e=el("div","camp");e.append(el("b",null,t),"\n"+x);return e};
- if(ok.length){const so=[...ok].sort((a,b)=>b[1]-a[1]),hi=so[0],lo=so[so.length-1];
-  add(el("h2",null,"📊 آمار شما"),line("بهترین بخش",hi[0]+" ("+fa(hi[1])+")"));
-  if(lo[1]<hi[1])add(line("جای پیشرفت",lo[0]+" ("+fa(lo[1])+")"))}
- const hs=(d.h||[]).slice(-6);
- if(hs.length){add(el("h2",null,"📈 روند معدل"),...hs.map(x=>line(x.d,fa(x.a))));
-  if(hs.length>1){const df=hs[hs.length-1].a-hs[hs.length-2].a;add(el("p",null,df>0?"آفرین! معدلت "+fa(df)+" بالا رفته 🌟":df<0?"این بار "+fa(-df)+" پایین آمده؛ دفعهٔ بعد جبرانش می‌کنی 💪":"معدلت ثابت مانده."))}}
- const ms=d.m||[];
+ const count=Object.values(d.gm||{}).join("").replace(/0/g,"").length,ring=el("div","ring"),att=d.at==null?null:Math.round(d.at*100);
+  ring.style.setProperty("--p",att||0);ring.append(el("span",null,"حضور"),el("b",null,att===null?"—":fa(att)+"٪"),el("small",null,fa(count)+" گوهر"));card.append(ring);
+  const out=el("button","go","خروج");out.onclick=()=>{mine(null);$("res").replaceChildren();$("res").hidden=true;$("rk").textContent="برای دیدن رتبه‌ات اول وارد شو.";$("f").hidden=false;document.querySelector("nav").hidden=false;show("home")};
+ card.append(out);
+  const add=(...x)=>out.before(...x),line=(t,x)=>{const e=el("div","camp");e.append(el("b",null,t),"\n"+x);return e};
+  const ms=d.m||[];
  $("rk").replaceChildren(d.r?line("رتبهٔ "+d.n,"رتبه "+fa(d.r[0])+" از "+fa(d.r[1])+" 🏆"):el("p",null,"هنوز رتبه‌ای ثبت نشده."));
  if(d.c)add(el("h2",null,"🎯 چالش هفته"),line("چالش",d.c));
  const hb=el("div");add(el("h2",null,"📝 تکالیف من"),hb);hb.textContent="تکلیفی ثبت نشده.";
@@ -419,5 +411,22 @@ html.locked #navt,html.locked #side,html.locked #shade{display:none!important}
 @keyframes navtshow{from{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){#amir,#amir svg{animation:none}}
 </style>
+<style>
+.gc.s1::before,.gc.s2::before{filter:brightness(1.1);animation:gp .5s cubic-bezier(.3,1.8,.5,1)}
+.gc.s1,.gc.s2{box-shadow:0 0 10px var(--c),inset 0 0 8px #fff;overflow:hidden}
+.gc.s1::after{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 42%,#fffc 50%,transparent 58%);animation:gl 3.2s ease-in-out infinite}
+@keyframes gp{from{transform:scale(0) rotate(-120deg)}}@keyframes gl{0%,55%{transform:translateX(-70%)}90%,100%{transform:translateX(70%)}}
+.tr{box-shadow:0 8px 22px #0003}.tr h3{background:linear-gradient(120deg,var(--c),#0007 160%),var(--c)}
+.bar{height:8px;background:#e6ecf7}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffc83d,var(--c));transition:width .8s cubic-bezier(.22,1,.36,1)}
+.spark{position:fixed;z-index:30;pointer-events:none;font-size:18px;color:#ffbf00;animation:sp .8s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--x),var(--y)) rotate(180deg) scale(.2);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.card{transition:transform .35s,box-shadow .35s}.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0006,0 0 18px #8fd3ff22}
+.star{position:fixed;z-index:0;pointer-events:none;width:3px;height:3px;border-radius:50%;background:#cfe9ff;box-shadow:0 0 8px #8fd3ff;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.1}50%{opacity:.8;transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.star{display:none}}
+</style>
+<script>for(let i=0;i<28;i++){const p=document.createElement("i");p.className="star";p.style.cssText="left:"+Math.random()*100+"%;top:"+Math.random()*100+"%;animation-delay:-"+Math.random()*4+"s";document.body.append(p)}</script>
 </body>
 </html>
