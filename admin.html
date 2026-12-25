@@ -206,5 +206,6 @@ T.forEach((t,i)=>{const b=el("button",t[0]);b.type="button";b.onclick=()=>{tab(i
 function tab(i){const on=new Set(T[i][1]);T.flatMap(t=>t[1]).forEach(c=>c.hidden=!on.has(c));[...nav.children].forEach((b,j)=>b.className=i===j?"on":"");scrollTo(0,0)}
 tab(0);
 </script>
+<style>*{-webkit-tap-highlight-color:transparent}button,a,label{outline:none;-webkit-user-select:none;user-select:none}button:focus-visible,a:focus-visible{outline:2px solid #8fd3ff;outline-offset:2px}</style>
 </body>
 </html>
