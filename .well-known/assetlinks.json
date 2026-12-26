@@ -1,8 +1,26 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.zarabanzohoor.twa",
-        "sha256_cert_fingerprints": ["8C:7E:85:07:77:04:A8:82:EC:16:45:E3:0B:E2:7A:0C:D0:E8:F5:41:3C:59:0E:CB:02:05:AD:84:60:B0:FF:91"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.zarabanzohoor.twa",
+      "sha256_cert_fingerprints": [
+        "8C:7E:85:07:77:04:A8:82:EC:16:45:E3:0B:E2:7A:0C:D0:E8:F5:41:3C:59:0E:CB:02:05:AD:84:60:B0:FF:91"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "check_validation"
+    ],
+    "target": {
+      "namespace": "cafebazaar_twa",
+      "package_name": "io.github.zarabanzohoor.twa",
+      "sha256_cert_fingerprints": [
+        "8C:7E:85:07:77:04:A8:82:EC:16:45:E3:0B:E2:7A:0C:D0:E8:F5:41:3C:59:0E:CB:02:05:AD:84:60:B0:FF:91"
+      ]
+    }
+  }
+]
