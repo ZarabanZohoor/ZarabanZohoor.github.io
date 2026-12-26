@@ -161,9 +161,9 @@ nav button{font-family:Doran!important;font-size:.72rem!important;word-spacing:n
 function status(el,text,type){el.textContent=text;el.className=type?"vf "+type:""}
 document.getElementById("gf").onsubmit=async e=>{e.preventDefault();
 const btn=e.target.querySelector("button:not(#eye)"),msg=document.getElementById("gerr");if(btn.disabled)return;btn.disabled=true;
-status(msg,"در حال تأیید رمز…","wait");const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(document.getElementById("gp").value.trim()));
+status(msg,"در حال بررسی رمز عبور","wait");const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(document.getElementById("gp").value.trim()));
 await pause(2000);
-if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")==="7685cdbf70975c5af874f89b164e3efe4b3ea96bdb636dd083d084fefc00c190"){status(msg,"✅ رمز تأیید شد؛ با موفقیت وارد سایت شدید.","ok");await pause(1200);try{sessionStorage.setItem("zarban-gate","1")}catch{}document.documentElement.classList.remove("locked");scrollTo(0,0)}else{status(msg,"رمز درست نیست.");btn.disabled=false}};</script>
+if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")==="7685cdbf70975c5af874f89b164e3efe4b3ea96bdb636dd083d084fefc00c190"){status(msg,"خوش آمدید","ok");await pause(1200);try{sessionStorage.setItem("zarban-gate","1")}catch{}document.documentElement.classList.remove("locked");scrollTo(0,0)}else{status(msg,"رمز درست نیست.");btn.disabled=false}};</script>
 
 <div id="intro" aria-hidden="true"><div class="nm">ضربان ظهور</div><svg class="beat" viewBox="0 0 260 50"><path pathLength="1" d="M258 26H170l-8-7-7 7h-9l-8-22-11 40-8-18h-9l-8-6-9 6H2"/></svg><small>اللَّهُمَّ عَجِّلْ لِوَلِيِّكَ الْفَرَجَ</small></div>
 <div id="stars" aria-hidden="true"><i style="left:32%;top:15%;animation-delay:-5.9s"></i><i style="left:7%;top:54%;animation-delay:-3.3s"></i><i style="left:6%;top:51%;animation-delay:-0.3s"></i><i style="left:43%;top:7%;animation-delay:-0.8s"></i><i style="left:42%;top:83%;animation-delay:-1.1s"></i><i style="left:22%;top:63%;animation-delay:-8.5s"></i><i style="left:58%;top:40%;animation-delay:-8.8s"></i><i style="left:5%;top:86%;animation-delay:-2.6s"></i><i style="left:14%;top:12%;animation-delay:-2.8s"></i><i style="left:82%;top:18%;animation-delay:-5.2s"></i><i style="left:64%;top:37%;animation-delay:-4.9s"></i><i style="left:6%;top:6%;animation-delay:-1.9s"></i><i style="left:68%;top:43%;animation-delay:-2.8s"></i><i style="left:59%;top:45%;animation-delay:-2.7s"></i><i style="left:79%;top:70%;animation-delay:-2.2s"></i><i style="left:57%;top:53%;animation-delay:-7.9s"></i><i style="left:73%;top:29%;animation-delay:-8.8s"></i><i style="left:12%;top:42%;animation-delay:-6.8s"></i><i style="left:15%;top:49%;animation-delay:-0.4s"></i><i style="left:67%;top:76%;animation-delay:-5.2s"></i><i style="left:88%;top:31%;animation-delay:-6.3s"></i><i style="left:59%;top:58%;animation-delay:-4.1s"></i><i style="left:84%;top:94%;animation-delay:-4.3s"></i><i style="left:66%;top:6%;animation-delay:-6.3s"></i><i style="left:65%;top:99%;animation-delay:-7.4s"></i><i style="left:28%;top:39%;animation-delay:-6.0s"></i><i style="left:2%;top:46%;animation-delay:-1.5s"></i><i style="left:12%;top:6%;animation-delay:-6.9s"></i><i style="left:13%;top:25%;animation-delay:-3.5s"></i><i style="left:87%;top:8%;animation-delay:-4.0s"></i><i style="left:55%;top:88%;animation-delay:-7.4s"></i><i style="left:86%;top:28%;animation-delay:-3.7s"></i><i style="left:36%;top:88%;animation-delay:-8.6s"></i><i style="left:15%;top:18%;animation-delay:-2.1s"></i></div>
@@ -309,11 +309,11 @@ function panel(d){const h=new Date().getHours(),card=el("div","card"),p=el("p",n
  add(el("h2",null,"💎 گنجینه‌های من"),gems(d.gm,null,d.gd));
  add(el("h2",null,"✉️ پیام‌ها"),...(ms.length?[...ms].reverse().map(x=>line(x.d,x.t)):[el("p",null,"فعلاً پیامی نداری.")]));$("res").replaceChildren(card);$("f").hidden=true;$("res").hidden=false;scrollTo(0,0)}
 $("f").onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector("button.go");if(btn.disabled)return;btn.disabled=true;
- status($("msg"),"در حال تأیید رمز…","wait");const wait=pause(2000);
+ status($("msg"),"در حال بررسی رمز عبور","wait");const wait=pause(2000);
  let data;try{const r=await fetch("data.json?"+Date.now());if(!r.ok)throw 0;data=await r.json()}catch{status($("msg"),"نمرات هنوز بارگذاری نشده یا اینترنت قطع است.");btn.disabled=false;return}
  try{const {id,key}=await derive($("u").value,$("p").value),rec=data[id];
   const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb(rec.iv)},key,unb(rec.ct))));
-  await wait;status($("msg"),"✅ با موفقیت وارد شدید.","ok");await pause(1200);
+  await wait;status($("msg"),"خوش آمدید","ok");await pause(1200);
   $("f").reset();status($("msg"),"");panel(d)}catch{await wait;status($("msg"),"نام کاربری یا رمز اشتباه است.")}
  btn.disabled=false};
 const now=new Date(),D=[["یکشنبه","يَا ذَا الْجَلَالِ وَالْإِكْرَامِ"],["دوشنبه","يَا قَاضِيَ الْحَاجَاتِ"],["سه‌شنبه","يَا أَرْحَمَ الرَّاحِمِينَ"],["چهارشنبه","يَا حَيُّ يَا قَيُّومُ"],["پنجشنبه","لَا إِلَٰهَ إِلَّا اللَّهُ الْمَلِكُ الْحَقُّ الْمُبِينُ"],["جمعه","اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ"],["شنبه","يَا رَبَّ الْعَالَمِينَ"]];
@@ -668,5 +668,204 @@ h2{font-size:1rem!important}
 .go,#gate #gf>button,#login button[type=submit],#login button:not(.eye){font-size:.9rem!important;padding:6px 14px!important}
 #ahkam .nb{padding:8px}
 </style>
+<style>
+body:has(#sup:not([hidden])) :is(#bot-btn,#bot){display:none!important}
+#sup .wrap{position:relative;height:250px;display:grid;place-items:center;perspective:900px;touch-action:none;cursor:grab;overflow:hidden;border-radius:14px;isolation:isolate}
+#sup .wrap::before{content:"";position:absolute;width:520px;height:520px;left:calc(50% - 260px);top:calc(50% - 260px);z-index:-2;background:repeating-conic-gradient(#f1d99a2b 0 9deg,transparent 9deg 30deg);-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent);animation:suprays 24s linear infinite}
+#sup .wrap::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(closest-side,#8fd3ff66,#c9a86a33 55%,transparent);animation:supglow 3s ease-in-out infinite alternate}
+@keyframes suprays{to{transform:rotate(360deg)}}@keyframes supglow{from{opacity:.4;transform:scale(.8)}to{opacity:1;transform:scale(1.1)}}
+#sup .wrap>i{position:absolute;bottom:-8px;width:5px;height:5px;border-radius:50%;background:#ffe7a6;box-shadow:0 0 10px 2px #ffe7a6;animation:supup 6s linear infinite;z-index:-1}
+@keyframes supup{to{transform:translateY(-270px);opacity:0}}
+#bcard{position:relative;width:250px;max-width:80%;aspect-ratio:400/252;transform-style:preserve-3d;direction:ltr}
+#bcard>*{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden}
+#bcard svg{display:block;width:100%;height:100%;fill:initial;stroke:none;border-radius:12px;transform:translateZ(4px)}
+#bcard .edge{background:#8a6a37;backface-visibility:visible}
+#bcard .back{transform:rotateY(180deg) translateZ(4px);background:linear-gradient(#0000 14%,#17120c 14% 34%,#0000 34%),linear-gradient(135deg,#dfc489,#c7a766)}
+#supnum{display:block;width:100%;font:700 1.15rem Arial,sans-serif;direction:ltr;color:#ffe7a6;background:#06101c;border:1px dashed #c9a86a88;border-radius:12px;padding:12px 4px;cursor:pointer}
+#supmsg{min-height:1.8em;margin:4px 0 0;font-size:.82rem}
+#sup .about{font-size:.9rem;margin:12px 0 0}
+@media(prefers-reduced-motion:reduce){#sup .wrap::before,#sup .wrap::after,#sup .wrap>i{animation:none}}
+</style>
+<script>
+(()=>{
+const NUM='6104337826367979',SHOW='6104 - 3378 - 2636 - 7979',sec=document.createElement('section');sec.id='sup';sec.hidden=true;
+const emb=(y,size,extra,text)=>[[-.8,'#5b4320'],[1,'#fff8e0'],[0,'#24170a']].map(([d,f])=>`<text x="${221+d}" y="${y+d}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="${size}" fill="${f}" ${extra}>${text}</text>`).join('');
+sec.innerHTML=`<div class="card"><h2>💝 نذر مهربانی</h2><div class="wrap" aria-label="کارت سه‌بعدی، برای چرخاندن بکشید">${[12,28,45,63,78,90].map((x,i)=>`<i style="left:${x}%;animation-delay:-${i*1.1}s"></i>`).join('')}<div id="bcard">${[-3,-1.5,0,1.5,3].map(z=>`<span class="edge" style="transform:translateZ(${z}px)"></span>`).join('')}<span class="back"></span>
+<svg viewBox="0 0 400 252"><defs><filter id="kraft"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .08  0 0 0 .35 0"/></filter><clipPath id="cc"><rect width="400" height="252" rx="18"/></clipPath></defs>
+<g clip-path="url(#cc)"><rect width="400" height="252" fill="#c9b07a"/><rect width="400" height="252" filter="url(#kraft)"/>
+<path d="M-20 8L112 46Q126 52 118 66L96 104L152 126Q166 134 154 146L98 184L122 232Q128 246 110 252L-20 270Z" fill="#c4122f"/>
+<path d="M-20 44L76 70L58 112L104 135L60 170L82 222L-20 240Z" fill="#8f0d24"/>
+<circle cx="12" cy="138" r="50" fill="#f7a81b"/><circle cx="2" cy="128" r="30" fill="#ffc83d"/></g>
+<text x="376" y="42" text-anchor="start" direction="rtl" font-family="Head,Doran,Tahoma" font-size="27" font-weight="700" fill="#1d1a17">بانک ملت</text>
+<text x="376" y="60" text-anchor="end" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1a17">bank mellat</text>
+<text x="212" y="148" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" textLength="340" lengthAdjust="spacingAndGlyphs" fill="#111" stroke="#f3e4bd" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${SHOW}</text>
+<text x="376" y="192" text-anchor="start" direction="rtl" font-family="Head,Doran,Tahoma" font-size="22" font-weight="700" fill="#14110e">ولی اسدی</text></svg></div></div>
+<button type="button" id="supnum">${SHOW}</button><p id="supmsg" role="status">برای کپی، روی شماره بزنید.</p>
+<p class="about">مبالغ واریزی صرف مراسم‌های مذهبی، ایستگاه‌های صلواتی، مراسم عاشورا و برنامه‌های فرهنگی کلاس می‌شود. هر کمکی، کم یا زیاد، سهمی در این کار خیر است. 🌿</p><p class="about">لطفاً عکس فیش واریزی را در <b>ایتا</b> به این شماره بفرستید:<br><a href="tel:09125663756" dir="ltr" style="display:inline-block;color:#ffe7a6;font-size:1.2rem">۰۹۱۲۵۶۶۳۷۵۶</a></p></div>`;
+document.querySelector('main').append(sec);
+const nav=document.querySelector('nav'),item=document.createElement('button');
+item.type='button';item.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg><span>نذر مهربانی</span>';
+nav.insertBefore(item,nav.querySelector('[data-t="login"]'));
+nav.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t!==item){item.classList.remove('on');return}
+document.querySelectorAll('section').forEach(s=>s.hidden=s!==sec);nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===item));scrollTo(0,0)});
+const msg=sec.querySelector('#supmsg');
+sec.querySelector('#supnum').onclick=async()=>{try{await navigator.clipboard.writeText(NUM);msg.textContent='✅ شماره کارت کپی شد'}catch{msg.textContent='کپی نشد؛ شماره را دستی یادداشت کنید.'}};
+const c=sec.querySelector('#bcard'),w=sec.querySelector('.wrap'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let x=8,y=-18,drag=null,idle=0;
+const draw=()=>c.style.transform=`rotateX(${x}deg) rotateY(${y}deg)`;
+w.onpointerdown=e=>{drag=[e.clientX,e.clientY];w.setPointerCapture(e.pointerId)};
+w.onpointermove=e=>{if(!drag)return;y+=(e.clientX-drag[0])*.8;x=Math.max(-55,Math.min(55,x-(e.clientY-drag[1])*.6));drag=[e.clientX,e.clientY];draw()};
+w.onpointerup=w.onpointercancel=()=>{drag=null;idle=performance.now()+2500};
+(function loop(t=0){if(!sec.hidden&&!drag&&!calm&&t>idle){const to=Math.round(y/360)*360+Math.sin(t/1400)*20;y+=(to-y)*.04;x+=(8-x)*.04;draw()}requestAnimationFrame(loop)})();draw();
+})();
+</script>
+<style>
+.vf{flex-direction:column;gap:10px!important;font-family:Head,Doran;letter-spacing:0}
+.vf.wait::before{display:none!important}
+.vf.wait::after,.vf.ok::after{content:"";width:140px;height:1px;background:linear-gradient(90deg,transparent,#c9a86a,transparent)}
+.vf.wait::after{animation:vline 1.6s ease-in-out infinite alternate}
+.vf.ok{color:#e6cd92!important}
+@keyframes vline{from{opacity:.25}to{opacity:1}}
+</style>
+<style id="fx">
+@media (prefers-reduced-motion:no-preference){
+html #navt{animation:navtshow .4s 3.5s both,heart 30s 5s infinite!important}
+html #navt::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #f1d99a;opacity:0;pointer-events:none;animation:ring 30s 5s infinite}
+@keyframes heart{0%,2%,4%,6%,8%,100%{transform:scale(1);box-shadow:none}1%,5%{transform:scale(1.22);box-shadow:0 0 22px 6px #f1d99aaa}3%,7%{transform:scale(1.12);box-shadow:0 0 14px 3px #f1d99a88}}
+@keyframes ring{0%{opacity:1;transform:scale(1)}5%{opacity:0;transform:scale(2)}5.1%{opacity:1;transform:scale(1)}10%{opacity:0;transform:scale(2)}100%{opacity:0}}
+html #bot-btn::before{animation:spinr 4s linear infinite}
+}
+@keyframes spinr{to{transform:rotate(360deg)}}
+html #bot-btn{width:52px!important;height:52px!important;isolation:isolate;background:linear-gradient(145deg,#1d4e8f,#0b1a2e)!important;color:#f1d99a;box-shadow:0 0 18px #c9a86a77,0 8px 18px #0009}
+html #bot-btn::before{content:"";position:absolute;inset:-3px;border-radius:50%;z-index:-1;background:conic-gradient(#f1d99a,#2f6df6,#8fd3ff,#0000 75%,#f1d99a)}
+html #bot-btn::after{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;background:linear-gradient(145deg,#1d4e8f,#0b1a2e)}
+html #bot-btn svg{width:26px;height:26px}
+html #bot{border:1px solid #c9a86a88;border-radius:24px;background:radial-gradient(120% 60% at 50% 0,#1c3f6e,#0b1628 70%);box-shadow:0 16px 50px #000c,0 0 24px #c9a86a33}
+#bot header{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(120deg,#10233b,#1c3f6e);border-bottom:1px solid #c9a86a55;color:#f1d99a}
+#bot header i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:1.3rem;background:#06101c;border:1px solid #c9a86a}
+#bot header small{display:block;font:.7rem Doran;color:#bcd3ee;opacity:1}
+#bm div{border-radius:16px 4px 16px 16px;background:#ffffff14;border:1px solid #ffffff1f}
+#bm div.me{border-radius:4px 16px 16px 16px;background:linear-gradient(120deg,#2f6df6,#1d4fbf)}
+#bq button{border-color:#c9a86a88!important;background:#c9a86a1a!important;color:#f1d99a!important}
+#bf input{border-radius:22px!important;padding:0 14px}
+#bf button{border-radius:22px;background:linear-gradient(180deg,#e6cd92,#b8924f);color:#1c1408}
+</style>
+<script>
+document.querySelector('#bot header').innerHTML='<i aria-hidden="true">🌙</i><span>پشتیبان ضربان ظهور<small>پاسخ‌گوی خودکار سؤال‌های شما</small></span>';
+document.querySelector('#bot-btn svg').innerHTML='<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 13h3v5H5a1 1 0 0 1-1-1zM20 13h-3v5h2a1 1 0 0 0 1-1zM18 18c0 2-2 3-5 3"/>';
+</script>
+<style>#bm div button{display:block;margin-top:8px;font:inherit;font-size:.8rem;padding:4px 14px;border-radius:999px;border:1px solid #f1d99a;background:none;color:#f1d99a;cursor:pointer}</style>
+<script>
+(()=>{
+const g=i=>document.getElementById(i),TEL='۰۹۱۲۵۶۶۳۷۵۶';
+const norm=t=>t.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[أإآ]/g,'ا').replace(/[\u064B-\u065F\u200c\s؟?!.،]+/g,'').toLowerCase();
+const text=i=>(g(i)?.textContent||'').trim();
+// [کلیدواژه‌ها، پاسخ، بخش مرتبط]
+const K=[
+['راهنما آموزش امکانات بخش‌ها چیکار چهکار کمک سایت','این‌ها را می‌توانم توضیح بدهم:\n• منو و بخش‌های سایت\n• ورود دانش‌آموز، تکالیف، رتبه و گنجینه‌ها\n• زمان کلاس‌ها و اردوها\n• دعا، آموزش نماز، اوقات شرعی\n• صلوات‌شمار، کتاب‌ها\n• نذر مهربانی و ارسال فیش'],
+['منو سهخط کشو پنل‌ها صفحه‌ها','برای رفتن به بخش‌های دیگر، روی سه خط بالا سمت راست بزنید و بخش دلخواه را انتخاب کنید.'],
+['نذر مهربانی کمک مالی حمایت واریز کارت شمارهکارت پول','شماره کارت نذر مهربانی:\n6104-3378-2636-7979\nبه نام ولی اسدی (بانک ملت)\nمبالغ صرف مراسم مذهبی، ایستگاه صلواتی، عاشورا و برنامه‌های کلاس می‌شود.\nبا زدن روی شمارهٔ زیر کارت، کپی می‌شود.','نذر مهربانی'],
+['فیش رسید ایتا عکسواریز','بعد از واریز، عکس فیش را در ایتا به شمارهٔ '+TEL+' بفرستید.'],
+['چرخاندن کارتسهبعدی','در بخش نذر مهربانی، انگشت را روی کارت بکشید تا بچرخد.','نذر مهربانی'],
+['دعا سلامتی امامزمان فرج صوت پخشدعا','در «خواندن دعا» صوت و متن دعای سلامتی همزمان پخش می‌شود. با دکمهٔ ▶ پخش یا توقف کنید و با زدن روی هر جمله، از همان‌جا بشنوید.','خواندن دعا'],
+['نماز احکام رکعت رکوع سجده تشهد قنوت اموزشنماز','در «آموزش احکام» روی «آموزش نماز» بزنید، نماز را انتخاب کنید و با «پخش» یا «بعدی» مرحله‌به‌مرحله جلو بروید.','آموزش احکام'],
+['وضو غسل تیمم روزه خمس شک نجس پاک حکم مرجع','برای حکم شرعی، به رسالهٔ مرجع تقلید خود یا مربی مراجعه کنید؛ من حکم شرعی صادر نمی‌کنم.'],
+['اوقات شرعی اذان طلوع غروب مغرب نیمهشب افطار سحر',()=>'به افق کرج:\n'+[...document.querySelectorAll('#owList li')].map(l=>[...l.children].map(s=>s.textContent).join(': ')).join('\n')+'\n'+text('owLeft'),'خانه'],
+['تاریخ امروز چندشنبه چندمه',()=>text('date')],
+['ذکر ذکرامروز ذکرروز',()=>text('day')+':\n'+text('dz')],
+['ایه قران‌امروز ایهروز',()=>text('va')+'\n'+text('vt')+'\n'+text('vr')],
+['صلوات شمارنده صلواتشمار','در صفحهٔ خانه روی «صلوات فرستادم» بزنید تا شمرده شود. فعلاً با تازه کردن صفحه، عدد صفر می‌شود.','خانه'],
+['کتاب جلد دوامتحان','کتاب‌ها در صفحهٔ خانه‌اند. شمارهٔ جلد را بزنید و کتاب را با کشیدن بچرخانید.','خانه'],
+['کلاس زمانکلاس ساعتکلاس بزرگسال نوجوان نونهال کودک','زمان کلاس‌های قرآن:\n• بزرگسالان: سه‌شنبه ۷ شب\n• نوجوانان: شنبه ۸ شب\n• نونهالان: پنجشنبه از ۳ بعدازظهر','کلاس‌ها'],
+['تکلیف تکالیف مشق',()=>{if(!me)return 'برای دیدن تکالیف، اول وارد پنل دانش‌آموزی شوید.';const h=(me.hw||[]).slice(-1)[0];return h?h.w+':\n'+h.x:'فعلاً تکلیفی ثبت نشده است.'},'کلاس‌ها'],
+['ورود وارد لاگین نامکاربری پنل دانشاموز','از منو «ورود» را بزنید و نام کاربری و رمزی را که مربی داده وارد کنید.','ورود'],
+['رمز فراموش اشتباه','اعداد و حروف رمز را دقیق وارد کنید؛ با دکمهٔ چشم می‌توانید آن را ببینید. اگر فراموش کرده‌اید، از مربی بپرسید. من رمز کسی را نمی‌دانم.'],
+['خروج','در پنل دانش‌آموزی دکمهٔ «خروج» را بزنید.'],
+['رتبه رتبهبندی','بعد از ورود، رتبهٔ شما در بخش «رتبه‌بندی» دیده می‌شود.','رتبه‌بندی'],
+['نمره امتیاز حضور غیاب گوهر گنجینه کارنامه پیام چالش','بعد از ورود، درصد حضور، گوهرها، گنجینه‌ها، چالش هفته و پیام‌های مربی در پنل شما هستند.','ورود'],
+['اردو اردوها تفریح','اردوهای هر کلاس بعد از ورود در بخش «اردوها» دیده می‌شود.','اردوها'],
+['عکس فیلم ویدیو فعالیت ایستگاه عزاداری','عکس‌ها و فیلم فعالیت‌های کلاس در صفحهٔ خانه است.','خانه'],
+['تماس تلفن شمارهمربی ثبتنام','برای تماس و ثبت‌نام: '+TEL],
+['سلام درود خوبی','سلام! خوش آمدید. دربارهٔ کدام بخش سؤال دارید؟'],
+['ممنون تشکر مرسی سپاس','خواهش می‌کنم 🌿']
+].map(([k,a,t])=>[k.split(' ').map(norm),a,t]);
+const bm=g('bm');
+function say(t,mine,to){const d=document.createElement('div');d.textContent=t;if(mine)d.className='me';
+if(to){const b=document.createElement('button');b.type='button';b.textContent='رفتن به «'+to+'» ←';b.onclick=()=>{g('bot-btn').click();[...document.querySelectorAll('nav button')].find(x=>x.textContent.trim().startsWith(to))?.click()};d.append(b)}
+bm.append(d);bm.scrollTop=1e6;return d}
+function ask(q){say(q,true);const n=norm(q);let best,score=0;
+for(const e of K){const s=e[0].reduce((v,k)=>v+(n.includes(k)?k.length:0),0);if(s>score){score=s;best=e}}
+const w=say('در حال نوشتن…');
+setTimeout(()=>{w.remove();if(!best)return say('پاسخ این سؤال را نمی‌دانم. «راهنما» را بنویسید یا با '+TEL+' تماس بگیرید.');
+say(typeof best[1]==='function'?best[1]():best[1],false,best[2])},600)}
+g('bf').onsubmit=e=>{e.preventDefault();const t=g('bi').value.trim();g('bi').value='';if(t)ask(t)};
+g('bq').replaceChildren(...['راهنمای سایت','اوقات شرعی','آموزش نماز','دعای سلامتی','نذر مهربانی','زمان کلاس','ورود به پنل','تکالیف'].map(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>ask(t);return b}));
+})();
+</script>
+<script>
+(()=>{
+const ua=navigator.userAgent;
+// داخل برنامه، این بخش اصلاً ساخته نمی‌شود
+let inApp=document.referrer.startsWith('android-app://io.github.zarabanzohoor.twa')||/; wv\)/.test(ua)||matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)').matches||navigator.standalone===true;
+try{if(inApp)sessionStorage.setItem('zarban-app','1');else inApp=sessionStorage.getItem('zarban-app')==='1'}catch{}
+if(inApp)return;
+const sec=document.createElement('section');sec.id='getapp';sec.hidden=true;
+sec.innerHTML=`<div class="card"><h2>📲 نصب برنامه</h2><p>برنامهٔ ضربان ظهور را روی دستگاه خود نصب کنید.</p>
+<a class="go" style="display:block;text-decoration:none" href="Zaraban_Zohoor.apk" download="Zaraban_Zohoor.apk">دانلود برنامهٔ اندروید</a><small>بعد از دانلود، فایل را باز کنید و «نصب» را بزنید.</small>
+<button type="button" class="go" id="wininst">نصب برنامه برای ویندوز</button><small id="winhint" role="status"></small></div>`;
+document.querySelector('main').append(sec);
+const nav=document.querySelector('nav'),item=document.createElement('button');
+item.type='button';item.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg><span>نصب برنامه</span>';
+nav.insertBefore(item,nav.querySelector('[data-t="login"]'));
+nav.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t!==item){item.classList.remove('on');return}
+document.querySelectorAll('section').forEach(s=>s.hidden=s!==sec);nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===item));scrollTo(0,0)});
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+sec.querySelector('#wininst').onclick=()=>{if(ask){ask.prompt();ask=null}else sec.querySelector('#winhint').textContent='در ویندوز، سایت را با Chrome یا Edge باز کنید و از منوی مرورگر گزینهٔ نصب این سایت را بزنید.'};
+})();
+</script>
+<style>
+.vf.wait::after,.vf.ok::after{display:none!important}
+.vf.wait::before,.vf.ok::before{content:""!important;display:block!important;box-sizing:border-box;width:26px;height:26px;flex:none;border-radius:6px;border:2px solid #fff}
+.vf.wait::before{animation:sqspin 1.2s linear infinite!important}
+.vf.ok::before{animation:none!important;background:#22c55e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/20px no-repeat}
+@keyframes sqspin{to{transform:rotate(360deg)}}
+.vf.ok::before{border-color:#22c55e}
+#gerr.vf,#msg.vf{font-family:Tahoma,Arial,sans-serif!important;font-weight:400!important;font-size:.9rem;color:#fff!important}
+#gerr.vf.ok,#msg.vf.ok{color:#22c55e!important}
+</style>
+<style>
+html .vf.wait,html .vf.ok,html #gerr.vf{font-family:Tahoma,Arial,sans-serif!important;font-weight:normal!important;color:#fff!important;text-shadow:none}
+html .vf.wait::before{animation:none!important;transform:none!important;border-color:#fff!important;background:none!important}
+html .vf.ok::before{border-color:#22c55e!important;background-color:#22c55e!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")!important;animation:sqtick .3s ease-out!important}
+@keyframes sqtick{from{background-size:0;transform:scale(.8)}to{background-size:20px;transform:none}}
+</style>
+<style>html .vf.wait,html .vf.ok,html #gerr.vf{font-family:Doran,Tahoma,sans-serif!important;font-weight:normal!important}</style>
+<style>html .vf.wait,html .vf.ok,html #gerr.vf,html #msg.vf{font-family:Doran,Tahoma,sans-serif!important;font-weight:500!important;font-size:.8rem!important}html .vf.wait::before,html .vf.ok::before{width:20px;height:20px;border-radius:5px}html .vf.ok::before{background-size:15px!important}@keyframes sqtick{from{background-size:0}to{background-size:15px}}</style>
+<style>
+.pind{position:absolute;right:13px;top:50%;width:22px;height:22px;margin-top:-11px;box-sizing:border-box;border-radius:50%;pointer-events:none;display:none;background-position:center;background-repeat:no-repeat;background-size:14px;z-index:2}
+.pind.busy{display:block;border:2px solid #ffffff40;border-top-color:#fff;animation:pspin .8s linear infinite}
+.pind.ok,.pind.bad{display:block;animation:ppop .25s ease-out}
+.pind.ok{background-color:#22c55e;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.pind.bad{background-color:#ef4444;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E")}
+@keyframes pspin{to{transform:rotate(360deg)}}@keyframes ppop{from{transform:scale(.5)}}
+.psr{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%)}
+#login .pwrap input{padding-right:44px!important}
+</style>
+<script>
+(()=>{
+for(const [iid,mid] of [['gp','gerr'],['p','msg']]){
+ const input=document.getElementById(iid),msg=document.getElementById(mid),ind=document.createElement('span');
+ ind.className='pind';ind.setAttribute('aria-hidden','true');input.parentElement.append(ind);
+ const sync=()=>{const t=msg.textContent,state=msg.classList.contains('wait')?'busy':msg.classList.contains('ok')?'ok':/درست نیست|اشتباه/.test(t)?'bad':'';
+  ind.className='pind '+state;
+  // پیام‌های دیگر (مثل قطعی اینترنت) همچنان دیده می‌شوند
+  msg.classList.toggle('psr',!!state||!t)};
+ new MutationObserver(sync).observe(msg,{childList:true,attributes:true,attributeFilter:['class']});
+ input.addEventListener('input',()=>{if(ind.classList.contains('bad'))ind.className='pind'});
+ sync();
+}
+})();
+</script>
+<style>.pind.ok{width:28px;height:28px;margin-top:-14px;right:10px;background-size:21px}</style>
 </body>
 </html>
