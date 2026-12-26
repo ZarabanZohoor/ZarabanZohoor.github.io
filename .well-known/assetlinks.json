@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.zarabanzohoor.twa",
+        "sha256_cert_fingerprints": ["F1:8D:CA:EC:8E:A4:9E:42:19:CD:04:BA:7B:97:6C:2B:9D:21:7A:F8:CE:A0:CF:7B:2A:B6:F1:F9:EE:21:48:07"]
+      }
+    }]
