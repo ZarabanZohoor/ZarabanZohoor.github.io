@@ -129,6 +129,35 @@ nav{gap:2px;padding-top:4px}nav button{padding:4px 7px;font-size:.75rem}
 .zr-days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.zr-day{border-radius:9px;text-align:center;font-size:.7rem;padding:3px;background:#ff5d6c33}.zr-day b{display:block}.zr-yes{background:#3ee6a840}
 .zr-note{text-align:center;font-size:.72rem;color:#5b6887;margin:8px}
 </style>
+<style>
+:root{color-scheme:dark;--b:#2f7bff;--n:#dbe7ff;--line:#ffffff1f;--gold:#ffcb3d}
+body{background:radial-gradient(circle at 80% 0,#1b3f9e,transparent 45%),radial-gradient(circle at 0 60%,#0d5c6b88,transparent 45%),#070d24;background-attachment:fixed;animation:none;color:#eef3ff}
+h1{background:linear-gradient(120deg,#12327f,#2f6bef);border:1px solid #ffffff33;border-bottom:3px solid var(--gold);border-radius:18px;box-shadow:0 10px 28px #0006;animation:none;color:#fff}
+.card,.stu{background:#ffffff0f;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px #0004;color:#eef3ff}
+h2,h3,label{color:#eef3ff}h2::before{background:var(--gold)!important}small,.lv small,.card p{color:#b9c8ee}.lv small{color:#334}
+input,select,textarea{background:#0b1538;color:#fff;border:1px solid #ffffff33;border-radius:12px;min-height:40px;box-sizing:border-box}
+input[type=checkbox],input[type=radio]{min-height:0;accent-color:var(--gold)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold)}
+button{border-radius:12px;min-height:36px;background:linear-gradient(180deg,#3d88ff,#1c5be0);border-color:#6aa2ff;font-weight:700}
+button:active{transform:scale(.95)}
+.seg button,.chips button{background:#ffffff12;color:#eef3ff;border-color:#ffffff2e}
+.seg button.on,.chips button.on{background:linear-gradient(180deg,#ffdf7a,#f2ab12);color:#241800;border-color:#ffdf7a;box-shadow:0 4px 16px #ffcb3d55}
+.chips button.yes{background:#12875a;border-color:#3ee6a8}.chips button.no{background:#a93443;border-color:#ff7b88}
+nav{bottom:8px;inset-inline:8px;flex-wrap:nowrap;background:#101c48ee;border:1px solid #ffffff2e;border-radius:20px;padding:6px;box-shadow:0 10px 30px #0008}
+nav button{flex:1;min-height:42px;color:#b9c8ee;background:none;border-color:transparent;font-size:.72rem;padding:4px 2px}
+nav button.on{background:linear-gradient(180deg,#ffdf7a,#f2ab12);color:#241800}
+.att th,.att td{border-color:var(--line)}.att th{background:#14245c;color:#fff}.att th:first-child{background:#14245c}
+#tray button{background:#14245c;color:#fff}
+.zr-head.zr-dark{color:#ffdf7a}.zr-note,#rank>p{color:#b9c8ee}
+#zl{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(circle,#1b3f9e,#050a1c 70%);color:#fff;font-weight:900;transition:opacity .5s}
+#zl .zl-g{display:flex;gap:12px;direction:ltr}#zl .zl-g i{width:30px;height:34px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(135deg,#fff,var(--c) 55%);animation:zlj 1s ease-in-out infinite}
+#zl .zl-t{width:190px;height:6px;border-radius:6px;background:#ffffff22;overflow:hidden}#zl .zl-t i{display:block;height:100%;background:linear-gradient(90deg,#2f7bff,#ffcb3d);animation:zlp 2s ease-out forwards}
+@keyframes zlj{50%{transform:translateY(-18px) scale(1.15)}}@keyframes zlp{from{width:0}to{width:100%}}
+@media(prefers-reduced-motion:reduce){#zl .zl-g i{animation:none}}
+#tray{top:auto;bottom:74px;left:0;right:0;flex-direction:row;justify-content:center;pointer-events:none}
+#tray button{pointer-events:auto;width:64px}#gboard{padding-left:0}main{padding-bottom:170px}
+.tr{background:#fff;color:#1c2540}.tr h3,.tr label{color:#1c2540}.tr h3 span{color:#3b2508}
+</style>
 </head>
 <body>
 <main><h1>مدیریت کلاس <small>ضربان ظهور</small></h1>
@@ -456,7 +485,10 @@ function pin(){
 }
 function enter(){
   title.textContent="دسترسی تأیید شد";msg.textContent="خوش آمدید، مدیر";q(".em path+path").setAttribute("d","M15 24l7 7 12-14");step.replaceChildren();G.classList.add("open");
-  setTimeout(()=>{G.remove();main.inert=nav.inert=false;document.body.style.overflow=""},1200);
+  setTimeout(()=>{const z=document.createElement("div");z.id="zl";z.setAttribute("role","status");
+   z.innerHTML='<div class="zl-g"><i style="--c:#4aa8ff"></i><i style="--c:#3ee6a8"></i><i style="--c:#ffcb3d"></i></div><div>در حال بارگذاری پنل…</div><div class="zl-t"><i></i></div>';
+   document.body.append(z);G.remove();
+   setTimeout(()=>{z.style.opacity=0;setTimeout(()=>{z.remove();main.inert=nav.inert=false;document.body.style.overflow=""},500)},2000)},1200);
 }
 const CDN="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/";
 let lib;
