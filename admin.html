@@ -200,6 +200,30 @@ nav button.on{background:#1d4e89;color:#fff}
 @keyframes zrun{from{width:30px}}@keyframes zin{from{opacity:0;transform:translateX(-60px)}}@keyframes zpop{from{opacity:0;transform:scale(.3) rotate(-60deg)}}
 @media(prefers-reduced-motion:reduce){#rank *,#rank *::before{animation:none!important}.zr-conf{display:none}}
 </style>
+<style>
+#rank:not(:empty){position:relative;isolation:isolate;overflow:hidden;margin:0 -8px;padding:6px 14px 16px;border-radius:24px;background:#050a1c;color:#fff}
+#rank:not(:empty)::before,#rank:not(:empty)::after{content:"";position:absolute;z-index:-1;inset:-60px;pointer-events:none;background:radial-gradient(circle at 15% 8%,#1d6bffaa,transparent 24%),radial-gradient(circle at 90% 30%,#ffcb3d66,transparent 18%),radial-gradient(circle at 10% 55%,#8a2bd477,transparent 22%),radial-gradient(circle at 85% 78%,#12c2a866,transparent 22%);animation:zorb 9s ease-in-out infinite alternate}
+#rank:not(:empty)::after{transform:scaleX(-1);opacity:.6;animation:zorb2 13s ease-in-out infinite alternate}
+#rank .zr-hero,#rank .zr-panel,#rank .zr-card,#rank .zr-card.zr-m1,#rank .zr-card.zr-m2,#rank .zr-card.zr-m3{position:relative;overflow:hidden;color:#fff;background:linear-gradient(145deg,#ffffff24,#ffffff08 45%,#ffffff12);border:1px solid #ffffff40;border-radius:24px;box-shadow:inset 0 1px 0 #ffffff70,0 14px 30px #0009;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#rank .zr-card.zr-m1{border-color:#ffcb3d;box-shadow:inset 0 1px 0 #fff8,0 0 24px #ffcb3d66}#rank .zr-card.zr-m2{border-color:#dbe6fa}#rank .zr-card.zr-m3{border-color:#f0a46c}
+#rank .zr-hero::after,#rank .zr-panel::after,#rank .zr-card::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-70%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#ffffff30,transparent);pointer-events:none;animation:zsheen 5s ease-in-out infinite}
+#rank .zr-title,#rank .zr-panel>.zr-head{display:table;margin:4px auto 12px;padding:6px 20px;color:#fff;border:0;border-radius:40px;transform:none;background:linear-gradient(180deg,#4a5270,#161b30 55%,#0b0e1c);box-shadow:inset 0 2px 1px #ffffff66,inset 0 -3px 6px #000,0 8px 16px #000a;animation:zfloat 4s ease-in-out infinite}
+#rank .zr-head,#rank .zr-head.zr-dark{color:#fff}
+#rank .zr-name{color:#fff;border:0;border-radius:30px;padding:3px 10px;background:linear-gradient(180deg,#465073,#171d35);box-shadow:inset 0 1px 1px #fff8,0 4px 10px #0008}
+#rank .zr-pod{animation:zfloat 3.4s ease-in-out infinite}#rank .zr-pod.zr-2{animation-delay:-1.1s}#rank .zr-pod.zr-3{animation-delay:-2.2s}
+#rank .zr-gem{border:0;background:radial-gradient(circle at 32% 25%,#fff,var(--m,#8fb4ff) 45%,#3a2a10 115%);box-shadow:0 0 22px var(--m,#8fb4ff);color:#101630}
+#rank .zr-stand{border:1px solid #ffffff66;border-bottom:0;border-radius:14px 14px 0 0;background:linear-gradient(var(--m),#ffffff0a);box-shadow:0 0 18px var(--m)}
+#rank .zr-sub,#rank .zr-stat span,#rank>.zr-note,#rank>p{color:#c6d4f7}
+#rank .zr-stat{background:#ffffff14;border:1px solid #ffffff30;border-radius:14px}
+#rank .zr-ring{background-color:#ffffff1f;filter:drop-shadow(0 0 8px #3ee6a877)}#rank .zr-ring::before{background:#0d1433}
+#rank .zr-lane{border:1px solid #ffffff40;background:#ffffff14;box-shadow:inset 0 3px 8px #0008}
+#rank .zr-run{background:linear-gradient(90deg,#ffe58a,#ffb300,#2f7bff);background-size:200% 100%;box-shadow:0 0 14px #ffcb3d99}
+#rank .zr-go .zr-run{animation:zrun 1.4s both}#rank .zr-run b{animation:zbob 1.4s ease-in-out infinite;background:#fff;color:#101630}
+#rank .zr-track,#rank .zr-tube{background:#ffffff1a;border-radius:8px}#rank .zr-track i{box-shadow:0 0 10px #fff8}#rank .zr-tube i{background:linear-gradient(#3ee6a8,#2f7bff);box-shadow:0 0 14px #3ee6a8}
+#rank .zr-more{border-top:1px solid #ffffff30}#rank .zr-day{background:#ff5d6c40;border-color:#ff8a95}#rank .zr-day.zr-yes{background:#3ee6a838;border-color:#3ee6a8}
+@keyframes zorb{to{transform:translate(40px,60px) scale(1.15)}}@keyframes zorb2{to{transform:scaleX(-1) translate(50px,-70px)}}
+@keyframes zsheen{0%,55%{left:-70%}90%,100%{left:140%}}@keyframes zfloat{50%{translate:0 -6px}}
+</style>
 </head>
 <body>
 <div id="zl" role="status"><div>در حال بارگذاری…</div><div class="zl-t"><i></i></div></div>
