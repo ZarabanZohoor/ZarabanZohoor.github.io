@@ -105,29 +105,6 @@ nav{gap:2px;padding-top:4px}nav button{padding:4px 7px;font-size:.75rem}
 .rkb{height:9px;border-radius:6px;background:#eaeff8;overflow:hidden}.rkb i{display:block;height:100%;border-radius:6px}
 </style>
 <style>
-#rank{color:#fff}#rank>p{color:#1c2540}
-.zr-hero,.zr-panel,.zr-card{background:#0a1a4a;border:1px solid #ffffff1c;border-radius:18px;margin:10px 0}
-.zr-hero{background:radial-gradient(circle at 50% 30%,#2456d6,#08143c 72%);padding:12px 8px 0;text-align:center;overflow:hidden}
-.zr-title{font-size:1.15rem;font-weight:900;color:#ffdf7a}
-.zr-podium{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin-top:12px}
-.zr-pod{flex:1;min-width:0;max-width:120px;--m:#ffcb3d}.zr-1{order:2}.zr-2{order:1;--m:#cdd8ea}.zr-3{order:3;--m:#e39a62}
-.zr-gem{width:38px;height:40px;margin:auto;display:grid;place-items:center;font-weight:900;color:#08143c;background:linear-gradient(135deg,#fff 0,var(--m,#8fb4ff) 55%);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.zr-1 .zr-gem{width:54px;height:58px;font-size:1.4rem}
-.zr-name{font-weight:900;font-size:.85rem;overflow-wrap:anywhere}.zr-score{font-size:.8rem;margin-bottom:4px}
-.zr-stand{height:34px;border-radius:10px 10px 0 0;background:linear-gradient(var(--m),transparent)}.zr-1 .zr-stand{height:66px}.zr-2 .zr-stand{height:48px}
-.zr-panel{padding:12px}.zr-head{font-weight:900;font-size:.85rem;margin:4px 0 8px;color:#a9c6ff}.zr-head.zr-dark{color:#062468;margin:14px 4px 0}
-.zr-summary{display:flex;align-items:center;gap:10px}.zr-stats{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.zr-stat{background:#ffffff12;border-radius:10px;padding:4px;text-align:center}.zr-stat b{display:block;font-size:1.15rem}.zr-stat span{font-size:.7rem;color:#c4d3f5}
-.zr-ring{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;position:relative}.zr-ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#0a1a4a}.zr-ring b{position:relative;font-size:.75rem}
-.zr-summary>.zr-ring{width:90px;height:90px}.zr-summary>.zr-ring b{font-size:1.05rem}
-.zr-cols{display:flex;gap:5px;justify-content:center}.zr-col{flex:1;max-width:40px;text-align:center;font-size:.68rem}.zr-tube{height:80px;display:flex;align-items:flex-end;background:#ffffff14;border-radius:7px;overflow:hidden}.zr-tube i{width:100%;background:linear-gradient(#3ee6a8,#1565ff)}
-.zr-card{--m:#8fb4ff}.zr-m1{--m:#ffcb3d;border-color:#ffcb3d}.zr-m2{--m:#cdd8ea;border-color:#cdd8ea}.zr-m3{--m:#e39a62;border-color:#e39a62}
-.zr-card summary{display:flex;align-items:center;gap:10px;padding:10px;list-style:none;cursor:pointer}.zr-card summary::-webkit-details-marker{display:none}.zr-card summary .zr-gem{margin:0;flex:none}
-.zr-who{flex:1;min-width:0}.zr-sub{font-size:.72rem;color:#c4d3f5}
-.zr-more{padding:8px 12px 12px;border-top:1px solid #ffffff1c}
-.zr-bar{margin:6px 0;font-size:.75rem}.zr-line{display:flex;justify-content:space-between;gap:8px}.zr-track{height:9px;border-radius:6px;background:#ffffff1a;overflow:hidden}.zr-track i{display:block;height:100%;border-radius:6px}
-.zr-days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.zr-day{border-radius:9px;text-align:center;font-size:.7rem;padding:3px;background:#ff5d6c33}.zr-day b{display:block}.zr-yes{background:#3ee6a840}
-.zr-note{text-align:center;font-size:.72rem;color:#5b6887;margin:8px}
 </style>
 <style>
 :root{color-scheme:light;--b:#1d4e89;--n:#16213e;--line:#5d6b85}
@@ -150,16 +127,6 @@ nav button{flex:1;min-height:48px;margin:0;background:#fff;color:#16213e;border:
 nav button.on{background:#1d4e89;color:#fff}
 .att th,.att td{border:1.5px solid var(--line)}.att th{background:#dfe5ee;color:#16213e}.att th:first-child{background:#dfe5ee}
 #tray button{background:#fff;border-radius:6px;box-shadow:none;color:#16213e}
-.zr-hero,.zr-panel,.zr-card{background:#fff;border:2px solid #16213e;border-radius:6px;color:#16213e}
-.zr-title,.zr-head,.zr-head.zr-dark{color:#16213e}
-.zr-name{border:2px solid #16213e;border-radius:4px;padding:2px 6px;background:#fff}.zr-who .zr-name{display:inline-block}
-.zr-sub,.zr-stat span,.zr-note,#rank>p{color:#46536b}
-.zr-stat{background:#fff;border:1.5px solid var(--line);border-radius:4px}
-.zr-gem{clip-path:none;border:2px solid #16213e;border-radius:4px;box-sizing:border-box;background:var(--m,#dfe5ee);color:#16213e}
-.zr-stand,.zr-1 .zr-stand,.zr-2 .zr-stand{background:var(--m);border:2px solid #16213e;border-bottom:0;border-radius:0}
-.zr-ring::before{background:#fff}.zr-ring{background-color:#dfe5ee}
-.zr-track,.zr-tube{background:#e3e7ee;border-radius:2px}.zr-tube i{background:#1d4e89}.zr-track i{border-radius:0}
-.zr-more{border-top:2px solid #16213e}.zr-day{background:#f8dcdc;border:1.5px solid var(--line);border-radius:4px}.zr-yes{background:#d9f0e1}
 #zl{position:fixed;inset:0;z-index:101;display:grid;place-content:center;justify-items:center;gap:16px;background:#16213e;color:#fff;font-weight:700;transition:opacity .4s}
 #zl .zl-t{width:220px;height:8px;border:1px solid #fff;padding:2px}#zl .zl-t i{display:block;height:100%;background:#fff;animation:zlp 2s linear forwards}
 @keyframes zlp{from{width:0}to{width:100%}}
@@ -168,61 +135,41 @@ nav button.on{background:#1d4e89;color:#fff}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500&display=block">
 <style>
-#rank .zr-hero{position:relative;isolation:isolate;background:#132a63;border:3px solid #0b1230;border-radius:14px;box-shadow:6px 6px 0 #0b1230;padding-top:14px}
-#rank .zr-hero::before{content:"";position:absolute;z-index:-1;width:700px;height:700px;left:calc(50% - 350px);top:-250px;background:repeating-conic-gradient(#ffffff17 0 9deg,transparent 9deg 18deg);border-radius:50%;animation:zspin 30s linear infinite}
-#rank .zr-title{color:#fff;display:inline-block;background:#d93a4a;border:3px solid #0b1230;border-radius:6px;padding:2px 18px;box-shadow:4px 4px 0 #0b1230;transform:rotate(-2deg)}
-#rank .zr-podium{padding-top:22px}
-#rank .zr-pod{position:relative;color:#16213e}
-#rank .zr-gem{border:3px solid #0b1230;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 7px #0b1230;margin-bottom:12px;width:44px;height:44px}
-#rank .zr-1 .zr-gem{width:62px;height:62px}
-#rank .zr-pod.zr-1::before{content:"👑";display:block;font-size:2rem;line-height:1;margin-bottom:4px;animation:zbob 1.6s ease-in-out infinite}
-#rank .zr-score{color:#fff;font-weight:900}
-#rank .zr-stand{border:3px solid #0b1230;border-bottom:0;background:var(--m);box-shadow:inset 0 8px #ffffff66}
-#rank .zr-1 .zr-stand{height:96px}#rank .zr-2 .zr-stand{height:68px}#rank .zr-3 .zr-stand{height:46px}
-.zr-conf{position:absolute;top:-14px;width:7px;height:12px;opacity:0;animation:zfall 2.4s ease-in forwards;pointer-events:none}
-#rank .zr-panel,#rank .zr-card{border:3px solid #0b1230;border-radius:12px;box-shadow:5px 5px 0 #0b1230;margin:16px 0}
-#rank .zr-card.zr-m1{background:#fff1bd}#rank .zr-card.zr-m2{background:#e6edf8}#rank .zr-card.zr-m3{background:#fbe0cb}
-#rank .zr-head{font-size:.95rem}
-.zr-racer{display:grid;grid-template-columns:32% 1fr;gap:8px;align-items:center;margin:9px 0;font-size:.75rem;font-weight:900}.zr-racer>span{overflow-wrap:anywhere}
-.zr-lane{position:relative;height:28px;border:2px solid #0b1230;border-radius:20px;background:repeating-linear-gradient(90deg,#e3e7ee 0 12px,#f3f5f8 12px 24px);direction:rtl}
-.zr-run{position:absolute;top:0;bottom:0;right:0;width:calc(30px + (100% - 30px)*var(--to));background:#ffcb3d;border-radius:20px;display:flex;justify-content:flex-end}
-.zr-run b{width:24px;height:24px;border-radius:50%;background:#132a63;color:#fff;display:grid;place-items:center;font-size:.7rem}
-.zr-go .zr-stand{transform-origin:bottom;animation:zrise .8s cubic-bezier(.3,1.5,.5,1) both}.zr-go .zr-2 .zr-stand{animation-delay:.25s}.zr-go .zr-1 .zr-stand{animation-delay:.5s}
-.zr-go .zr-pod .zr-gem{animation:zdrop .7s .7s cubic-bezier(.3,1.7,.5,1) both}.zr-go .zr-1 .zr-gem{animation-delay:1s}
-.zr-go .zr-run{animation:zrun 1.4s cubic-bezier(.25,1.2,.4,1) both}
-.zr-go .zr-card{animation:zin .6s both}
-.zr-go .zr-tube i{transform-origin:bottom;animation:zrise 1s .3s both}.zr-go .zr-ring{animation:zpop .9s .2s both}
-#rank details[open] .zr-track i{transform-origin:right;animation:zgrow .8s both}#rank details[open] .zr-day{animation:zpop .5s both}
 @keyframes zspin{to{transform:rotate(360deg)}}@keyframes zbob{50%{transform:translateY(-6px) rotate(8deg)}}
 @keyframes zfall{10%{opacity:1}to{opacity:0;transform:translate(var(--x),330px) rotate(620deg)}}
 @keyframes zrise{from{transform:scaleY(0)}}@keyframes zgrow{from{transform:scaleX(0)}}
 @keyframes zdrop{from{opacity:0;transform:translateY(-70px) rotate(-180deg)}}
 @keyframes zrun{from{width:30px}}@keyframes zin{from{opacity:0;transform:translateX(-60px)}}@keyframes zpop{from{opacity:0;transform:scale(.3) rotate(-60deg)}}
-@media(prefers-reduced-motion:reduce){#rank *,#rank *::before{animation:none!important}.zr-conf{display:none}}
 </style>
 <style>
-#rank:not(:empty){position:relative;isolation:isolate;overflow:hidden;margin:0 -8px;padding:6px 14px 16px;border-radius:24px;background:#050a1c;color:#fff}
-#rank:not(:empty)::before,#rank:not(:empty)::after{content:"";position:absolute;z-index:-1;inset:-60px;pointer-events:none;background:radial-gradient(circle at 15% 8%,#1d6bffaa,transparent 24%),radial-gradient(circle at 90% 30%,#ffcb3d66,transparent 18%),radial-gradient(circle at 10% 55%,#8a2bd477,transparent 22%),radial-gradient(circle at 85% 78%,#12c2a866,transparent 22%);animation:zorb 9s ease-in-out infinite alternate}
-#rank:not(:empty)::after{transform:scaleX(-1);opacity:.6;animation:zorb2 13s ease-in-out infinite alternate}
-#rank .zr-hero,#rank .zr-panel,#rank .zr-card,#rank .zr-card.zr-m1,#rank .zr-card.zr-m2,#rank .zr-card.zr-m3{position:relative;overflow:hidden;color:#fff;background:linear-gradient(145deg,#ffffff24,#ffffff08 45%,#ffffff12);border:1px solid #ffffff40;border-radius:24px;box-shadow:inset 0 1px 0 #ffffff70,0 14px 30px #0009;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-#rank .zr-card.zr-m1{border-color:#ffcb3d;box-shadow:inset 0 1px 0 #fff8,0 0 24px #ffcb3d66}#rank .zr-card.zr-m2{border-color:#dbe6fa}#rank .zr-card.zr-m3{border-color:#f0a46c}
-#rank .zr-hero::after,#rank .zr-panel::after,#rank .zr-card::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-70%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#ffffff30,transparent);pointer-events:none;animation:zsheen 5s ease-in-out infinite}
-#rank .zr-title,#rank .zr-panel>.zr-head{display:table;margin:4px auto 12px;padding:6px 20px;color:#fff;border:0;border-radius:40px;transform:none;background:linear-gradient(180deg,#4a5270,#161b30 55%,#0b0e1c);box-shadow:inset 0 2px 1px #ffffff66,inset 0 -3px 6px #000,0 8px 16px #000a;animation:zfloat 4s ease-in-out infinite}
-#rank .zr-head,#rank .zr-head.zr-dark{color:#fff}
-#rank .zr-name{color:#fff;border:0;border-radius:30px;padding:3px 10px;background:linear-gradient(180deg,#465073,#171d35);box-shadow:inset 0 1px 1px #fff8,0 4px 10px #0008}
-#rank .zr-pod{animation:zfloat 3.4s ease-in-out infinite}#rank .zr-pod.zr-2{animation-delay:-1.1s}#rank .zr-pod.zr-3{animation-delay:-2.2s}
-#rank .zr-gem{border:0;background:radial-gradient(circle at 32% 25%,#fff,var(--m,#8fb4ff) 45%,#3a2a10 115%);box-shadow:0 0 22px var(--m,#8fb4ff);color:#101630}
-#rank .zr-stand{border:1px solid #ffffff66;border-bottom:0;border-radius:14px 14px 0 0;background:linear-gradient(var(--m),#ffffff0a);box-shadow:0 0 18px var(--m)}
-#rank .zr-sub,#rank .zr-stat span,#rank>.zr-note,#rank>p{color:#c6d4f7}
-#rank .zr-stat{background:#ffffff14;border:1px solid #ffffff30;border-radius:14px}
-#rank .zr-ring{background-color:#ffffff1f;filter:drop-shadow(0 0 8px #3ee6a877)}#rank .zr-ring::before{background:#0d1433}
-#rank .zr-lane{border:1px solid #ffffff40;background:#ffffff14;box-shadow:inset 0 3px 8px #0008}
-#rank .zr-run{background:linear-gradient(90deg,#ffe58a,#ffb300,#2f7bff);background-size:200% 100%;box-shadow:0 0 14px #ffcb3d99}
-#rank .zr-go .zr-run{animation:zrun 1.4s both}#rank .zr-run b{animation:zbob 1.4s ease-in-out infinite;background:#fff;color:#101630}
-#rank .zr-track,#rank .zr-tube{background:#ffffff1a;border-radius:8px}#rank .zr-track i{box-shadow:0 0 10px #fff8}#rank .zr-tube i{background:linear-gradient(#3ee6a8,#2f7bff);box-shadow:0 0 14px #3ee6a8}
-#rank .zr-more{border-top:1px solid #ffffff30}#rank .zr-day{background:#ff5d6c40;border-color:#ff8a95}#rank .zr-day.zr-yes{background:#3ee6a838;border-color:#3ee6a8}
 @keyframes zorb{to{transform:translate(40px,60px) scale(1.15)}}@keyframes zorb2{to{transform:scaleX(-1) translate(50px,-70px)}}
 @keyframes zsheen{0%,55%{left:-70%}90%,100%{left:140%}}@keyframes zfloat{50%{translate:0 -6px}}
+</style>
+<style>
+#rank:not(:empty){margin:0 -8px;padding:14px 12px 18px;border-radius:24px;color:#fff;background:radial-gradient(circle at 80% 0,#2456d6,transparent 40%),radial-gradient(circle at 0 45%,#4b238f88,transparent 35%),#081030}
+.lb-title{text-align:center;font-size:1.2rem;font-weight:900;margin-bottom:10px}
+.lb-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.lb-stat,.lb-how,.lb-row{background:#ffffff12;border:1px solid #ffffff38;border-radius:16px}
+.lb-stat{text-align:center;padding:6px}.lb-stat b{display:block;font-size:1.3rem}.lb-stat span{font-size:.7rem;color:#c6d4f7}
+.lb-how{margin-top:10px;padding:8px 12px;font-size:.78rem;color:#dbe6ff}
+.lb-podium{display:flex;gap:8px;align-items:flex-end;margin:18px 0 6px;text-align:center}
+.lb-pod{flex:1;min-width:0;--c:#ffcb3d;--h:104px}.lb-p1{order:2}.lb-p2{order:1;--c:#d5e0f2;--h:80px}.lb-p3{order:3;--c:#f2a56d;--h:64px}
+.lb-medal{font-size:2.3rem;line-height:1.2}.lb-pname{font-weight:900;font-size:.82rem;overflow-wrap:anywhere;margin:4px 0 6px}
+.lb-step{height:var(--h);border-radius:14px 14px 0 0;background:var(--c);color:#101838;display:flex;flex-direction:column;align-items:center;padding-top:4px;box-shadow:0 0 22px -6px var(--c)}
+.lb-step b{font-size:1.8rem;line-height:1.3}.lb-step span{font-weight:900;font-size:.78rem}
+.lb-row{margin-top:12px;overflow:hidden;--c:#6d86c4;border-inline-start:6px solid var(--c)}.lb-m1{--c:#ffcb3d;box-shadow:0 0 18px -4px #ffcb3d}.lb-m2{--c:#d5e0f2}.lb-m3{--c:#f2a56d}
+.lb-row summary{display:flex;flex-wrap:wrap;gap:10px;padding:10px;list-style:none;cursor:pointer}.lb-row summary::-webkit-details-marker{display:none}
+.lb-rank{width:52px;height:60px;border-radius:12px;background:var(--c);color:#101838;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}.lb-rank span{font-size:.65rem;font-weight:700}.lb-rank b{font-size:1.6rem}
+.lb-info{flex:1;min-width:0}.lb-name{font-size:1.05rem;font-weight:900}.lb-gap{font-size:.72rem;color:#ffdf8a}
+.lb-arrow{width:100%;text-align:center;font-size:.7rem;color:#a9c0f5}.lb-row[open] .lb-arrow{opacity:.4}
+.lb-bar{margin-top:6px;font-size:.75rem}.lb-line{display:flex;justify-content:space-between;gap:8px}.lb-track{height:9px;border-radius:9px;background:#ffffff1f;overflow:hidden}.lb-track i{display:block;height:100%;border-radius:9px}
+.lb-more{padding:0 12px 12px;border-top:1px solid #ffffff30}.lb-more h4{margin:10px 0 4px;font-size:.82rem;color:#a9c6ff}
+.lb-days{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.lb-day{border-radius:10px;text-align:center;font-size:.68rem;padding:4px;background:#ff5d6c40}.lb-day b{display:block}.lb-yes{background:#3ee6a840}
+.lb-go>*{animation:lbin .7s cubic-bezier(.2,.8,.2,1) both}.lb-go .lb-row{animation-delay:calc(.45s + var(--i)*.09s)}
+.lb-go .lb-step{transform-origin:bottom;animation:lbrise 1s .3s cubic-bezier(.2,.8,.2,1) both}
+.lb-go .lb-track i{transform-origin:right;animation:lbgrow 1.2s .7s cubic-bezier(.2,.8,.2,1) both}
+.lb-row[open] .lb-more{animation:lbin .45s ease-out}.lb-p1 .lb-medal{animation:lbfloat 3s ease-in-out infinite}
+@keyframes lbin{from{opacity:0;transform:translateY(18px)}}@keyframes lbrise{from{transform:scaleY(0)}}@keyframes lbgrow{from{transform:scaleX(0)}}@keyframes lbfloat{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){#rank *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -300,46 +247,32 @@ let RG="",ZO=new Set(),ZA="";
 function ranking(){
  $("rcls").replaceChildren(...Object.entries(GN).map(([g,t])=>btn(IC[g]+" "+t,()=>{RG=g;ZO.clear();draw()},g===RG?"on":"")));
  const box=$("rank");box.replaceChildren();if($("t4").hidden){ZA="";return}if(!RG)return;
- const fresh=ZA!==RG&&!matchMedia("(prefers-reduced-motion:reduce)").matches;ZA=RG;box.className=fresh?"zr-go":"";
- const l=S.filter(s=>s.g===RG);
- if(!l.length){box.append(el("p","در این کلاس هنوز شاگردی ثبت نشده است. از بخش «شاگردها» اضافه کنید."));return}
- const div=(c,...k)=>{const d=el("div",null,c);d.append(...k);return d},txt=(c,x)=>el("div",x,c),pct=x=>fa(Math.round(x*100))+"٪";
+ box.className=ZA!==RG?"lb-go":"";ZA=RG;
+ const l=S.filter(s=>s.g===RG),div=(c,...k)=>{const d=el("div",null,c);d.append(...k);return d},txt=(c,x)=>el("div",x,c);
+ if(!l.length){box.append(txt("lb-how","در این کلاس هنوز شاگردی ثبت نشده است. از بخش «شاگردها» اضافه کنید."));return}
  const held=[...new Set(l.flatMap(s=>Object.keys(sesOf(s))))].sort();
  const rows=l.map(s=>({s,n:count(s),c:held.filter(k=>sesOf(s)[k]?.p).length}));
  rows.sort((x,y)=>y.n-x.n||y.c-x.c);
- rows.forEach(r=>{r.a=held.length?r.c/held.length:0;r.place=1+rows.filter(o=>o.n>r.n||o.n===r.n&&o.c>r.c).length});
- const max=Math.max(1,...rows.map(r=>r.n)),avg=rows.reduce((t,r)=>t+r.a,0)/rows.length,total=rows.reduce((t,r)=>t+r.n,0);
- const ring=(x,c,label)=>{const d=div("zr-ring",el("b",label));d.style.background="conic-gradient("+c+" "+x*360+"deg,#ffffff1f 0)";return d};
- const bar=(name,val,w,c)=>{const i=el("i");i.style.cssText="width:"+w*100+"%;background:"+c;return div("zr-bar",div("zr-line",el("span",name),el("b",val)),div("zr-track",i))};
- const stat=(v,t)=>div("zr-stat",el("b",v),el("span",t));
- // podium of the three best
+ rows.forEach(r=>r.place=1+rows.filter(o=>o.n>r.n||o.n===r.n&&o.c>r.c).length);
+ const max=Math.max(1,...rows.map(r=>r.n)),NM=["","اول","دوم","سوم"],date=k=>part(new Date(k+"T12:00"),{month:"long",day:"numeric"});
+ const bar=(label,value,w,c)=>{const i=el("i");i.style.cssText="width:"+w*100+"%;background:"+c;return div("lb-bar",div("lb-line",el("span",label),el("b",value)),div("lb-track",i))};
+ const stat=(v,t)=>div("lb-stat",el("b",v),el("span",t));
+ box.append(div("lb-top",txt("lb-title","جدول رتبه‌بندی "+GN[RG]),div("lb-stats",stat(fa(l.length),"شاگرد"),stat(fa(rows.reduce((t,r)=>t+r.n,0)),"کل گوهرها"),stat(fa(held.length),"جلسه"))));
+ box.append(div("lb-how",el("b","رتبه چطور حساب می‌شود؟"),el("div","۱) هر کس گوهر بیشتری دارد بالاتر است."),el("div","۲) اگر گوهر برابر بود، حضور بیشتر.")));
  const top=rows.filter(r=>r.n||r.c).slice(0,3);
- const hero=div("zr-hero",txt("zr-title","قهرمانان "+GN[RG]));
- if(top.length)hero.append(div("zr-podium",...top.map((r,i)=>div("zr-pod zr-"+(i+1),txt("zr-gem",fa(r.place)),txt("zr-name",r.s.n),txt("zr-score","💎 "+fa(r.n)),div("zr-stand")))));
- else hero.append(el("p","با ثبت اولین حضور یا گوهر، قهرمانان اینجا دیده می‌شوند."));
- box.append(hero);
- if(fresh&&top.length)for(let i=0;i<36;i++){const c=el("i",null,"zr-conf");c.style.cssText="left:"+(i*37)%100+"%;background:"+["#ffcb3d","#ff5d6c","#3ee6a8","#4aa8ff","#fff"][i%5]+";animation-delay:"+(1.1+(i%9)*.12)+"s;--x:"+((i%7)-3)*18+"px";hero.append(c)}
- // gem race: one lane per student
- if(total)box.append(div("zr-panel",txt("zr-head","مسابقهٔ گوهرها 🏁"),...rows.map((r,i)=>{const run=div("zr-run",el("b",fa(r.n))),lane=div("zr-lane",run);run.style.setProperty("--to",r.n/max);run.style.animationDelay=i*.12+"s";return div("zr-racer",el("span",r.s.n),lane)})));
- // class summary
- box.append(div("zr-panel",txt("zr-head","آمار کلاس"),div("zr-summary",ring(avg,"#3ee6a8",held.length?pct(avg):"—"),
-  div("zr-stats",stat(fa(l.length),"شاگرد"),stat(fa(held.length),"جلسه"),stat(fa(total),"گوهر"),stat(held.length?pct(avg):"—","میانگین حضور")))));
- // attendance chart of the last sessions
- if(held.length)box.append(div("zr-panel",txt("zr-head","چند نفر در هر جلسه حاضر بودند؟"),div("zr-cols",...held.slice(-8).map(k=>{const n=l.filter(s=>sesOf(s)[k]?.p).length,i=el("i");i.style.height=n/l.length*100+"%";return div("zr-col",el("b",fa(n)),div("zr-tube",i),el("span",part(new Date(k+"T12:00"),{month:"numeric",day:"numeric"})))}))));
- // every student
- box.append(txt("zr-head zr-dark","همهٔ شاگردها (برای جزئیات بزنید)"));
- const COL={q:"#4aa8ff",p:"#3ee6a8",a:"#ffc83d"};
- for(const r of rows){const d=el("details",null,"zr-card"+(r.place<4&&(r.n||r.c)?" zr-m"+r.place:"")),sum=el("summary"),ses=sesOf(r.s);
-  d.open=ZO.has(r.s.u);d.ontoggle=()=>d.open?ZO.add(r.s.u):ZO.delete(r.s.u);
-  sum.append(txt("zr-gem",fa(r.place)),div("zr-who",txt("zr-name",r.s.n),txt("zr-sub","💎 "+fa(r.n)+" گوهر"),txt("zr-sub",held.length?"✅ "+fa(r.c)+" حضور از "+fa(held.length):"✅ حضوری ثبت نشده")),ring(r.a,"#3ee6a8",held.length?pct(r.a):"—"));
-  const more=div("zr-more",txt("zr-head","گوهرها در هر گنجینه"));
-  for(const [k,name] of TR){const v=(r.s.gm?.[k]||""),n=v.replace(/0/g,"").length;more.append(bar(name,fa(n)+" از "+fa(60),n/60,COL[k]))}
-  more.append(bar("مقایسه با بیشترین گوهر کلاس",pct(r.n/max),r.n/max,"#c58bff"));
-  if(held.length)more.append(txt("zr-head","جلسه‌های اخیر"),div("zr-days",...held.slice(-8).map(k=>div(ses[k]?.p?"zr-day zr-yes":"zr-day",el("b",ses[k]?.p?"✓":"✕"),el("span",part(new Date(k+"T12:00"),{month:"numeric",day:"numeric"}))))));
-  d.append(sum,more);box.append(d)}
- box.querySelectorAll(".zr-card").forEach((c,i)=>c.style.animationDelay=Math.min(i,10)*.1+"s");
- if(fresh)box.querySelectorAll(".zr-stat b").forEach(e=>{const end=e.textContent,m=end.match(/^([۰-۹]+)(٪?)$/);if(!m)return;const n=+m[1].replace(/./g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)),t0=performance.now();const step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1200));e.textContent=k<1?fa(Math.round(n*k))+m[2]:end;if(k<1)requestAnimationFrame(step)};e.textContent=fa(0)+m[2];requestAnimationFrame(step)});
- box.append(txt("zr-note","هر کس گوهر بیشتری دارد بالاتر است. اگر گوهر برابر بود، حضور بیشتر."));
+ if(top.length)box.append(div("lb-podium",...top.map((r,i)=>div("lb-pod lb-p"+(i+1),txt("lb-medal",["🥇","🥈","🥉"][r.place-1]||"🏅"),txt("lb-pname",r.s.n),div("lb-step",el("b",fa(r.place)),el("span","💎 "+fa(r.n)))))));
+ rows.forEach((r,i)=>{
+  const up=rows.slice(0,i).reverse().find(o=>o.place<r.place),gap=!r.n&&!r.c?"هنوز امتیازی ثبت نشده":!up?"⭐ صدرنشین کلاس":up.n>r.n?fa(up.n-r.n)+" گوهر کمتر از رتبهٔ "+fa(up.place):"گوهر برابر با رتبهٔ "+fa(up.place)+"، حضور کمتر";
+  const d=el("details",null,"lb-row"+(r.place<4&&(r.n||r.c)?" lb-m"+r.place:"")),sum=el("summary"),ses=sesOf(r.s);
+  d.style.setProperty("--i",Math.min(i,12));d.open=ZO.has(r.s.u);d.ontoggle=()=>d.open?ZO.add(r.s.u):ZO.delete(r.s.u);
+  sum.append(div("lb-rank",el("span","رتبه"),el("b",fa(r.place))),div("lb-info",txt("lb-name",r.s.n),txt("lb-gap",gap),
+   bar("💎 گوهر",fa(r.n),r.n/max,"linear-gradient(90deg,#ffcb3d,#ff9d2e)"),
+   bar("✅ حضور",held.length?fa(r.c)+" از "+fa(held.length)+" جلسه":"ثبت نشده",held.length?r.c/held.length:0,"linear-gradient(90deg,#3ee6a8,#2f9bff)")),txt("lb-arrow","جزئیات ▾"));
+  const more=div("lb-more",el("h4","گوهرها در هر گنجینه (از ۶۰)"));
+  const COL={q:"#4aa8ff",p:"#3ee6a8",a:"#c58bff"};
+  for(const [k,name] of TR){const n=(r.s.gm?.[k]||"").replace(/0/g,"").length;more.append(bar(name,fa(n),n/60,COL[k]))}
+  if(held.length)more.append(el("h4","جلسه‌های اخیر"),div("lb-days",...held.slice(-6).map(k=>div(ses[k]?.p?"lb-day lb-yes":"lb-day",el("b",ses[k]?.p?"حاضر":"غایب"),el("span",date(k))))));
+  d.append(sum,more);box.append(d)});
 }
 function draw(){
  ranking();
