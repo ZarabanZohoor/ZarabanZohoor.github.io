@@ -800,7 +800,7 @@ sec.innerHTML=`<div class="card"><h2>💝 نذر مهربانی</h2><div class="
 <text x="212" y="148" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" textLength="340" lengthAdjust="spacingAndGlyphs" fill="#111" stroke="#f3e4bd" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${SHOW}</text>
 <text x="376" y="192" text-anchor="start" direction="rtl" font-family="Head,Doran,Tahoma" font-size="22" font-weight="700" fill="#14110e">ولی اسدی</text></svg></div></div>
 <button type="button" id="supnum">${SHOW}</button><p id="supmsg" role="status">برای کپی، روی شماره بزنید.</p>
-<p class="about">مبالغ واریزی صرف مراسم‌های مذهبی، ایستگاه‌های صلواتی، مراسم عاشورا و برنامه‌های فرهنگی کلاس می‌شود. هر کمکی، کم یا زیاد، سهمی در این کار خیر است. 🌿</p><p class="about">لطفاً عکس فیش واریزی را در <b>ایتا</b> به این شماره بفرستید:<br><a href="tel:09125663756" dir="ltr" style="display:inline-block;color:#ffe7a6;font-size:1.2rem">۰۹۱۲۵۶۶۳۷۵۶</a></p></div>`;
+<p class="about">مبالغ واریزی صرف مراسم‌های مذهبی، ایستگاه‌های صلواتی، مراسم عاشورا و برنامه‌های فرهنگی کلاس می‌شود. هر کمکی، کم یا زیاد، سهمی در این کار خیر است. 🌿</p><h3>🤝 ثبت حمایتگر</h3><input id="hname" placeholder="نام و نام خانوادگی" style="display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:10px;font:inherit"><div style="position:relative;margin:8px 0"><input id="hsum" inputmode="numeric" placeholder="مبلغ" style="display:block;width:100%;box-sizing:border-box;padding:10px 10px 10px 60px;font:inherit"><span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#888;opacity:.7;pointer-events:none">تومان</span></div><label style="display:block;margin:10px 0;padding:18px;border:2px dashed #ffe7a6;border-radius:18px;background:#ffe7a614;text-align:center;cursor:pointer"><img id="hprev" alt="پیش‌نمایش عکس" hidden style="max-width:100%;max-height:220px;border-radius:12px;margin:0 auto 8px"><span id="hlab" style="display:block;color:#ffe7a6"><span style="display:block;font-size:2.2rem">📷</span>برای انتخاب عکس واریزی اینجا بزنید</span><input type="file" id="hfile" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label><button type="button" id="hsend">📤 ارسال با ایتا</button><p id="hst" role="status"></p><p class="about">در پنجرهٔ باز شده، <b>ایتا</b> و این شماره را انتخاب کنید:<br><a href="tel:09125663756" dir="ltr" style="display:inline-block;color:#ffe7a6;font-size:1.2rem">۰۹۱۲۵۶۶۳۷۵۶</a></p></div>`;
 document.querySelector('main').append(sec);
 const nav=document.querySelector('nav'),item=document.createElement('button');
 item.type='button';item.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg><span>نذر مهربانی</span>';
@@ -808,7 +808,17 @@ nav.insertBefore(item,nav.querySelector('[data-t="login"]'));
 nav.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t!==item){item.classList.remove('on');return}
 document.querySelectorAll('section').forEach(s=>s.hidden=s!==sec);nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===item));scrollTo(0,0)});
 const msg=sec.querySelector('#supmsg');
-sec.querySelector('#supnum').onclick=async()=>{try{await navigator.clipboard.writeText(NUM);msg.textContent='✅ شماره کارت کپی شد'}catch{msg.textContent='کپی نشد؛ شماره را دستی یادداشت کنید.'}};
+const hq=i=>sec.querySelector('#'+i);
+const latin=v=>v.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+hq('hsum').oninput=e=>{const d=latin(e.target.value).replace(/\D/g,'').slice(0,12);e.target.value=d?Number(d).toLocaleString('en-US'):''};
+hq('hfile').onchange=e=>{const f=e.target.files[0],im=hq('hprev');if(im.src)URL.revokeObjectURL(im.src);im.hidden=!f;if(f)im.src=URL.createObjectURL(f);else im.removeAttribute('src');hq('hlab').textContent=f?'✅ عکس انتخاب شد؛ برای تغییر بزنید':'📷 برای انتخاب عکس واریزی اینجا بزنید'};
+hq('hsend').onclick=async()=>{const n=hq('hname').value.trim(),m=hq('hsum').value,st=hq('hst'),f=hq('hfile').files[0];
+if(!n||!m||!f){st.textContent='نام، مبلغ و عکس را کامل کنید.';return}
+const text='حمایتگر نذر مهربانی\nنام: '+n+'\nمبلغ: '+m+' تومان';
+const data={files:[f],text};
+try{if(!navigator.canShare||!navigator.canShare(data))throw 0;await navigator.share(data);st.textContent='اگر پیام را در ایتا فرستادید، قبول باشد. 🌿'}
+catch(e){if(e&&e.name==='AbortError'){st.textContent='ارسال لغو شد.';return}
+try{await navigator.clipboard.writeText(text);st.textContent='مشخصات کپی شد. در ایتا عکس را همراه این متن به شمارهٔ زیر بفرستید.'}catch{st.textContent='در ایتا عکس، نام و مبلغ را به شمارهٔ زیر بفرستید.'}}};
 const c=sec.querySelector('#bcard'),w=sec.querySelector('.wrap'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let x=8,y=-18,drag=null,idle=0;
 const draw=()=>c.style.transform=`rotateX(${x}deg) rotateY(${y}deg)`;

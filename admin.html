@@ -494,10 +494,15 @@ function enter(){
   title.textContent="دسترسی تأیید شد";msg.textContent="خوش آمدید، مدیر";q(".em path+path").setAttribute("d","M15 24l7 7 12-14");step.replaceChildren();G.classList.add("open");
   setTimeout(()=>{G.remove();main.inert=nav.inert=false;document.body.style.overflow=""},1200);
 }
-const CDN="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/";
+const CDNS=["https://cdn.jsdelivr.net/npm/","https://fastly.jsdelivr.net/npm/","https://unpkg.com/"].map(h=>h+"@vladmandic/face-api@1.7.15/");
 let lib;
-const loadLib=()=>lib||(lib=new Promise((ok,no)=>{const s=el("script");s.src=CDN+"dist/face-api.js";s.onload=ok;s.onerror=no;document.head.append(s)})
-  .then(()=>Promise.all(["tinyFaceDetector","faceLandmark68TinyNet","faceRecognitionNet"].map(n=>faceapi.nets[n].loadFromUri(CDN+"model/")))).then(async()=>{const c=el("canvas");c.width=c.height=150;await faces(c);await faceapi.nets.faceLandmark68TinyNet.detectLandmarks(c);await faceapi.nets.faceRecognitionNet.computeFaceDescriptor(c)}).catch(e=>{lib=null;throw e}));
+const limit=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error("timeout")),ms))]);
+const script=src=>new Promise((ok,no)=>{const s=el("script");s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
+async function fetchLib(){for(const C of CDNS){try{
+  if(!window.faceapi)await limit(script(C+"dist/face-api.js"),20000);
+  await limit(Promise.all(["tinyFaceDetector","faceLandmark68TinyNet","faceRecognitionNet"].map(n=>faceapi.nets[n].loadFromUri(C+"model/"))),45000);return}catch{}}
+  throw Error("load")}
+const loadLib=()=>lib||(lib=fetchLib().catch(e=>{lib=null;throw e}));
 const faces=src=>faceapi.detectAllFaces(src,new faceapi.TinyFaceDetectorOptions({inputSize:224,scoreThreshold:.5})).withFaceLandmarks(true).withFaceDescriptors();
 const FACES=[[-0.1841,0.1237,0.0399,-0.0496,-0.0508,0.046,-0.0632,-0.023,0.1378,-0.1108,0.2165,0.0105,-0.2874,-0.0534,-0.0058,0.1136,-0.1117,-0.0926,-0.1234,-0.0618,0.1079,0.0702,-0.0092,0.0672,-0.1585,-0.3286,-0.0844,-0.0748,-0.0421,-0.1185,0.0192,-0.0243,-0.1579,-0.0301,-0.0035,0.0449,-0.0058,-0.0107,0.1705,0.0101,-0.1936,0.0337,0.0796,0.2668,0.1447,0.1032,0.0282,-0.045,0.0712,-0.2017,0.0355,0.1458,0.1641,0.0348,0.0881,-0.1956,-0.0359,0.1683,-0.1585,0.0313,-0.0297,-0.0455,0.0184,-0.0422,0.2282,0.0903,-0.1634,-0.0776,0.1905,-0.1095,-0.0142,0.103,-0.1557,-0.2093,-0.2742,0.0767,0.462,0.1344,-0.134,0.002,-0.07,-0.011,0.0098,0.0825,-0.1308,-0.0415,0.0022,0.0721,0.1975,0.0673,-0.0491,0.1599,0.0595,0.0078,0.0067,-0.0196,-0.0682,-0.0665,-0.095,0.037,-0.1183,-0.0933,0.0145,0.1068,-0.1773,0.1057,0.0512,-0.0797,-0.0799,0.1583,-0.1161,-0.024,0.1059,-0.2921,0.1665,0.2013,0.0542,0.1652,0.0776,0.0871,0.0263,0.0169,-0.1449,-0.0946,0.1097,-0.0603,0.1465,0.0034],[0.0055,0.0703,0.1075,-0.1145,-0.0913,0.0286,-0.0865,-0.0432,0.1884,-0.023,0.2322,0.0164,-0.2726,-0.0633,-0.0085,0.0129,-0.0801,-0.0621,-0.0767,-0.1177,-0.0951,-0.0106,0.065,-0.0143,-0.126,-0.3147,-0.0896,-0.1211,0.1609,-0.2148,0.007,0.047,-0.1855,-0.0795,-0.0416,0.0632,-0.0562,-0.0896,0.245,-0.0217,-0.09,-0.0086,0.0148,0.2207,0.1627,0.0149,0.076,-0.1099,0.1562,-0.2073,0.1386,0.1567,0.1412,0.0651,0.1416,-0.1791,0.0644,0.0948,-0.2404,0.1041,0.0633,0.0312,-0.0793,-0.0612,0.1973,0.0821,-0.0729,-0.169,0.18,-0.155,0.017,0.1867,-0.0828,-0.1003,-0.2904,0.0405,0.3018,0.1411,-0.1758,0.0325,-0.1392,-0.0939,0.0019,-0.0259,-0.1236,-0.0277,-0.0527,0.0239,0.1547,0.0221,-0.0186,0.1327,0.0566,0.0436,0.0232,0.0701,-0.1591,-0.0392,-0.1069,0.0352,0.043,-0.1091,-0.0085,0.0791,-0.239,0.2133,0.0316,-0.0908,0.02,-0.0269,-0.0744,-0.013,0.2534,-0.4093,0.1983,0.1432,0.0456,0.1133,0.0315,0.0797,-0.0365,-0.0465,-0.1091,-0.095,-0.0643,-0.1088,-0.0078,0.0605],[-0.0488,0.0268,0.0559,-0.1067,-0.0714,-0.066,-0.0198,0.013,0.1677,0.0217,0.1583,-0.0685,-0.2684,-0.0091,-0.0322,0.0301,-0.1267,-0.0915,-0.1125,-0.17,-0.0175,-0.0551,-0.0095,0.0171,-0.1401,-0.2855,-0.0206,-0.174,0.1663,-0.1514,0.0917,0.0368,-0.1814,-0.1143,-0.0099,0.0677,-0.0188,-0.0736,0.2874,-0.064,-0.0911,0.0122,0.0803,0.2573,0.1564,0.0492,0.0932,-0.0762,0.1408,-0.2632,0.087,0.1773,0.1076,0.0789,0.143,-0.1979,0.0482,0.1522,-0.2242,0.1681,0.0876,0.0844,-0.0942,-0.1089,0.1847,0.0106,-0.1029,-0.1156,0.1753,-0.1932,0.0145,0.137,-0.0886,-0.1253,-0.233,0.0705,0.3356,0.1596,-0.1441,0.0408,-0.087,-0.0772,0.0303,-0.0441,-0.1032,-0.051,-0.0148,0.0238,0.1628,0.0402,0.0371,0.1002,0.0458,-0.0289,-0.0433,0.0182,-0.1791,-0.0145,-0.1178,0.0232,0.0639,-0.1155,0.0268,0.0645,-0.2372,0.1524,-0.0138,-0.0896,-0.021,0.047,-0.0616,-0.0015,0.2735,-0.2772,0.2008,0.2312,0.0547,0.0802,0.0403,0.0488,0.0288,0.049,-0.1584,-0.0811,-0.0797,-0.0914,-0.0238,0.0368]];
 const mine=()=>{try{return JSON.parse(localStorage.getItem("zarban-faces"))||[]}catch{return []}};
@@ -518,7 +523,7 @@ async function scan(){
   const known=FACES.concat(mine()).map(f=>Float32Array.from(f)),stop=()=>stream.getTracks().forEach(t=>t.stop());let end=0,hits=0;
   try{
     while((!end||Date.now()<end)&&G.isConnected){
-      const r=await faces(v);end=end||Date.now()+30000;
+      const r=await limit(faces(v),40000);end=end||Date.now()+30000;
       const dist=r.length===1?Math.min(...known.map(f=>faceapi.euclideanDistance(f,r[0].descriptor))):1;
       if(dist<.5){hits+=dist<.45?2:1;v.style.borderColor="#ffffff";msg.textContent="در حال تأیید…"}
       else{hits=0;v.style.borderColor=r.length?"#b4b4b4":"#e5e5e5";msg.textContent=r.length?"چهره شناخته نشد":"به دوربین نگاه کنید"}
@@ -543,5 +548,23 @@ const dots=[...Array(46)].map(()=>[Math.random(),Math.random(),(Math.random()-.5
   requestAnimationFrame(frame)})();
 })();
 </script>
+<script>
+(()=>{
+const box=document.createElement("div");box.className="card";
+box.innerHTML='<h3>🤝 حمایتگرها</h3><textarea id="spT" rows="3" style="width:100%;box-sizing:border-box" placeholder="پیام رسیده در ایتا را اینجا بچسبانید"></textarea><button type="button" id="spB">ثبت</button><p id="spN"></p><div id="spL"></div>';
+document.getElementById("t0").prepend(box);
+const q=i=>box.querySelector("#"+i),K="zarban-supporters";
+let A=[];try{A=JSON.parse(localStorage.getItem(K))||[]}catch{}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(A))}catch{}};
+function show(){q("spN").textContent=A.length?A.length.toLocaleString("fa-IR")+" واریزی داریم":"هنوز واریزی ثبت نشده";
+  q("spL").replaceChildren(...A.map((r,i)=>{const d=document.createElement("p"),x=document.createElement("button");d.textContent=r.n+" — "+r.m+" تومان ";x.type="button";x.textContent="حذف";
+    x.onclick=()=>{if(x.dataset.sure){A.splice(i,1);save();show()}else{x.dataset.sure=1;x.textContent="برای حذف دوباره بزنید"}};d.append(x);return d}))}
+q("spB").onclick=()=>{const t=q("spT").value,n=t.match(/نام:\s*(.+)/),m=t.match(/مبلغ:\s*([\d۰-۹,٬]+)/);
+  if(!n||!m){q("spN").textContent="پیام کامل نیست؛ باید «نام» و «مبلغ» داشته باشد.";return}
+  A.unshift({n:n[1].trim(),m:m[1]});save();q("spT").value="";show()};
+show();
+})();
+</script>
+
 </body>
 </html>
