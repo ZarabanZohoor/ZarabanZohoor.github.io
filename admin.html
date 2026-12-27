@@ -548,23 +548,5 @@ const dots=[...Array(46)].map(()=>[Math.random(),Math.random(),(Math.random()-.5
   requestAnimationFrame(frame)})();
 })();
 </script>
-<script>
-(()=>{
-const box=document.createElement("div");box.className="card";
-box.innerHTML='<h3>🤝 حمایتگرها</h3><textarea id="spT" rows="3" style="width:100%;box-sizing:border-box" placeholder="پیام رسیده در ایتا را اینجا بچسبانید"></textarea><button type="button" id="spB">ثبت</button><p id="spN"></p><div id="spL"></div>';
-document.getElementById("t0").prepend(box);
-const q=i=>box.querySelector("#"+i),K="zarban-supporters";
-let A=[];try{A=JSON.parse(localStorage.getItem(K))||[]}catch{}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(A))}catch{}};
-function show(){q("spN").textContent=A.length?A.length.toLocaleString("fa-IR")+" واریزی داریم":"هنوز واریزی ثبت نشده";
-  q("spL").replaceChildren(...A.map((r,i)=>{const d=document.createElement("p"),x=document.createElement("button");d.textContent=r.n+" — "+r.m+" تومان ";x.type="button";x.textContent="حذف";
-    x.onclick=()=>{if(x.dataset.sure){A.splice(i,1);save();show()}else{x.dataset.sure=1;x.textContent="برای حذف دوباره بزنید"}};d.append(x);return d}))}
-q("spB").onclick=()=>{const t=q("spT").value,n=t.match(/نام:\s*(.+)/),m=t.match(/مبلغ:\s*([\d۰-۹,٬]+)/);
-  if(!n||!m){q("spN").textContent="پیام کامل نیست؛ باید «نام» و «مبلغ» داشته باشد.";return}
-  A.unshift({n:n[1].trim(),m:m[1]});save();q("spT").value="";show()};
-show();
-})();
-</script>
-
 </body>
 </html>
