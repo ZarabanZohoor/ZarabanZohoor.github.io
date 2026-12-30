@@ -316,7 +316,9 @@ function dl(name,obj){const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.
 const count=s=>Object.values(s.gm||{}).join("").replace(/0/g,"").length;
 async function build(){const out={};
  for(const s of S){const peers=S.filter(x=>x.g===s.g),r=[1+peers.filter(x=>count(x)>count(s)).length,peers.length];const {id,key}=await derive(s.u,s.p),iv=crypto.getRandomValues(new Uint8Array(12));
-  const data={n:s.n,g:s.g,gm:s.gm||{},gd:s.gd||{},at:attn(s),m:s.m||[],r,c:$("ch").value.trim(),hw:H.filter(x=>!x.g||x.g===s.g),camps:C.filter(x=>!x.g||x.g===s.g)};
+  const came=x=>Object.values(sesOf(x)).filter(v=>v?.p).length,above=(x,y)=>count(x)>count(y)||(count(x)===count(y)&&came(x)>came(y));
+   const lb=peers.map(x=>[1+peers.filter(y=>above(y,x)).length,x.n,count(x),came(x),x===s?1:0]).sort((x,y)=>x[0]-y[0]);r[0]=lb.find(x=>x[4])[0];
+   const data={lb,n:s.n,g:s.g,gm:s.gm||{},gd:s.gd||{},at:attn(s),m:s.m||[],r,c:$("ch").value.trim(),hw:H.filter(x=>!x.g||x.g===s.g),camps:C.filter(x=>!x.g||x.g===s.g)};
   out[id]={iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify(data))))}}
  return out}
 $("pub").onclick=async()=>{if(!S.length)return alert("اول شاگرد اضافه کنید.");dl("data.json",await build())};

@@ -551,6 +551,12 @@ function gems(gm,tap,gd){const w=document.createElement("div");for(const [k,name
   for(let i=from;i<to;i++){const st=v[i]||"0",c=document.createElement(tap?"button":"span");c.className="gc s"+st;c.dataset.i=i;if(tap){c.type="button";c.onclick=()=>tap(k,i)}
    c.setAttribute("aria-label",name+" "+(i+1)+(st==="1"?" گوهر دارد":st==="2"?" تیک خورده":" خالی"));if(st==="0")c.textContent=(i+1).toLocaleString("fa-IR");g.append(c)}
   l.append(s,g);box.append(l)});w.append(box)}return w}
+function board(d){
+ if(!d.lb||!d.lb.length)return el("p",null,d.r?"رتبهٔ شما "+fa(d.r[0])+" از "+fa(d.r[1])+" است. جدول کلاس بعد از انتشار دوبارهٔ مربی نمایش داده می‌شود.":"هنوز رتبه‌ای ثبت نشده.");
+ const tb=el("table","lbt"),head=el("tr");head.append(...["رتبه","نام","گوهر","حضور"].map(x=>el("th",null,x)));tb.append(head);
+ for(const [place,name,gems,att,own] of d.lb){const tr=el("tr",own?"own":null),medal=gems||att?["🥇","🥈","🥉"][place-1]:null;
+  tr.append(el("td",null,medal||fa(place)),el("td",null,own?name+" (شما)":name),el("td",null,fa(gems)),el("td",null,fa(att)));tb.append(tr)}
+ return tb}
 function panel(d){const h=new Date().getHours(),card=el("div","card"),p=el("p",null,"سلام "+d.n+" 🌿");p.id="hello";
  card.append(p,el("small",null,period()[1]));
  const count=Object.values(d.gm||{}).join("").replace(/0/g,"").length,ring=el("div","ring"),att=d.at==null?null:Math.round(d.at*100);
@@ -559,7 +565,7 @@ function panel(d){const h=new Date().getHours(),card=el("div","card"),p=el("p",n
  card.append(out);
   const add=(...x)=>out.before(...x),line=(t,x)=>{const e=el("div","camp");e.append(el("b",null,t),"\n"+x);return e};
   const ms=d.m||[];
- $("rk").replaceChildren(d.r?line("رتبهٔ "+d.n,"رتبه "+fa(d.r[0])+" از "+fa(d.r[1])+" 🏆"):el("p",null,"هنوز رتبه‌ای ثبت نشده."));
+ $("rk").replaceChildren(board(d));
  if(d.c)add(el("h2",null,"🎯 چالش هفته"),line("چالش",d.c));
  const hb=el("div");add(el("h2",null,"📝 تکالیف من"),hb);hb.textContent="تکلیفی ثبت نشده.";
  const hl=d.hw||[];if(hl.length)hb.replaceChildren(...[...hl].reverse().map(h=>{
@@ -657,13 +663,16 @@ const draw=t=>{bk.style.transform=`translateY(${calm?0:Math.sin(t/700)*5}px) rot
 st.onpointerdown=e=>{drag=[e.clientX,e.clientY];spin=0;st.setPointerCapture(e.pointerId)};
 st.onpointermove=e=>{if(!drag)return;y+=(e.clientX-drag[0])*.8;x=Math.max(-90,Math.min(90,x-(e.clientY-drag[1])*.8));drag=[e.clientX,e.clientY]};
 st.onpointerup=st.onpointercancel=()=>{drag=null;idle=performance.now()+2500};
-function size(w){bk.style.width=w+"px";const h=w/2;
- $("#book .sp").style.left=$("#book .r").style.left=(h-15)+"px";$("#book .sp").style.transform=`rotateY(90deg) translateZ(${h}px)`;$("#book .r").style.transform=`rotateY(-90deg) translateZ(${h-2}px)`;
- $("#book .t").style.width=$("#book .b").style.width=(w-2)+"px"}
+function size(d){const h=64,set=(q,k,v)=>$("#book "+q).style.setProperty(k,v,"important");
+ bk.style.width="128px";set(".f","transform",`translateZ(${d/2}px)`);set(".bk","transform",`rotateY(180deg) translateZ(${d/2}px)`);
+ for(const q of [".sp",".r"]){set(q,"width",d+"px");set(q,"left",(h-d/2)+"px")}
+ set(".sp","transform",`rotateY(90deg) translateZ(${h}px)`);set(".sp","line-height",d+"px");set(".sp","font-size",d<20?Math.max(7,d-4)+"px":".75rem");
+ set(".r","transform",`rotateY(-90deg) translateZ(${h-2}px)`);
+ for(const q of [".t",".b"]){set(q,"width","126px");set(q,"height",d+"px");set(q,"top",(96-d/2)+"px")}}
 function show(i,turn){cur=i;const [n,topic,c]=B[i];bk.style.setProperty("--c",c);
  $("#book .f").style.backgroundImage=`url(${IMG[2*i]})`;$("#book .bk").style.backgroundImage=`url(${IMG[2*i+1]})`;const extra=B[i][3];$("#book .sp").textContent=extra?n:"دو امتحان "+fa(i+1);
  $("#binfo").textContent=extra?n+"\n"+topic:"جلد "+fa(i+1)+": "+n;
- size(i===5?118:i===6?106:128);
+ size(i===5?18:i===6?11:30);
  if(turn)spin=360}
 [["کتاب قبلی",'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',-1],["کتاب بعدی",'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',1]].forEach(([label,ch,step])=>{const b=document.createElement("button");b.type="button";b.innerHTML=ch;b.setAttribute("aria-label",label);b.onclick=()=>show((cur+step+B.length)%B.length,true);$("#tabs").append(b)});
 show(0);
@@ -933,5 +942,12 @@ for(const [iid,mid] of [['gp','gerr'],['p','msg']]){
 
 
 <style>#tabs{gap:48px!important}#tabs svg{display:block;margin:auto}#tabs button{width:48px!important;height:48px!important;font-size:1.8rem!important;line-height:1;padding:0!important;cursor:pointer}#tabs button:active{background:#2f6df6;transform:scale(.92)}</style>
+<style>.lbt{width:100%;border-collapse:separate;border-spacing:0 6px;direction:rtl;text-align:center}
+.lbt th{font-size:.75rem;font-weight:400;opacity:.7;padding:0 6px}
+.lbt td{padding:10px 6px;background:#8fa8d81f;overflow-wrap:anywhere}
+.lbt td:first-child{width:3em;border-radius:0 12px 12px 0;font-size:1.1rem}
+.lbt td:nth-child(2){text-align:right}
+.lbt td:last-child{border-radius:12px 0 0 12px}
+.lbt tr.own td{background:#2f6df655;font-weight:700}</style>
 </body>
 </html>
