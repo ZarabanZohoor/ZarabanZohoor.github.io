@@ -657,11 +657,16 @@ const draw=t=>{bk.style.transform=`translateY(${calm?0:Math.sin(t/700)*5}px) rot
 st.onpointerdown=e=>{drag=[e.clientX,e.clientY];spin=0;st.setPointerCapture(e.pointerId)};
 st.onpointermove=e=>{if(!drag)return;y+=(e.clientX-drag[0])*.8;x=Math.max(-90,Math.min(90,x-(e.clientY-drag[1])*.8));drag=[e.clientX,e.clientY]};
 st.onpointerup=st.onpointercancel=()=>{drag=null;idle=performance.now()+2500};
+function size(w){bk.style.width=w+"px";const h=w/2;
+ $("#book .sp").style.left=$("#book .r").style.left=(h-15)+"px";$("#book .sp").style.transform=`rotateY(90deg) translateZ(${h}px)`;$("#book .r").style.transform=`rotateY(-90deg) translateZ(${h-2}px)`;
+ $("#book .t").style.width=$("#book .b").style.width=(w-2)+"px"}
 function show(i,turn){cur=i;const [n,topic,c]=B[i];bk.style.setProperty("--c",c);
  $("#book .f").style.backgroundImage=`url(${IMG[2*i]})`;$("#book .bk").style.backgroundImage=`url(${IMG[2*i+1]})`;const extra=B[i][3];$("#book .sp").textContent=extra?n:"دو امتحان "+fa(i+1);
- $("#binfo").textContent=extra?n+"\n"+topic:"جلد "+fa(i+1)+": "+n+"\n"+(i<4?"✓ در کلاس خوانده‌ایم":"هنوز نخوانده‌ایم");
- [...$("#tabs").children].forEach((b,k)=>b.className=k===i?"on":"");if(turn)spin=360}
-B.forEach(([n,,,label],i)=>{const b=document.createElement("button");b.type="button";b.textContent=label||fa(i+1);b.setAttribute("aria-label",label?n:"جلد "+(i+1));if(label){b.style.width="auto";b.style.padding="0 14px";b.style.borderRadius="19px"}b.onclick=()=>show(i,true);$("#tabs").append(b)});show(0);
+ $("#binfo").textContent=extra?n+"\n"+topic:"جلد "+fa(i+1)+": "+n;
+ size(i===5?118:i===6?106:128);
+ if(turn)spin=360}
+[["کتاب قبلی",'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',-1],["کتاب بعدی",'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',1]].forEach(([label,ch,step])=>{const b=document.createElement("button");b.type="button";b.innerHTML=ch;b.setAttribute("aria-label",label);b.onclick=()=>show((cur+step+B.length)%B.length,true);$("#tabs").append(b)});
+show(0);
 })();
 </script>
 <script>
@@ -856,7 +861,7 @@ const K=[
 ['ذکر ذکرامروز ذکرروز',()=>text('day')+':\n'+text('dz')],
 ['ایه قران‌امروز ایهروز',()=>text('va')+'\n'+text('vt')+'\n'+text('vr')],
 ['صلوات شمارنده صلواتشمار','در صفحهٔ خانه روی «صلوات فرستادم» بزنید تا شمرده شود. فعلاً با تازه کردن صفحه، عدد صفر می‌شود.','خانه'],
-['کتاب جلد دوامتحان','کتاب‌ها در صفحهٔ خانه‌اند. شمارهٔ جلد را بزنید و کتاب را با کشیدن بچرخانید.','خانه'],
+['کتاب جلد دوامتحان','کتاب‌ها در صفحهٔ خانه‌اند. با فلش‌ها کتاب را عوض کنید و با کشیدن آن را بچرخانید.','خانه'],
 ['کلاس زمانکلاس ساعتکلاس بزرگسال نوجوان نونهال کودک','زمان کلاس‌های قرآن:\n• بزرگسالان: سه‌شنبه ۷ شب\n• نوجوانان: شنبه ۸ شب\n• نونهالان: پنجشنبه از ۳ بعدازظهر','کلاس‌ها'],
 ['تکلیف تکالیف مشق',()=>{if(!me)return 'برای دیدن تکالیف، اول وارد پنل دانش‌آموزی شوید.';const h=(me.hw||[]).slice(-1)[0];return h?h.w+':\n'+h.x:'فعلاً تکلیفی ثبت نشده است.'},'کلاس‌ها'],
 ['ورود وارد لاگین نامکاربری پنل دانشاموز','از منو «ورود» را بزنید و نام کاربری و رمزی را که مربی داده وارد کنید.','ورود'],
@@ -927,5 +932,6 @@ for(const [iid,mid] of [['gp','gerr'],['p','msg']]){
 
 
 
+<style>#tabs{gap:48px!important}#tabs svg{display:block;margin:auto}#tabs button{width:48px!important;height:48px!important;font-size:1.8rem!important;line-height:1;padding:0!important;cursor:pointer}#tabs button:active{background:#2f6df6;transform:scale(.92)}</style>
 </body>
 </html>
