@@ -575,8 +575,7 @@ function panel(d){const h=new Date().getHours(),card=el("div","card"),p=el("p",n
   lb.append(cb,el("b",null," "+h.w),"\n"+h.x);return lb}));
  mine(d);
  add(el("h2",null,"💎 گنجینه‌های من"),gems(d.gm,null,d.gd));
- add(el("h2",null,"🏆 رتبه‌بندی کلاس"),board(d));
-  add(el("h2",null,"✉️ پیام‌ها"),...(ms.length?[...ms].reverse().map(x=>line(x.d,x.t)):[el("p",null,"فعلاً پیامی نداری.")]));$("res").replaceChildren(card);$("f").hidden=true;$("res").hidden=false;scrollTo(0,0)}
+ const mb=el("div","msgs");mb.append(el("h2",null,"✉️ پیام‌های مدیریت"),...(ms.length?ms.map(x=>line(x.d,x.t)):[el("p",null,"فعلاً پیامی نداری.")]));add(mb);$("res").replaceChildren(card);$("f").hidden=true;$("res").hidden=false;scrollTo(0,0)}
 $("f").onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector("button.go");if(btn.disabled)return;btn.disabled=true;
  status($("msg"),"در حال بررسی رمز عبور","wait");const wait=pause(2000);
  let data;try{const r=await fetch("data.json?"+Date.now());if(!r.ok)throw 0;data=await r.json()}catch{status($("msg"),"نمرات هنوز بارگذاری نشده یا اینترنت قطع است.");btn.disabled=false;return}
@@ -594,7 +593,7 @@ let n=0;$("tap").onclick=()=>{$("cnt").textContent=fa(++n)};
 function until(day,hour){const t=new Date(Date.now()+126e5),f=new Date(t);f.setUTCDate(t.getUTCDate()+(day-t.getUTCDay()+7)%7);f.setUTCHours(hour,0,0,0);if(f<=t)f.setUTCDate(f.getUTCDate()+7);return (f-t)/1000|0}
 function tick(){for(const [id,day,hour] of [["c1",2,19],["c2",4,15],["c3",6,20]]){const d=until(day,hour);$(id).innerHTML=[["روز",d/86400|0],["ساعت",(d/3600|0)%24],["دقیقه",(d/60|0)%60],["ثانیه",d%60]].map(([l,v])=>`<div><b>${fa(v)}</b><small>${l}</small></div>`).join("")}}
 tick();setInterval(tick,1000);
-function clock(){const d=new Date(),z={timeZone:"Asia/Tehran"};$("date").textContent="❄️ "+d.toLocaleDateString("fa-IR-u-ca-persian",{...z,weekday:"long",day:"numeric",month:"long",year:"numeric"})+" • "+d.toLocaleTimeString("fa-IR",{...z,hour:"2-digit",minute:"2-digit"})}
+function clock(){const d=new Date(),z={timeZone:"Asia/Tehran"},p={};new Intl.DateTimeFormat("fa-IR-u-ca-persian",{...z,weekday:"long",day:"numeric",month:"long",year:"numeric"}).formatToParts(d).forEach(x=>p[x.type]=x.value);$("date").textContent=p.weekday+" "+p.day+" "+p.month+" ماه "+p.year+" • ساعت "+d.toLocaleTimeString("fa-IR",{...z,hour:"2-digit",minute:"2-digit"})}
 clock();setInterval(clock,1000);
 let me=null;
 const box=(t,x)=>{const e=el("div","camp");e.append(el("b",null,t),"\n"+x);return e};
@@ -1072,5 +1071,6 @@ document.addEventListener('click',function(e){if(e.target.closest('#wzOpen')){W.
 })();
 </script>
 <style>.ed{margin:8px 0;padding:8px 12px;border:1px solid #c9a86a55;border-radius:10px;text-align:right}.ed summary{cursor:pointer;font-weight:700}.ed ul{margin:8px 0 0;padding-right:18px;line-height:2;font-size:.85rem}</style>
+<style>.msgs{margin:14px 0;padding:8px 12px 12px;border:2px solid #c9a86a;border-radius:14px;background:#c9a86a14}#date{display:table;margin:8px auto!important;padding:4px 14px;border:1px solid #c9a86a;border-radius:10px}</style>
 </body>
 </html>
