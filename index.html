@@ -420,7 +420,7 @@ html body input:not([type=checkbox]):not([type=range]){background:#ffffff12!impo
 
 <script>fetch("off.txt?"+Date.now(),{cache:"no-store"}).then(async r=>{if(!r.ok)return;const t=(await r.text()).trim(),d=document.createElement("div");d.id="off";d.innerHTML="<i>🛠️</i><b>سایت در حال تعمیر است</b><p></p>";d.lastChild.textContent=t||"لطفاً کمی بعد دوباره سر بزنید.";document.documentElement.append(d);if(document.body){document.body.inert=true;document.body.style.visibility="hidden"}}).catch(()=>{});</script>
 <div id="gate"><form id="gf"><h1>ضربان ظهور</h1><div class="line"></div><p>اللَّهُمَّ عَجِّلْ لِوَلِيِّكَ الْفَرَجَ</p><p>برای ورود، رمز را وارد کنید</p>
-<div style="position:relative;direction:ltr"><input type="password" id="gp" placeholder="رمز ورود" autocomplete="current-password" autocapitalize="off" required><button type="button" id="eye" aria-label="نمایش رمز"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></div><button>ورود</button><p id="gerr" role="alert"></p></form></div>
+<div style="position:relative;direction:ltr"><input type="password" id="gp" placeholder="رمز ورود" autocomplete="current-password" autocapitalize="off" required><button type="button" id="eye" aria-label="نمایش رمز"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></div><button>ورود</button><p id="gerr" role="alert"></p><div id="gow"><div id="gclk"><div id="gTime" dir="ltr"></div><div id="gDate"></div></div><b>اوقات شرعی به افق کرج</b><ul id="gList"></ul></div></form></div>
 
 <script>const pause=ms=>new Promise(r=>setTimeout(r,ms));
 function status(el,text,type){el.textContent=text;el.className=type?"vf "+type:""}
@@ -575,7 +575,8 @@ function panel(d){const h=new Date().getHours(),card=el("div","card"),p=el("p",n
   lb.append(cb,el("b",null," "+h.w),"\n"+h.x);return lb}));
  mine(d);
  add(el("h2",null,"💎 گنجینه‌های من"),gems(d.gm,null,d.gd));
- add(el("h2",null,"✉️ پیام‌ها"),...(ms.length?[...ms].reverse().map(x=>line(x.d,x.t)):[el("p",null,"فعلاً پیامی نداری.")]));$("res").replaceChildren(card);$("f").hidden=true;$("res").hidden=false;scrollTo(0,0)}
+ add(el("h2",null,"🏆 رتبه‌بندی کلاس"),board(d));
+  add(el("h2",null,"✉️ پیام‌ها"),...(ms.length?[...ms].reverse().map(x=>line(x.d,x.t)):[el("p",null,"فعلاً پیامی نداری.")]));$("res").replaceChildren(card);$("f").hidden=true;$("res").hidden=false;scrollTo(0,0)}
 $("f").onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector("button.go");if(btn.disabled)return;btn.disabled=true;
  status($("msg"),"در حال بررسی رمز عبور","wait");const wait=pause(2000);
  let data;try{const r=await fetch("data.json?"+Date.now());if(!r.ok)throw 0;data=await r.json()}catch{status($("msg"),"نمرات هنوز بارگذاری نشده یا اینترنت قطع است.");btn.disabled=false;return}
@@ -736,7 +737,7 @@ draw()})();
 (()=>{
 const $=i=>document.getElementById(i);
 const sec=document.createElement('section');sec.id='ahkam';sec.hidden=true;
-sec.innerHTML=`<div class="card"><h2>📖 آموزش احکام</h2><button type="button" class="nb" id="nzOpen">🕌 آموزش نماز (شیعهٔ دوازده امامی)</button></div>
+sec.innerHTML=`<div class="card"><h2>📖 آموزش احکام</h2><button type="button" class="nb" id="nzOpen">🕌 آموزش نماز (شیعهٔ دوازده امامی)</button><button type="button" class="nb" id="wzOpen">💧 بازی آموزش وضو</button><details class="ed"><summary>🌟 اصول دین</summary><ul><li>توحید: خدا یکتاست.</li><li>عدل: خدا به کسی ستم نمی‌کند.</li><li>نبوت: خدا پیامبران را برای هدایت فرستاد؛ آخرین آنان حضرت محمد (ص) است.</li><li>امامت: پس از پیامبر، دوازده امام راهنمای مردم‌اند.</li><li>معاد: همه پس از مرگ زنده می‌شوند و نتیجهٔ کار خود را می‌بینند.</li></ul></details><details class="ed"><summary>🧭 فروع دین</summary><ul><li>نماز، روزه، خمس، زکات و حج</li><li>جهاد، امر به معروف و نهی از منکر</li><li>تولّی (دوستی با دوستان خدا) و تبرّی (بیزاری از دشمنان خدا)</li></ul></details><details class="ed"><summary>🤲 تیمم</summary><ul><li>وقتی آب نیست، ضرر دارد یا وقت تنگ است.</li><li>نیت کن و دو کف دست را با هم بر خاک پاک بزن.</li><li>هر دو کف دست را از رستنگاه مو تا ابروها و بالای بینی، روی پیشانی و دو طرف آن بکش.</li><li>کف دست چپ را بر تمام پشت دست راست، از مچ تا سر انگشتان بکش.</li><li>سپس کف دست راست را بر پشت دست چپ بکش.</li><li>برخی مراجع زدن دوبارهٔ دست‌ها بر خاک را هم لازم یا احتیاط می‌دانند.</li></ul></details><details class="ed"><summary>🚿 غسل ترتیبی</summary><ul><li>اگر بدن نجس است آن را پاک کن و مانع رسیدن آب را بردار.</li><li>نیت کن.</li><li>اول سر و گردن را کامل بشوی.</li><li>سپس طرف راست بدن و بعد طرف چپ را بشوی (به ترتیبی که مرجع تو می‌گوید).</li></ul></details><details class="ed"><summary>🌙 روزه</summary><ul><li>از اذان صبح تا مغرب، با نیت و برای خدا.</li><li>خوردن و آشامیدن عمدی روزه را باطل می‌کند.</li><li>اگر از روی فراموشی چیزی بخوری، روزه باطل نمی‌شود.</li><li>بیمار، اگر روزه برایش ضرر دارد، نباید روزه بگیرد.</li></ul></details><details class="ed"><summary>💰 خمس و زکات</summary><ul><li>خمس: یک‌پنجم آنچه از درآمد سال پس از مخارج زندگی باقی بماند.</li><li>زکات: سهم نیازمندان از برخی اموال، مثل گندم و دام، با شرایط خاص.</li><li>زکات فطره را در عید فطر می‌دهند.</li></ul></details><details class="ed"><summary>🎈 سن تکلیف</summary><ul><li>دختران: پایان ۹ سال قمری.</li><li>پسران: پایان ۱۵ سال قمری یا دیدن یکی از نشانه‌های بلوغ پیش از آن.</li></ul></details><details class="ed"><summary>🌿 آداب مسلمانی</summary><ul><li>سلام کردن مستحب و جواب سلام واجب است.</li><li>به پدر و مادر نیکی کن.</li><li>راست بگو و امانت‌دار باش.</li><li>غیبت و مسخره کردن دیگران حرام است.</li></ul></details><small>برای جزئیات احکام، رسالهٔ مرجع تقلید خود را ببینید.</small></div>
 <div id="nz" hidden><div class="card"><h2>کدام نماز؟</h2><div class="row" id="nzList"></div>
 <small>جمعاً ۱۷ رکعت در شبانه‌روز. در سفر (با شرایط شرعی) نمازهای چهار رکعتی دو رکعتی می‌شوند.<br>پیش از نماز: وضو، پاکی لباس و بدن، رو به قبله.</small></div>
 <div class="card"><h2 id="nzTitle"></h2><small id="nzNum"></small>
@@ -949,5 +950,127 @@ for(const [iid,mid] of [['gp','gerr'],['p','msg']]){
 .lbt td:nth-child(2){text-align:right}
 .lbt td:last-child{border-radius:12px 0 0 12px}
 .lbt tr.own td{background:#2f6df655;font-weight:700}</style>
+<style id="gate-time">
+#gclk{margin:6px 0 0}
+#gTime{font:700 2.7rem/1.3 Num,Doran,sans-serif;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 18px #e6cd9266}
+#gDate{color:#e6cd92;font-size:.9rem}
+#gow{margin-top:8px;border-top:1px solid #c9a86a55;padding-top:12px}
+#gow b{color:#e6cd92;font-size:.85rem}
+#gList{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;direction:rtl}
+#gList li{display:flex;flex-direction:column;gap:2px;padding:7px 2px;border:1px solid #c9a86a33;border-radius:10px;background:#ffffff0a;color:#cdd9ee;font-size:.7rem}
+#gList li span+span{font-size:1rem;color:#fff;font-weight:700}
+#gList li.next{border-color:#e6cd92;background:#e6cd9226}
+/* کوچک‌تر و آرام‌تر شدن گنجینه‌ها در پنل شاگرد */
+#res .tr{zoom:.78;max-width:400px;margin:10px auto;border-width:1px;box-shadow:none;filter:saturate(.65) brightness(.95)}
+/* ساعت ریز بالای فهرست ستونی اوقات */
+#gclk{margin:0 0 10px}
+html #gate #gTime,html #gate #gDate{font-family:Peyda,Doran,sans-serif!important;font-weight:400;text-shadow:none}
+html #gate #gTime{font-size:1.15rem;line-height:1.5}
+html #gate #gDate{font-size:.65rem}
+#gDate{font-size:.75rem}
+#gList{grid-template-columns:1fr;gap:0}
+#gList li{flex-direction:row;justify-content:space-between;align-items:center;padding:4px 10px;border:0;border-radius:8px;background:none;font-size:.78rem}
+#gList li span+span{font-size:.82rem;font-weight:400}
+</style>
+<script>
+(function(){
+ function f(o){o.timeZone='Asia/Tehran';return new Intl.DateTimeFormat('fa-IR-u-ca-persian',o)}
+ var t=f({hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}),d=f({weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ function run(){
+  var g=document.getElementById('gTime'),s=document.getElementById('owList');
+  if(!g)return;
+  var n=new Date();g.textContent=t.format(n);var p={};d.formatToParts(n).forEach(function(x){p[x.type]=x.value});document.getElementById('gDate').textContent=p.weekday+' '+p.day+' '+p.month+' ماه';
+  var l=document.getElementById('gList');
+  if(s&&l.innerHTML!==s.innerHTML)l.innerHTML=s.innerHTML;
+ }
+ run();setInterval(run,1000);
+})();
+</script>
+<style>
+#wz{position:fixed;inset:0;z-index:90;background:#0b1a30;display:flex;flex-direction:column;align-items:center;direction:rtl;color:#fff;font-family:Peyda,Doran,sans-serif;padding:max(10px,env(safe-area-inset-top)) 10px env(safe-area-inset-bottom);overflow:auto}
+#wz[hidden]{display:none}
+#wz p{margin:6px;text-align:center;line-height:1.9;font-size:.9rem;max-width:380px}
+#wz svg{width:100%;max-width:420px;flex:1;min-height:300px;touch-action:none;user-select:none}
+#wz button{font:inherit;padding:7px 16px;border-radius:10px;border:1px solid #c9a86a;background:#10233b;color:#fff;margin:4px}
+#wzBar{width:80%;max-width:340px;height:6px;border-radius:6px;background:#ffffff22}#wzBar i{display:block;height:100%;border-radius:6px;background:#5cc8ff}
+.wzFlow{stroke-dasharray:12 7;animation:wzf .35s linear infinite}@keyframes wzf{to{stroke-dashoffset:-19}}
+</style>
+<div id="wz" hidden><button type="button" id="wzX">✕ بستن</button><div id="wzBar"><i></i></div><p id="wzT" aria-live="polite"></p><svg viewBox="0 0 360 460"></svg><div><button type="button" id="wzGo"></button></div></div>
+<script>
+(function(){
+var W=document.getElementById('wz'),S=W.querySelector('svg'),G=document.getElementById('wzGo'),step=0,on=false,prog=0,last=null;
+var SK='#e8b48c',LN='#b97f5c';
+/* [متن، صحنه، نقطهٔ شروع، نقطهٔ پایان] */
+var ST=[
+['نیت کن: وضو می‌گیرم برای نزدیکی به خدا.','sink'],
+['روی دستهٔ شیر بزن تا آب باز شود.','sink'],
+['صورت: انگشتت را از رستنگاه مو تا چانه، از بالا به پایین بکش.','face',[180,115],[180,350]],
+['دست راست: از آرنج تا سر انگشتان بکش.','armR',[315,250],[45,250]],
+['دست چپ: از آرنج تا سر انگشتان بکش.','armL',[45,250],[315,250]],
+['شیر آب را ببند. مسح با رطوبت باقی‌مانده است، نه آب تازه.','sink'],
+['مسح سر: با دست راست روی جلوی سر به سمت پیشانی بکش.','head',[180,85],[180,200]],
+['مسح پای راست: از سر انگشتان تا برآمدگی روی پا و مچ بکش.','footR',[245,110],[245,345]],
+['مسح پای چپ: از سر انگشتان تا برآمدگی روی پا و مچ بکش.','footL',[115,110],[115,345]],
+['آفرین! وضویت کامل شد. 🌿 شستن بار دوم مستحب است و بار سوم جایز نیست. برای جزئیات، رسالهٔ مرجع خود را ببین.','sink']];
+function P(d,f,x){return '<path d="'+d+'" fill="'+(f||'none')+'" '+(x||'')+'/>'}
+function hand(x,y,r){return '<g transform="translate('+x+' '+y+') rotate('+r+')">'+P('M-26 60L-28 5Q-30-8-21-8T-14 5V-38Q-8-48-2-38V-48Q4-58 10-48V-42Q16-52 22-42V-28Q28-36 33-26L30 25L24 60Z',SK,'stroke="'+LN+'" stroke-width="2"')+'</g>'}
+function scene(n){
+ var s='<rect width="360" height="460" rx="18" fill="#cfe3ee"/>';
+ if(n==='sink'){
+  s+=P('M0 90H360M0 180H360M90 0V270M180 0V270M270 0V270',0,'stroke="#fff" stroke-width="2"')+P('M20 280H340L300 420H60Z','#f6f9fb','stroke="#9fb4c2" stroke-width="4"')+'<ellipse cx="180" cy="325" rx="105" ry="30" fill="#dbe8ef"/>';
+  if(on)s+=P('M180 180V325',0,'class="wzFlow" stroke="#3db5f2" stroke-width="13"');
+  s+=P('M180 275V155Q180 130 205 130H225',0,'stroke="#8d9ba8" stroke-width="22"')+P('M163 180H197',0,'stroke="#8d9ba8" stroke-width="10"');
+  s+='<g id="wzTap" style="cursor:pointer"><circle cx="255" cy="130" r="42" fill="transparent"/><g transform="rotate('+(on?-55:0)+' 230 130)"><rect x="222" y="120" width="62" height="20" rx="10" fill="'+(on?'#3db5f2':'#c0392b')+'"/></g></g>';
+  s+=hand(70,420,25)+hand(290,420,-25);
+ }else if(n==='face'||n==='head'){
+  s+='<rect x="35" y="25" width="290" height="410" rx="140" fill="#eaf6fc" stroke="#c9a86a" stroke-width="10"/>'+P('M70 430Q180 320 290 430Z','#2f6d62')+'<ellipse cx="180" cy="230" rx="92" ry="125" fill="'+SK+'"/>';
+  s+=n==='head'?P('M82 240Q65 65 180 65T278 240Q255 170 180 185T82 240Z','#3a2a20'):P('M88 215Q70 90 180 95T272 215Q250 140 180 140T88 215Z','#3a2a20');
+  s+=P('M128 225q16-10 32 0M200 225q16-10 32 0M180 240l-8 40h14M150 310q30 18 60 0',0,'stroke="#4a3020" stroke-width="5" stroke-linecap="round"');
+ }else if(n==='armR'||n==='armL'){
+  s+='<g'+(n==='armL'?' transform="matrix(-1 0 0 1 360 0)"':'')+'>'+P('M360 195L300 205L120 228L80 215Q40 215 18 235Q12 245 28 247L15 260Q12 270 30 270L22 282Q25 292 45 288L42 298Q55 308 90 292L125 280L300 300L360 315Z',SK,'stroke="'+LN+'" stroke-width="3"')+P('M360 185L305 198V308L360 325Z','#2f6d62')+'</g>';
+ }else{
+  s+='<rect width="360" height="460" rx="18" fill="#6b4b3a"/><rect x="25" y="30" width="310" height="400" rx="14" fill="#8c2f39" stroke="#d9b56c" stroke-width="6"/>';
+  [115,245].forEach(function(x){s+=P('M'+(x-32)+' 460V280Q'+(x-55)+' 170 '+(x-42)+' 110Q'+x+' 65 '+(x+42)+' 110Q'+(x+55)+' 170 '+(x+32)+' 280V460Z',SK,'stroke="'+LN+'" stroke-width="3"');for(var i=-2;i<3;i++)s+='<ellipse cx="'+(x+i*18)+'" cy="'+(96+Math.abs(i)*7)+'" rx="10" ry="16" fill="'+SK+'" stroke="'+LN+'" stroke-width="2"/>'});
+ }
+ return s;
+}
+function draw(){
+ var t=ST[step],a=t[2],b=t[3];
+ document.getElementById('wzT').textContent=t[0];
+ W.querySelector('#wzBar i').style.width=step/(ST.length-1)*100+'%';
+ var s=scene(t[1]);
+ if(a)s+=P('M'+a+'L'+b,0,'stroke="#0a7ddc" stroke-width="5" stroke-dasharray="4 10" stroke-linecap="round"')+'<circle cx="'+b[0]+'" cy="'+b[1]+'" r="12" fill="none" stroke="#0a7ddc" stroke-width="4"/>'+P('M'+a+'L'+a,0,'id="wzWet" stroke="#3db5f2" stroke-opacity=".55" stroke-width="44" stroke-linecap="round"')+'<g id="wzH" pointer-events="none" opacity=".92">'+hand(0,35,0)+'</g>';
+ S.innerHTML=s;move();
+ G.hidden=!(step===0||step===ST.length-1);G.textContent=step?'دوباره':'نیت کردم';
+}
+function move(){
+ var a=ST[step][2],b=ST[step][3];if(!a)return;
+ var x=a[0]+(b[0]-a[0])*prog,y=a[1]+(b[1]-a[1])*prog;
+ S.querySelector('#wzH').setAttribute('transform','translate('+x+' '+y+')');
+ S.querySelector('#wzWet').setAttribute('d','M'+a+'L'+x+' '+y);
+}
+function next(){step++;prog=0;last=null;draw()}
+function pt(e){var p=new DOMPoint(e.clientX,e.clientY).matrixTransform(S.getScreenCTM().inverse());return [p.x,p.y]}
+S.addEventListener('pointerdown',function(e){
+ if(e.target.closest('#wzTap')){if(step===1){on=true;draw();setTimeout(next,900)}else if(step===5){on=false;draw();setTimeout(next,700)}return}
+ var a=ST[step][2];if(!a||prog>=1)return;
+ var p=pt(e),b=ST[step][3],x=a[0]+(b[0]-a[0])*prog,y=a[1]+(b[1]-a[1])*prog;
+ if(Math.hypot(p[0]-x,p[1]-y)<60){last=p;S.setPointerCapture(e.pointerId)}
+});
+S.addEventListener('pointermove',function(e){
+ if(!last)return;
+ var p=pt(e),a=ST[step][2],b=ST[step][3],dx=b[0]-a[0],dy=b[1]-a[1];
+ var v=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy);
+ if(v>prog&&v-prog<.3){prog=Math.min(v,1);move()}
+ if(prog>.96){last=null;prog=1;move();setTimeout(next,500)}
+});
+S.addEventListener('pointerup',function(){last=null});
+function reset(){step=0;on=false;prog=0;last=null;draw()}
+G.onclick=function(){step?reset():next()};
+document.getElementById('wzX').onclick=function(){W.hidden=true};
+document.addEventListener('click',function(e){if(e.target.closest('#wzOpen')){W.hidden=false;reset()}});
+})();
+</script>
+<style>.ed{margin:8px 0;padding:8px 12px;border:1px solid #c9a86a55;border-radius:10px;text-align:right}.ed summary{cursor:pointer;font-weight:700}.ed ul{margin:8px 0 0;padding-right:18px;line-height:2;font-size:.85rem}</style>
 </body>
 </html>
